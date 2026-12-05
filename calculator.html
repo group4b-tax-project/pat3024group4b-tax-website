@@ -215,7 +215,7 @@
     <div class="risk-hero-content">
 
         <h2>
-            Universal Corporate Tax Calculator
+            Corporate Tax Calculator
         </h2>
 
         <p>
@@ -468,27 +468,49 @@
         </p>
     </div>
 
-    <div class="learning-mode-card">
-        <h3>Company Information</h3>
+    
+<div class="learning-mode-card company-info-card">
 
-        <label for="company-name">Company Name</label>
-        <input type="text" id="company-name"
-            placeholder="Enter company name">
-
-        <label for="financial-year">Financial Year Ended</label>
-        <input type="date" id="financial-year">
-
-        <label for="year-assessment">Year of Assessment</label>
-        <input type="number" id="year-assessment"
-            placeholder="e.g. 2026">
-
-        <label for="company-status">Company Status</label>
-        <select id="company-status">
-            <option value="">Select company status</option>
-            <option value="Malaysian Resident Company">Malaysian Resident Company</option>
-            <option value="Non-Resident Company">Non-Resident Company</option>
-        </select>
+    <div class="company-info-heading">
+        <span class="company-info-icon">🏢</span>
+        <div>
+            <h3>Company Information</h3>
+            <p>Enter your company's details before starting the tax computation.</p>
+        </div>
     </div>
+
+    <div class="company-info-grid">
+
+        <div class="company-form-group">
+            <label for="company-name">Company Name</label>
+            <input type="text" id="company-name"
+                placeholder="e.g. ABC Sdn. Bhd.">
+        </div>
+
+        <div class="company-form-group">
+            <label for="financial-year">Financial Year Ended</label>
+            <input type="date" id="financial-year">
+        </div>
+
+        <div class="company-form-group">
+            <label for="year-assessment">Year of Assessment</label>
+            <input type="number" id="year-assessment"
+                placeholder="e.g. 2026">
+        </div>
+
+        <div class="company-form-group">
+            <label for="company-status">Company Status</label>
+            <select id="company-status">
+                <option value="">Select company status</option>
+                <option value="Malaysian Resident Company">Malaysian Resident Company</option>
+                <option value="Non-Resident Company">Non-Resident Company</option>
+            </select>
+        </div>
+
+    </div>
+
+</div>
+
 </section>
 
 
