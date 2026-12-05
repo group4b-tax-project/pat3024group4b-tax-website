@@ -3357,6 +3357,26 @@ footer {
     background: #2475c7;
 }
 
+/* MODULE 2 BACK TO MENU BUTTON */
+
+.module2-back-button {
+    display: block;
+    background: #16345c;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+}
+
+.module2-back-button:hover {
+    background: #2475c7;
+}
+
 /* MOBILE RESPONSIVE DESIGN */
 
 @media (max-width: 700px) {
