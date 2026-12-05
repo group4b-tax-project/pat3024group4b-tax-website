@@ -35,7 +35,7 @@
 .non-allowable-header,
 .non-allowable-row {
     display: grid;
-    grid-template-columns: 1.4fr 1.2fr 0.8fr 90px;
+    grid-template-columns: 1.4fr 1.5fr 1fr;
     gap: 8px;
     align-items: center;
 }
@@ -121,12 +121,11 @@
 }
 
 .non-allowable-row button {
-    grid-column: 4;
-    justify-self: stretch;
-    align-self: center;
-    margin: 0;
-    width: 100%;
-    min-width: 0;
+    grid-column: 1;
+    justify-self: start;
+    width: 180px;
+    max-width: 100%;
+    margin-top: 8px;
     box-sizing: border-box;
 }
 </style>
