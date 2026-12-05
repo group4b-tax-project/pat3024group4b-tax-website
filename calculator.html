@@ -228,7 +228,7 @@
 </section>
 
 
-    <section id="tax-input" hidden>
+    <section id="tax-input">
         <h2>Tax Computation Input Form</h2>
 
         <p>
@@ -256,180 +256,34 @@
                aria-describedby="add-back-help">
         <p id="add-back-help">Enter only the amount that is tax-disallowed for each item below. The total is calculated automatically and used in the tax computation. Enter 0 for NIL.</p>
 
-        <div class="non-allowable-expenses">
-            <h4>Detailed Non-Allowable Expenses</h4>
-            <p>Enter the non-allowable expenses relevant to your tax question. Review each item's tax treatment under the Income Tax Act 1967 and your lecture notes. Only enter the amount that must be added back.</p>
-            <div class="non-allowable-grid">
-<div class="non-allowable-header"><span>Expense item</span><span>ITA subsection / tax reference</span><span>Add-back amount (RM)</span></div>
-<div class="non-allowable-row">
-<label for="nonallow-1">Provision for stock obsolescence</label>
-<input type="text" id="nonallow-ref-1" value="s.33(1) – provision not incurred" readonly aria-label="Provision for stock obsolescence ITA subsection or reference">
-<input type="number" id="nonallow-1" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Provision for stock obsolescence add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-2">Damaged stock written off</label>
-<input type="text" id="nonallow-ref-2" value="s.34(2) – bad/trading stock write-off (check facts)" readonly aria-label="Damaged stock written off ITA subsection or reference">
-<input type="number" id="nonallow-2" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Damaged stock written off add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-3">Excess EPF contribution</label>
-<input type="text" id="nonallow-ref-3" value="s.34(4) – approved scheme contribution limit" readonly aria-label="Excess EPF contribution ITA subsection or reference">
-<input type="number" id="nonallow-3" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Excess EPF contribution add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-4">Staff training in Australia</label>
-<input type="text" id="nonallow-ref-4" value="s.33(1) – wholly and exclusively business expense" readonly aria-label="Staff training in Australia ITA subsection or reference">
-<input type="number" id="nonallow-4" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Staff training in Australia add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-5">Leave passage</label>
-<input type="text" id="nonallow-ref-5" value="s.39(1)(m)" readonly aria-label="Leave passage ITA subsection or reference">
-<input type="number" id="nonallow-5" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Leave passage add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-6">Existing customers (50% × RM23,000)</label>
-<input type="text" id="nonallow-ref-6" value="s.39(1)(l) – entertainment, 50% disallowed" readonly aria-label="Existing customers (50% × RM23,000) ITA subsection or reference">
-<input type="number" id="nonallow-6" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Existing customers (50% × RM23,000) add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-7">Potential customers</label>
-<input type="text" id="nonallow-ref-7" value="s.39(1)(l) – entertainment, 50% disallowed" readonly aria-label="Potential customers ITA subsection or reference">
-<input type="number" id="nonallow-7" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Potential customers add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-8">Suppliers (50% × RM42,000)</label>
-<input type="text" id="nonallow-ref-8" value="s.39(1)(l) – entertainment, 50% disallowed" readonly aria-label="Suppliers (50% × RM42,000) ITA subsection or reference">
-<input type="number" id="nonallow-8" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Suppliers (50% × RM42,000) add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-9">Overseas advertisement</label>
-<input type="text" id="nonallow-ref-9" value="s.33(1) – business advertising expense" readonly aria-label="Overseas advertisement ITA subsection or reference">
-<input type="number" id="nonallow-9" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Overseas advertisement add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-10">Golf club entrance fee</label>
-<input type="text" id="nonallow-ref-10" value="s.39(1)(b) – capital/private nature" readonly aria-label="Golf club entrance fee ITA subsection or reference">
-<input type="number" id="nonallow-10" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Golf club entrance fee add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-11">Provision for sales incentives</label>
-<input type="text" id="nonallow-ref-11" value="s.33(1) – provision not incurred" readonly aria-label="Provision for sales incentives ITA subsection or reference">
-<input type="number" id="nonallow-11" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Provision for sales incentives add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-12">Interest on KPJ investment</label>
-<input type="text" id="nonallow-ref-12" value="s.33(1) – not attributable to business source" readonly aria-label="Interest on KPJ investment ITA subsection or reference">
-<input type="number" id="nonallow-12" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Interest on KPJ investment add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-13">Statutory audit fees</label>
-<input type="text" id="nonallow-ref-13" value="s.33(1) – business expense" readonly aria-label="Statutory audit fees ITA subsection or reference">
-<input type="number" id="nonallow-13" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Statutory audit fees add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-14">Tax filing and secretarial fees</label>
-<input type="text" id="nonallow-ref-14" value="s.33(1) – business expense" readonly aria-label="Tax filing and secretarial fees ITA subsection or reference">
-<input type="number" id="nonallow-14" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Tax filing and secretarial fees add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-15">Tax audit enquiry fees</label>
-<input type="text" id="nonallow-ref-15" value="s.39(1)(b) – tax enquiry/appeal-related expense (check facts)" readonly aria-label="Tax audit enquiry fees ITA subsection or reference">
-<input type="number" id="nonallow-15" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Tax audit enquiry fees add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-16">Tax appeal fees</label>
-<input type="text" id="nonallow-ref-16" value="s.39(1)(b) – income tax appeal expense" readonly aria-label="Tax appeal fees ITA subsection or reference">
-<input type="number" id="nonallow-16" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Tax appeal fees add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-17">Legal fees – employee wage advances</label>
-<input type="text" id="nonallow-ref-17" value="s.33(1) – business-related (check facts)" readonly aria-label="Legal fees – employee wage advances ITA subsection or reference">
-<input type="number" id="nonallow-17" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Legal fees – employee wage advances add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-18">Renewal of tenancy agreement</label>
-<input type="text" id="nonallow-ref-18" value="s.33(1) – revenue tenancy renewal (check facts)" readonly aria-label="Renewal of tenancy agreement ITA subsection or reference">
-<input type="number" id="nonallow-18" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Renewal of tenancy agreement add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-19">Cancellation of security system contract</label>
-<input type="text" id="nonallow-ref-19" value="s.39(1)(b) – capital/termination nature (check facts)" readonly aria-label="Cancellation of security system contract ITA subsection or reference">
-<input type="number" id="nonallow-19" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Cancellation of security system contract add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-20">Additional tools</label>
-<input type="text" id="nonallow-ref-20" value="s.39(1)(c) / Schedule 3 – capital item; claim CA if eligible" readonly aria-label="Additional tools ITA subsection or reference">
-<input type="number" id="nonallow-20" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Additional tools add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-21">Trade debts written off</label>
-<input type="text" id="nonallow-ref-21" value="s.34(2) – specific irrecoverable trade debt" readonly aria-label="Trade debts written off ITA subsection or reference">
-<input type="number" id="nonallow-21" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Trade debts written off add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-22">General provision</label>
-<input type="text" id="nonallow-ref-22" value="s.34(2) – general provision not deductible" readonly aria-label="General provision ITA subsection or reference">
-<input type="number" id="nonallow-22" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="General provision add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-23">Specific provision</label>
-<input type="text" id="nonallow-ref-23" value="s.34(2) – assess based on specific debt irrecoverability" readonly aria-label="Specific provision ITA subsection or reference">
-<input type="number" id="nonallow-23" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Specific provision add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-24">Bad debts recovered</label>
-<input type="text" id="nonallow-ref-24" value="s.30(1) – recovery of previously deducted debt" readonly aria-label="Bad debts recovered ITA subsection or reference">
-<input type="number" id="nonallow-24" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Bad debts recovered add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-25">Realised trade foreign exchange loss</label>
-<input type="text" id="nonallow-ref-25" value="s.33(1) – revenue trade FX loss" readonly aria-label="Realised trade foreign exchange loss ITA subsection or reference">
-<input type="number" id="nonallow-25" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Realised trade foreign exchange loss add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-26">Unrealised trade foreign exchange loss</label>
-<input type="text" id="nonallow-ref-26" value="PR 12/2019, para. 5.2 – generally not deductible until realised" readonly aria-label="Unrealised trade foreign exchange loss ITA subsection or reference">
-<input type="number" id="nonallow-26" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Unrealised trade foreign exchange loss add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-27">Unrealised trade forex loss</label>
-<input type="text" id="nonallow-ref-27" value="PR 12/2019, para. 5.2 – generally not deductible until realised" readonly aria-label="Unrealised trade forex loss ITA subsection or reference">
-<input type="number" id="nonallow-27" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Unrealised trade forex loss add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-28">Excess motor vehicle rental</label>
-<input type="text" id="nonallow-ref-28" value="s.39(1)(k)" readonly aria-label="Excess motor vehicle rental ITA subsection or reference">
-<input type="number" id="nonallow-28" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Excess motor vehicle rental add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-29">Approved Covid-19 Fund donation</label>
-<input type="text" id="nonallow-ref-29" value="s.44(6) – deduction from aggregate income, not business expense" readonly aria-label="Approved Covid-19 Fund donation ITA subsection or reference">
-<input type="number" id="nonallow-29" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Approved Covid-19 Fund donation add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-30">Political party donation</label>
-<input type="text" id="nonallow-ref-30" value="s.39(1)(b) – donation not business expense" readonly aria-label="Political party donation ITA subsection or reference">
-<input type="number" id="nonallow-30" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Political party donation add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-31">Retrenchment expenses</label>
-<input type="text" id="nonallow-ref-31" value="s.33(1) – business expense (check facts)" readonly aria-label="Retrenchment expenses ITA subsection or reference">
-<input type="number" id="nonallow-31" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Retrenchment expenses add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-32">Depreciation</label>
-<input type="text" id="nonallow-ref-32" value="s.39(1)(b) – add back; claim capital allowance" readonly aria-label="Depreciation ITA subsection or reference">
-<input type="number" id="nonallow-32" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Depreciation add-back amount">
-</div>
-<div class="non-allowable-row">
-<label for="nonallow-33">Amortisation of goodwill</label>
-<input type="text" id="nonallow-ref-33" value="s.39(1)(b) – capital; generally not deductible" readonly aria-label="Amortisation of goodwill ITA subsection or reference">
-<input type="number" id="nonallow-33" class="nonallowable-amount" min="0" step="0.01" value="0" placeholder="0.00" aria-label="Amortisation of goodwill add-back amount">
-</div>
-</div>
+
+<div class="non-allowable-expenses">
+    <h4>Non-Allowable Expenses / Add-Backs</h4>
+
+    <p>
+        Add any expenses that require adjustment under the
+        Income Tax Act 1967. Enter the description, relevant
+        tax reference and disallowed amount.
+    </p>
+
+    <div class="non-allowable-grid">
+        <div class="non-allowable-header">
+            <span>Expense description</span>
+            <span>Tax reference</span>
+            <span>Add-back (RM)</span>
+            <span>Action</span>
         </div>
 
-        <label for="deductions">Less: Allowable Deductions (RM)</label>
+        <div id="non-allowable-list"></div>
+    </div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addNonAllowableExpense()">
+        + ADD EXPENSE
+    </button>
+</div>
+
         <input type="number" id="deductions"
                placeholder="Enter allowable deductions">
 
@@ -604,7 +458,7 @@ const guidedSteps = [
     },
     {
     title: "2. Tax Adjustments",
-    explanation: "Analyse Notes 1 to 13 of Maju Mampan Sdn Bhd's financial statements. Identify non-allowable expenses, allowable deductions, exempt income and other tax adjustments required to determine adjusted business income.",
+    explanation: "Analyse Notes 1 to 13 of the company's financial statements. Identify non-allowable expenses, allowable deductions, exempt income and other tax adjustments required to determine adjusted business income.",
     tip: "Examine each transaction carefully. Classify it as an add-back, deduction or NIL based on the applicable provisions of the Income Tax Act 1967."
 },
     {
@@ -651,7 +505,7 @@ const practiceArea = document.getElementById("practice-input-area");
 const practiceActivities = [
     {
         title: "Test Your Understanding",
-        question: "Based on the audited income statement of Maju Mampan Sdn Bhd, enter the Profit Before Tax.",
+        question: "Based on the audited income statement of the company, enter the Profit Before Tax.",
         content: `
             <label for="guided-pbt-answer">Profit Before Tax (RM)</label>
             <input type="number" id="guided-pbt-answer"
@@ -665,7 +519,7 @@ const practiceActivities = [
        
 {
     title: "Tax Adjustment Activity",
-    question: "Complete the tax adjustment questions based on Maju Mampan Sdn Bhd's Case Study 2.",
+    question: "Complete the tax adjustment questions based on the company's Case Study 2.",
     content: `
         <div class="guided-quiz">
             <h3>Tax Adjustment Practice – Case Study 2</h3>
@@ -864,7 +718,7 @@ const practiceActivities = [
 },
     {
     title: "Other Income and Donations Activity",
-    question: "According to Note 2, calculate the total dividend income received by Maju Mampan Sdn Bhd.",
+    question: "According to Note 2, calculate the total dividend income received by the company.",
     content: `
         <div class="guided-quiz">
             <p><strong>Question 1: Calculate the total dividend income.</strong></p>
@@ -995,6 +849,54 @@ function checkGuidedPBT() {
     }
 }
 
+
+let nonAllowableExpenseCount = 0;
+
+function addNonAllowableExpense() {
+    const list = document.getElementById("non-allowable-list");
+
+    if (!list) return;
+
+    nonAllowableExpenseCount++;
+
+    const row = document.createElement("div");
+    row.className = "non-allowable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter expense description";
+    description.setAttribute("aria-label", "Expense description");
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+    reference.setAttribute("aria-label", "Tax reference");
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "nonallowable-amount";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.setAttribute("aria-label", "Add-back amount");
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateNonAllowableTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateNonAllowableTotal();
+}
+
+// Add one blank expense row when the page loads.
+addNonAllowableExpense();
 
 function updateNonAllowableTotal() {
     const inputs = document.querySelectorAll(".nonallowable-amount");
@@ -1580,7 +1482,7 @@ async function submitTaxComputation() {
     const submissionData = {
         studentName: studentName,
         matricNo: matricNo,
-        caseStudy: "Maju Mampan Sdn Bhd",
+        caseStudy: "the company",
         profitBeforeTax: pbt,
         nonAllowable: nonAllowable,
         allowableDeductions: allowableDeductions,
