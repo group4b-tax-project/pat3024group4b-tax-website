@@ -880,6 +880,7 @@ function addNonAllowableExpense() {
     amount.value = "0";
     amount.placeholder = "0.00";
     amount.setAttribute("aria-label", "Add-back amount");
+    amount.addEventListener("input", updateNonAllowableTotal);
 
     const removeButton = document.createElement("button");
     removeButton.type = "button";
