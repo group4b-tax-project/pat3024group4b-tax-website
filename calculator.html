@@ -2064,21 +2064,83 @@ function toggleModuleCompletion(moduleId) {
 
     document.body.appendChild(script);
 }
+// MODULE 2 ACTIVITY NAVIGATION
+
 function showTaxSection(sectionId) {
 
-    const guide = document.getElementById("tax-computation-format");
-    const calculator = document.getElementById("tax-calculator-section");
-    const taxInput = document.getElementById("tax-input");
+    const menu = document.getElementById("module2-menu");
 
-    guide.style.display =
-        sectionId === "tax-computation-format" ? "block" : "none";
+    const activities = [
+        "tax-computation-format",
+        "tax-calculator-section",
+        "tax-input"
+    ];
 
-    calculator.style.display =
-        sectionId === "tax-calculator-section" ? "block" : "none";
+    // Hide the activity menu
+    menu.style.display = "none";
 
-    taxInput.style.display =
-        sectionId === "tax-calculator-section" ? "block" : "none";
+    // Hide all activities
+    activities.forEach(id => {
+        document.getElementById(id).style.display = "none";
+    });
 
+    // Display the selected activity
+    const selectedActivity = document.getElementById(sectionId);
+
+    selectedActivity.style.display = "block";
+
+    // Create a back button if it does not exist
+    let backButton = selectedActivity.querySelector(".module2-back-button");
+
+    if (!backButton) {
+
+        backButton = document.createElement("button");
+
+        backButton.type = "button";
+        backButton.className = "module2-back-button";
+        backButton.textContent = "← Back to Module 2 Activities";
+
+        backButton.onclick = showModule2Menu;
+
+        selectedActivity.insertBefore(
+            backButton,
+            selectedActivity.firstChild
+        );
+    }
+
+    // Show tax input together with the calculator
+    if (sectionId === "tax-calculator-section") {
+        document.getElementById("tax-input").style.display = "block";
+    }
+
+    // Move the page to the selected activity
+    selectedActivity.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+// RETURN TO MODULE 2 ACTIVITY MENU
+
+function showModule2Menu() {
+
+    const activities = [
+        "tax-computation-format",
+        "tax-calculator-section",
+        "tax-input"
+    ];
+
+    activities.forEach(id => {
+        document.getElementById(id).style.display = "none";
+    });
+
+    document.getElementById("module2-menu").style.display = "block";
+
+    document.getElementById("module2-menu").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }
 </script>
 <script>updateNonAllowableTotal();</script>
