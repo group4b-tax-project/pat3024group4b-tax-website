@@ -2066,15 +2066,18 @@ function toggleModuleCompletion(moduleId) {
 }
 function showTaxSection(sectionId) {
 
-    const sections = [
-        "tax-computation-format",
-        "tax-calculator-section"
-    ];
+    const guide = document.getElementById("tax-computation-format");
+    const calculator = document.getElementById("tax-calculator-section");
+    const taxInput = document.getElementById("tax-input");
 
-    sections.forEach(function(id) {
-        document.getElementById(id).style.display =
-            id === sectionId ? "block" : "none";
-    });
+    guide.style.display =
+        sectionId === "tax-computation-format" ? "block" : "none";
+
+    calculator.style.display =
+        sectionId === "tax-calculator-section" ? "block" : "none";
+
+    taxInput.style.display =
+        sectionId === "tax-calculator-section" ? "block" : "none";
 
 }
 </script>
