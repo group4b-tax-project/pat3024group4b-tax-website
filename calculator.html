@@ -284,8 +284,20 @@
     </button>
 </div>
 
-        <input type="number" id="deductions"
-               placeholder="Enter allowable deductions">
+        <div class="non-allowable-expenses">
+    <h4>Allowable Deductions</h4>
+
+    <p>
+        Enter the total amount of expenses that are allowable
+        for tax purposes under the Income Tax Act 1967.
+        Only include deductions that have not already been
+        deducted in arriving at accounting profit.
+    </p>
+
+    <input type="number" id="deductions"
+           placeholder="Enter total allowable deductions"
+           min="0" step="0.01" value="0">
+</div>
 
         <h4>Detailed Non-taxable Income (Working 2)</h4>
         <p class="tax-input-note">Enter the amount to be deducted for each item. The total below is calculated automatically and flows into the tax computation. Apply the exemption only if the relevant conditions for the year of assessment are satisfied.</p>
