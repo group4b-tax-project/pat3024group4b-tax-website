@@ -423,11 +423,37 @@
 
         <h3>2. Tax Adjustments</h3>
 
-       
+
+<!-- LESS: NON-BUSINESS INCOME -->
+<div class="non-allowable-expenses">
+
+    <h4>LESS: Non-Business Income</h4>
+
+    <p>
+        Enter income included in accounting profit that relates
+        to non-business sources and should be excluded from
+        business income, where applicable.
+    </p>
+
+    <div class="tax-total">
+        <label for="non-business-income">
+            Total Non-Business Income (RM)
+        </label>
+
+        <input type="number"
+               id="non-business-income"
+               min="0"
+               step="0.01"
+               value="0"
+               placeholder="Enter non-business income">
+    </div>
+
+</div>
+      
 <!-- 1. NON-ALLOWABLE EXPENSES -->
 <div class="non-allowable-expenses">
 
-    <h4>Non-Allowable Expenses / Add-Backs</h4>
+    <h4>Non-Allowable Expenses</h4>
 
     <p>
         Add expenses that require adjustment under the Income Tax Act 1967.
@@ -525,8 +551,58 @@
                readonly
                aria-label="Total non-taxable income calculated automatically">
     </div>
+</div>
+
+<!-- LESS: SPECIAL DEDUCTION -->
+<div class="non-allowable-expenses">
+
+    <h4>LESS: Special Deduction</h4>
+
+    <p>
+        Enter special deductions allowable under the relevant
+        provisions of the Income Tax Act 1967.
+    </p>
+
+    <div class="tax-total">
+        <label for="special-deduction">
+            Total Special Deduction (RM)
+        </label>
+
+        <input type="number"
+               id="special-deduction"
+               min="0"
+               step="0.01"
+               value="0"
+               placeholder="Enter special deduction">
+    </div>
 
 </div>
+
+<!-- LESS: DOUBLE DEDUCTION -->
+<div class="non-allowable-expenses">
+
+    <h4>LESS: Double Deduction</h4>
+
+    <p>
+        Enter qualifying expenses that are eligible for
+        double deduction under the relevant tax provisions.
+    </p>
+
+    <div class="tax-total">
+        <label for="double-deductions">
+            Total Double Deduction (RM)
+        </label>
+
+        <input type="number"
+               id="double-deductions"
+               min="0"
+               step="0.01"
+               value="0"
+               placeholder="Enter double deduction">
+    </div>
+
+</div>
+
 
         <h3>3. Capital Allowances and Balancing Adjustments</h3>
 
@@ -618,13 +694,6 @@
 <input type="number" id="optimized-capital-allowance"
        min="0" step="0.01"
        placeholder="Enter additional eligible capital allowances">
-
-        <label for="special-deduction">
-    Special Deduction - Secretarial and Tax Filing Fees (RM)
-</label>
-<input type="number" id="special-deduction"
-       min="0" step="0.01"
-       placeholder="Enter special deduction">
 
         <button type="button" onclick="calculateTax()">
     CALCULATE TAX
