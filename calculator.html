@@ -1611,7 +1611,15 @@ function calculateTax() {
 },
 {
     id: "special-deduction",
-    name: "Special Deduction - Secretarial and Tax Filing Fees"
+    name: "Special Deduction"
+},
+    {
+    id: "non-business-income",
+    name: "Non-Business Income"
+},
+{
+    id: "double-deductions",
+    name: "Double Deduction"
 }
     ];
 
@@ -1632,10 +1640,12 @@ function calculateTax() {
     }
         // CHECK FOR NEGATIVE TAX INPUTS
 
-    const nonNegativeFields = [
+const nonNegativeFields = [
     "add-back",
     "deductions",
     "non-taxable-income",
+    "non-business-income",
+    "double-deductions",
     "balancing-charge",
     "capital-allowance",
     "capital-allowance-bf",
@@ -1677,6 +1687,13 @@ function calculateTax() {
 
     const nonTaxableIncome =
     Number(document.getElementById("non-taxable-income").value) || 0;
+    
+const nonBusinessIncome =
+    Number(document.getElementById("non-business-income").value) || 0;
+
+const doubleDeductions =
+    Number(document.getElementById("double-deductions").value) || 0;
+
 
     const balancingCharge =
         Number(document.getElementById("balancing-charge").value) || 0;
@@ -1713,14 +1730,17 @@ function calculateTax() {
     extraSpecialDeduction
 ) {
 
-    // Calculate Adjusted Business Income
-    const adjustedBusinessIncome =
-        profitBeforeTax
-        + addBack
-        - deductions
-        - extraDeductions
-        - extraSpecialDeduction
-        - nonTaxableIncome;
+// Calculate Adjusted Business Income
+const adjustedBusinessIncome =
+    profitBeforeTax
+    + addBack
+    - deductions
+    - nonBusinessIncome
+    - nonTaxableIncome
+    - doubleDeductions
+    - specialDeduction
+    - extraDeductions
+    - extraSpecialDeduction;
 
     // Add Balancing Charge
     const adjustedIncomeAfterBC =
@@ -1791,9 +1811,8 @@ const unoptimized = calculateScenario(0, 0, 0);
 const optimized = calculateScenario(
     optimizedDeductions,
     optimizedCapitalAllowance,
-    specialDeduction
+    0
 );
-
     // 5. Calculate tax savings
     const taxSavings =
         unoptimized.estimatedTax - optimized.estimatedTax;
@@ -1822,56 +1841,59 @@ const taxReductionPercentage =
         `;
     }
 
-    function buildScenarioTable(title, scenario, extraDeductions, extraCapitalAllowance, extraSpecialDeduction) {
+   
+function buildScenarioTable(title, scenario, extraDeductions, extraCapitalAllowance) {
 
-        return `
-            <div class="scenario-card">
-                <h3>${title}</h3>
+    return `
+        <div class="scenario-card">
+            <h3>${title}</h3>
 
-                <table class="tax-computation-table">
-                    <thead>
-                        <tr>
-                            <th>Particulars</th>
-                            <th>Amount (RM)</th>
-                        </tr>
-                    </thead>
+            <table class="tax-computation-table">
+                <thead>
+                    <tr>
+                        <th>Particulars</th>
+                        <th>Amount (RM)</th>
+                    </tr>
+                </thead>
 
-                    <tbody>
-                        ${tableRow("Less: Allowable Deductions", deductions)}
-                    ${extraSpecialDeduction > 0
-                        ? tableRow("Less: Special Deduction - Secretarial and Tax Filing Fees", extraSpecialDeduction)
+                <tbody>
+                    ${tableRow("Profit Before Tax", profitBeforeTax)}
+                    ${tableRow("Add: Non-Allowable Expenses", addBack)}
+                    ${tableRow("Less: Non-Business Income", nonBusinessIncome)}
+                    ${tableRow("Less: Allowable Deductions", deductions)}
+                    ${tableRow("Less: Non-Taxable Income", nonTaxableIncome)}
+                    ${tableRow("Less: Special Deduction", specialDeduction)}
+                    ${tableRow("Less: Double Deduction", doubleDeductions)}
+
+                    ${extraDeductions > 0
+                        ? tableRow("Less: Additional AaDab Deductions", extraDeductions)
                         : ""}
-                        ${tableRow("Less: Additional AaDab Deductions", extraDeductions)}
-                        ${tableRow("Less: Non-taxable Income", nonTaxableIncome)}
 
-                        ${tableRow("Adjusted Business Income", scenario.adjustedBusinessIncome, "total-row")}
+                    ${tableRow("Adjusted Business Income", scenario.adjustedBusinessIncome, "total-row")}
+                    ${tableRow("Add: Balancing Charge", balancingCharge)}
+                    ${tableRow("Adjusted Income After Balancing Charge", scenario.adjustedIncomeAfterBC, "subtotal-row")}
+                    ${tableRow("Current Year Capital Allowances", capitalAllowance)}
+                    ${tableRow("Unabsorbed Capital Allowances Brought Forward", capitalAllowanceBF)}
 
-                        ${tableRow("Add: Balancing Charge", balancingCharge)}
-                        ${tableRow("Adjusted Income After Balancing Charge", scenario.adjustedIncomeAfterBC, "subtotal-row")}
+                    ${extraCapitalAllowance > 0
+                        ? tableRow("Additional Eligible Capital Allowances", extraCapitalAllowance)
+                        : ""}
 
-                        ${tableRow("Current Year Capital Allowances", capitalAllowance)}
-                        ${tableRow("Unabsorbed Capital Allowances Brought Forward", capitalAllowanceBF)}
-                        ${tableRow("Additional Eligible Capital Allowances", extraCapitalAllowance)}
-                        ${tableRow("Total Capital Allowances Available", scenario.totalCapitalAllowances, "subtotal-row")}
-
-                        ${tableRow("Less: Capital Allowances Absorbed", scenario.capitalAllowancesAbsorbed)}
-                        ${tableRow("Less: Industrial Building Allowance", industrialBuildingAllowance)}
-                        ${tableRow("Unabsorbed Capital Allowances Carried Forward", scenario.unabsorbedCapitalAllowances)}
-
-                        ${tableRow("Statutory Business Income", scenario.statutoryBusinessIncome, "total-row")}
-
-                        ${tableRow("Add: Other Statutory Income", otherIncome)}
-                        ${tableRow("Aggregate Income", scenario.aggregateIncome, "total-row")}
-
-                        ${tableRow("Allowable Donations", scenario.allowableDonations)}
-
-                        ${tableRow("Chargeable Income", scenario.chargeableIncome, "final-row")}
-                        ${tableRow("Estimated Corporate Tax (24%)", scenario.estimatedTax, "final-row")}
-                    </tbody>
-                </table>
-            </div>
-        `;
-    }
+                    ${tableRow("Total Capital Allowances Available", scenario.totalCapitalAllowances, "subtotal-row")}
+                    ${tableRow("Less: Capital Allowances Absorbed", scenario.capitalAllowancesAbsorbed)}
+                    ${tableRow("Less: Industrial Building Allowance", industrialBuildingAllowance)}
+                    ${tableRow("Unabsorbed Capital Allowances Carried Forward", scenario.unabsorbedCapitalAllowances)}
+                    ${tableRow("Statutory Business Income", scenario.statutoryBusinessIncome, "total-row")}
+                    ${tableRow("Add: Other Statutory Income", otherIncome)}
+                    ${tableRow("Aggregate Income", scenario.aggregateIncome, "total-row")}
+                    ${tableRow("Allowable Donations", scenario.allowableDonations)}
+                    ${tableRow("Chargeable Income", scenario.chargeableIncome, "final-row")}
+                    ${tableRow("Estimated Corporate Tax (24%)", scenario.estimatedTax, "final-row")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
 
     // 8. Display the results
 
@@ -1883,20 +1905,18 @@ const taxReductionPercentage =
 
         <div class="scenario-comparison">
 
-            ${buildScenarioTable(
+${buildScenarioTable(
     "Unoptimized Scenario",
     unoptimized,
-    0,
     0,
     0
 )}
 
-            ${buildScenarioTable(
+${buildScenarioTable(
     "AaDab-Optimized Scenario",
     optimized,
     optimizedDeductions,
-    optimizedCapitalAllowance,
-    specialDeduction
+    optimizedCapitalAllowance
 )}
 
         </div>
