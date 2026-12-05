@@ -4057,3 +4057,94 @@ footer {
         width: 100%;
     }
 }
+
+/* MODULE 2 - COMPANY INFORMATION CARD */
+
+.company-info-card {
+    background: #ffffff;
+    border: 1px solid #dce7f5;
+    border-radius: 18px;
+    padding: 30px;
+    margin: 25px 0;
+    box-shadow: 0 8px 24px rgba(22, 52, 92, 0.08);
+}
+
+.company-info-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.company-info-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf2ff;
+    border-radius: 13px;
+    font-size: 24px;
+}
+
+.company-info-heading h3 {
+    color: #16345c;
+    font-size: 22px;
+    margin: 0 0 6px;
+}
+
+.company-info-heading p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.company-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.company-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.company-form-group label {
+    color: #243b5a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.company-form-group input,
+.company-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #cbd8e8;
+    border-radius: 9px;
+    background: #f8fbff;
+    color: #16345c;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.company-form-group input:focus,
+.company-form-group select:focus {
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+@media (max-width: 700px) {
+    .company-info-card {
+        padding: 20px;
+    }
+
+    .company-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
