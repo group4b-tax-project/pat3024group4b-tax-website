@@ -1702,7 +1702,7 @@ footer {
    AaDab RESULTS EXPLANATION PANEL
 ========================================= */
 
-.aadab-result-explanation {
+.tax-planning-result-explanation {
     background-color: #f4f7fc;
     border: 1px solid #d5dfed;
     border-left: 5px solid #2475c7;
@@ -1712,32 +1712,32 @@ footer {
     line-height: 1.7;
 }
 
-.aadab-result-explanation h3 {
+.tax-planning-result-explanation h3 {
     color: #17365d;
     margin-bottom: 18px;
 }
 
-.aadab-result-explanation p {
+.tax-planning-result-explanation p {
     color: #40536b;
     margin: 12px 0;
 }
 
-.aadab-result-explanation .result-success {
+.tax-planning-result-explanation .result-success {
     color: #15803d;
     font-size: 18px;
 }
 
-.aadab-result-explanation .result-warning {
+.tax-planning-result-explanation .result-warning {
     color: #b45309;
     font-size: 18px;
 }
 
-.aadab-result-explanation .result-neutral {
+.tax-planning-result-explanation .result-neutral {
     color: #2475c7;
     font-size: 18px;
 }
 
-.aadab-result-explanation .result-disclaimer {
+.tax-planning-result-explanation .result-disclaimer {
     border-top: 1px solid #d5dfed;
     padding-top: 15px;
     margin-top: 20px;
@@ -1746,7 +1746,7 @@ footer {
 }
 
 @media screen and (max-width: 600px) {
-    .aadab-result-explanation {
+    .tax-planning-result-explanation {
         padding: 17px;
     }
 }
