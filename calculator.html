@@ -595,15 +595,35 @@
     </div>
 </div>
 
-<!-- LESS: SPECIAL DEDUCTION -->
+
+<!-- SPECIAL DEDUCTION -->
 <div class="non-allowable-expenses">
 
-    <h4>LESS: Special Deduction</h4>
+    <h4>Special Deduction</h4>
 
     <p>
         Enter special deductions allowable under the relevant
-        provisions of the Income Tax Act 1967.
+        provisions of the Income Tax Act 1967. Include only
+        deductions that satisfy the relevant conditions.
     </p>
+
+    <div class="non-taxable-table">
+
+        <div class="non-taxable-row non-taxable-header">
+            <span>Deduction description</span>
+            <span>ITA subsection / reference</span>
+            <span>Deduct (RM)</span>
+        </div>
+
+        <div id="special-deduction-list"></div>
+
+    </div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addSpecialDeduction()">
+        + ADD ITEM
+    </button>
 
     <div class="tax-total">
         <label for="special-deduction">
@@ -615,10 +635,11 @@
                min="0"
                step="0.01"
                value="0"
-               placeholder="Enter special deduction">
+               readonly>
     </div>
 
 </div>
+
 
 <!-- LESS: DOUBLE DEDUCTION -->
 <div class="non-allowable-expenses">
@@ -1397,6 +1418,62 @@ function updateAllowableDeductionTotal() {
 
 // Add one blank row when the page loads
 addAllowableDeduction();
+
+
+// SPECIAL DEDUCTION
+function addSpecialDeduction() {
+    const list = document.getElementById("special-deduction-list");
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-taxable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter deduction description";
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "special-deduction-item";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.addEventListener("input", updateSpecialDeductionTotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateSpecialDeductionTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateSpecialDeductionTotal();
+}
+
+function updateSpecialDeductionTotal() {
+    const amounts = document.querySelectorAll(".special-deduction-item");
+    let total = 0;
+
+    amounts.forEach(function (input) {
+        total += Math.max(0, Number(input.value) || 0);
+    });
+
+    document.getElementById("special-deduction").value =
+        total.toFixed(2);
+}
+
+// Add one blank row when the page loads
+addSpecialDeduction();
+
 
 function updateNonTaxableTotal() {
     const total = Array.from(document.querySelectorAll(".non-taxable-item"))
