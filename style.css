@@ -1755,14 +1755,14 @@ footer {
    MODULE 2 - LEARNING MODE DESIGN
 ====================================== */
 
-.learning-mode-section {
+.calculator-section {
     padding: 45px 35px;
     background: linear-gradient(135deg, #f4f8ff, #eaf2ff);
     border-radius: 20px;
     margin: 30px 0;
 }
 
-.learning-mode-heading {
+.calculator-heading {
     text-align: center;
     margin-bottom: 35px;
 }
@@ -1779,13 +1779,13 @@ footer {
     margin-bottom: 15px;
 }
 
-.learning-mode-heading h2 {
+.calculator-heading h2 {
     color: #12345b;
     font-size: 30px;
     margin-bottom: 12px;
 }
 
-.learning-mode-heading p {
+.calculator-heading p {
     color: #52647b;
     font-size: 16px;
     line-height: 1.7;
@@ -1867,7 +1867,7 @@ footer {
     transform: translateY(-2px);
 }
 
-.learning-mode-section[hidden] {
+.calculator-section[hidden] {
     display: none !important;
 }
 
@@ -1875,7 +1875,7 @@ footer {
 
 @media (max-width: 768px) {
 
-    .learning-mode-section {
+    .calculator-section {
         padding: 25px 18px;
     }
 
@@ -1887,7 +1887,7 @@ footer {
         padding: 24px;
     }
 
-    .learning-mode-heading h2 {
+    .calculator-heading h2 {
         font-size: 24px;
     }
 }
