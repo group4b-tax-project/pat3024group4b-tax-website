@@ -30,6 +30,11 @@
 .non-allowable-grid {
     display: grid;
     gap: 0;
+    border: 1px solid #d5dfed;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0 18px;
+    background: #ffffff;
 }
 
 .non-allowable-header,
@@ -51,10 +56,17 @@
     border-bottom: 1px solid #e5ebf3;
 }
 
-.non-allowable-row input,
-.non-allowable-row button {
+.non-allowable-row input {
     width: 100%;
     min-width: 0;
+    box-sizing: border-box;
+}
+
+.non-allowable-row button {
+    grid-column: 1;
+    justify-self: start;
+    width: 100%;
+    margin-top: 8px;
     box-sizing: border-box;
 }
 
@@ -127,6 +139,54 @@
     max-width: 100%;
     margin-top: 8px;
     box-sizing: border-box;
+}
+/* Match Non-Taxable Income header with Non-Allowable Expenses */
+.non-taxable-header {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 0.8fr;
+    gap: 8px;
+    align-items: center;
+    font-weight: 700;
+    color: #17365d;
+    padding: 8px 0;
+    border-bottom: 1px solid #d5dfed;
+}
+
+.non-taxable-header span {
+    font-weight: 700;
+}
+
+.non-taxable-row:not(.non-taxable-header) {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 0.8fr;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #e5ebf3;
+}
+
+.non-taxable-row input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.non-taxable-row button {
+    grid-column: 1;
+    justify-self: start;
+    width: 180px;
+    max-width: 100%;
+    margin: 6px 0 0;
+}
+
+@media (max-width: 720px) {
+    .non-taxable-header {
+        display: none;
+    }
+
+    .non-taxable-row:not(.non-taxable-header) {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
@@ -375,12 +435,11 @@
     </p>
 
     <div class="non-allowable-grid">
-        <div class="non-allowable-header">
-            <span>Expense description</span>
-            <span>ITA subsection / reference</span>
-            <span>Add-back (RM)</span>
-            <span>Action</span>
-        </div>
+<div class="non-allowable-header">
+    <span>Expense description</span>
+    <span>ITA subsection / reference</span>
+    <span>Add-back (RM)</span>
+</div>
 
         <div id="non-allowable-list"></div>
     </div>
