@@ -193,14 +193,40 @@
 <!-- END CORPORATE TAX COMPUTATION FORMAT -->
 
 
-    <section id="company-information" hidden>
-        <h2>Company Information</h2>
+    
+<section id="company-information" class="learning-mode-section">
+    <div class="learning-mode-heading">
+        <span class="learning-mode-label">UNIVERSAL TAX CALCULATOR</span>
+        <h2>Universal Corporate Tax Computation</h2>
+        <p>
+            Prepare a corporate income tax computation for any
+            company using the relevant figures for its Year of Assessment.
+        </p>
+    </div>
 
-        <p><strong>Company:</strong> Maju Mampan Sdn Bhd</p>
-        <p><strong>Financial Year Ended:</strong> 31 October 2025</p>
-        <p><strong>Year of Assessment:</strong> 2025</p>
-        <p><strong>Company Status:</strong> Malaysian Resident Company</p>
-    </section>
+    <div class="learning-mode-card">
+        <h3>Company Information</h3>
+
+        <label for="company-name">Company Name</label>
+        <input type="text" id="company-name"
+            placeholder="Enter company name">
+
+        <label for="financial-year">Financial Year Ended</label>
+        <input type="date" id="financial-year">
+
+        <label for="year-assessment">Year of Assessment</label>
+        <input type="number" id="year-assessment"
+            placeholder="e.g. 2026">
+
+        <label for="company-status">Company Status</label>
+        <select id="company-status">
+            <option value="">Select company status</option>
+            <option value="Malaysian Resident Company">Malaysian Resident Company</option>
+            <option value="Non-Resident Company">Non-Resident Company</option>
+        </select>
+    </div>
+</section>
+
 
     <section id="tax-input" hidden>
         <h2>Tax Computation Input Form</h2>
