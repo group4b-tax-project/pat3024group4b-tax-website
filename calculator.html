@@ -507,6 +507,7 @@
 </div>
 
 
+
 <!-- 2. ALLOWABLE DEDUCTIONS -->
 <div class="non-allowable-expenses">
 
@@ -515,20 +516,42 @@
     <p>
         Enter allowable expenses under the Income Tax Act 1967.
         Only include deductions that have not already been deducted
-        in arriving at accounting profit.
+        in arriving at accounting profit. Ensure that each item
+        qualifies for tax deduction.
     </p>
+
+    <div class="non-taxable-table">
+
+        <div class="non-taxable-row non-taxable-header">
+            <span>Expense description</span>
+            <span>ITA subsection / reference</span>
+            <span>Deduct (RM)</span>
+        </div>
+
+        <div id="allowable-deduction-list"></div>
+
+    </div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addAllowableDeduction()">
+        + ADD ITEM
+    </button>
 
     <div class="tax-total">
         <label for="deductions">
             Total Allowable Deductions (RM)
         </label>
 
-        <input type="number" id="deductions"
-               placeholder="Enter total allowable deductions"
-               min="0" step="0.01" value="0">
+        <input type="number"
+               id="deductions"
+               min="0"
+               step="0.01"
+               value="0"
+               readonly>
     </div>
-</div>
 
+</div>
 
 <!-- 3. NON-TAXABLE INCOME -->
 <div class="non-allowable-expenses">
@@ -1321,7 +1344,60 @@ function updateNonBusinessIncomeTotal() {
 // Add one blank row when the page loads
 addNonBusinessIncome();
 
-    
+
+// ALLOWABLE DEDUCTIONS
+function addAllowableDeduction() {
+    const list = document.getElementById("allowable-deduction-list");
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-taxable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter expense description";
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "allowable-deduction-item";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.addEventListener("input", updateAllowableDeductionTotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateAllowableDeductionTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateAllowableDeductionTotal();
+}
+
+function updateAllowableDeductionTotal() {
+    const amounts = document.querySelectorAll(".allowable-deduction-item");
+    let total = 0;
+
+    amounts.forEach(function (input) {
+        total += Math.max(0, Number(input.value) || 0);
+    });
+
+    document.getElementById("deductions").value = total.toFixed(2);
+}
+
+// Add one blank row when the page loads
+addAllowableDeduction();
+
 function updateNonTaxableTotal() {
     const total = Array.from(document.querySelectorAll(".non-taxable-item"))
         .reduce((sum, input) => sum + (Number(input.value) || 0), 0);
