@@ -16,6 +16,61 @@
         .non-allowable-row label { margin: 0; }
         .non-allowable-row input { width: 100%; min-width: 0; box-sizing: border-box; }
         @media (max-width: 720px) { .non-allowable-header { display: none; } .non-allowable-row { grid-template-columns: 1fr; gap: 6px; } }
+    
+/* Consistent tax adjustment cards */
+.non-allowable-expenses {
+    background: #fbfdff;
+    border: 1px solid #d5dfed;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0 18px;
+}
+
+.non-allowable-expenses h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.tax-total {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #d5dfed;
+}
+
+.tax-total label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.tax-total input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tax-total p {
+    margin-bottom: 0;
+    font-size: 12px;
+    color: #52647a;
+}
+
+.non-taxable-table {
+    border: 1px solid #d5dfed;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    background: #ffffff;
+}
+
+.non-taxable-header {
+    display: grid;
+    grid-template-columns: 1.4fr 1.5fr 1fr;
+    gap: 8px;
+    font-weight: 600;
+    padding: 8px 0;
+    border-bottom: 1px solid #d5dfed;
+}
+
 </style>
 </head>
 
