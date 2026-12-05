@@ -299,31 +299,46 @@
            min="0" step="0.01" value="0">
 </div>
 
-        <h4>Detailed Non-taxable Income (Working 2)</h4>
-        <p class="tax-input-note">Enter the amount to be deducted for each item. The total below is calculated automatically and flows into the tax computation. Apply the exemption only if the relevant conditions for the year of assessment are satisfied.</p>
-        <div class="non-taxable-table" style="border:1px solid #d5dfed;border-radius:8px;padding:12px;margin:12px 0 18px;background:#fbfdff;">
-          <div class="non-taxable-row" style="display:grid;grid-template-columns:1.4fr 1.5fr 1fr;gap:8px;font-weight:600;padding:8px 0;border-bottom:1px solid #d5dfed;">
-            <span>Note / Particulars</span><span>ITA subsection / reference</span><span>Deduct (RM)</span>
-          </div>
-          <div class="non-taxable-row" style="display:grid;grid-template-columns:1.4fr 1.5fr 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #e5ebf3;">
-            <label for="nontax-1">Note 2: Single-tier dividend</label>
-            <input type="text" id="nontax-ref-1" value="Single-tier dividend exemption; ITA s.108 (historical dividend tax credit context)" readonly aria-label="Single-tier dividend tax reference">
-            <input type="number" id="nontax-1" class="non-taxable-item" min="0" step="0.01" value="0" aria-label="Single-tier dividend deduction amount">
-          </div>
-          <div class="non-taxable-row" style="display:grid;grid-template-columns:1.4fr 1.5fr 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #e5ebf3;">
-            <label for="nontax-2">Note 2: Foreign dividend</label>
-            <input type="text" id="nontax-ref-2" value="P.U.(A) 235/2022, para. 4 (qualifying exemption; YA/conditions apply)" readonly aria-label="Foreign dividend tax reference">
-            <input type="number" id="nontax-2" class="non-taxable-item" min="0" step="0.01" value="0" aria-label="Foreign dividend deduction amount">
-          </div>
-          <div class="non-taxable-row" style="display:grid;grid-template-columns:1.4fr 1.5fr 1fr;gap:8px;align-items:center;padding:9px 0;">
-            <label for="nontax-3">Note 10: Realised gain on equipment purchase</label>
-            <input type="text" id="nontax-ref-3" value="Capital receipt / not taxable as revenue income if capital in nature; check s.4(a) and balancing adjustment rules" readonly aria-label="Equipment gain tax reference">
-            <input type="number" id="nontax-3" class="non-taxable-item" min="0" step="0.01" value="0" aria-label="Equipment gain deduction amount">
-          </div>
-          <label for="non-taxable-income" style="display:block;margin-top:12px;">Total Non-taxable Income (RM)</label>
-          <input type="number" id="non-taxable-income" min="0" step="0.01" value="0" readonly aria-label="Total non-taxable income calculated automatically">
-        </div>
+       <h4>Non-Taxable Income (Working 2)</h4>
 
+<p class="tax-input-note">
+    Add income items that qualify as non-taxable or exempt
+    under the Income Tax Act 1967. Enter the description,
+    relevant tax reference and amount to be deducted.
+    Apply exemptions only when the relevant conditions are satisfied.
+</p>
+
+<div class="non-taxable-table"
+     style="border:1px solid #d5dfed;border-radius:8px;padding:12px;margin:12px 0 18px;background:#fbfdff;">
+
+    <div class="non-taxable-row"
+         style="display:grid;grid-template-columns:1.4fr 1.5fr 1fr;gap:8px;font-weight:600;padding:8px 0;border-bottom:1px solid #d5dfed;">
+        <span>Income description</span>
+        <span>ITA subsection / reference</span>
+        <span>Deduct (RM)</span>
+    </div>
+
+    <div id="non-taxable-list"></div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addNonTaxableIncome()">
+        + ADD INCOME
+    </button>
+
+    <label for="non-taxable-income"
+           style="display:block;margin-top:12px;">
+        Total Non-Taxable Income (RM)
+    </label>
+
+    <input type="number"
+           id="non-taxable-income"
+           min="0"
+           step="0.01"
+           value="0"
+           readonly
+           aria-label="Total non-taxable income calculated automatically">
+</div>
         <h3>3. Capital Allowances and Balancing Adjustments</h3>
 
         <label for="balancing-charge">Balancing Charge (RM)</label>
@@ -926,7 +941,54 @@ document.addEventListener("input", function(event) {
         updateNonAllowableTotal();
     }
 });
+function addNonTaxableIncome() {
+    const list = document.getElementById("non-taxable-list");
 
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-taxable-row";
+    row.style.cssText =
+        "display:grid;grid-template-columns:1.4fr 1.5fr 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #e5ebf3;";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter income description";
+    description.setAttribute("aria-label", "Income description");
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+    reference.setAttribute("aria-label", "Tax reference");
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "non-taxable-item";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.setAttribute("aria-label", "Non-taxable income amount");
+
+    amount.addEventListener("input", updateNonTaxableTotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateNonTaxableTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateNonTaxableTotal();
+}
+
+// Add one blank income row when the page loads.
+addNonTaxableIncome();
+    
 function updateNonTaxableTotal() {
     const total = Array.from(document.querySelectorAll(".non-taxable-item"))
         .reduce((sum, input) => sum + (Number(input.value) || 0), 0);
