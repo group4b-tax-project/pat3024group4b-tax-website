@@ -424,16 +424,35 @@
         <h3>2. Tax Adjustments</h3>
 
 
-<!-- LESS: NON-BUSINESS INCOME -->
+
+<!-- NON-BUSINESS INCOME -->
 <div class="non-allowable-expenses">
 
-    <h4>LESS: Non-Business Income</h4>
+    <h4>Non-Business Income</h4>
 
     <p>
         Enter income included in accounting profit that relates
         to non-business sources and should be excluded from
         business income, where applicable.
     </p>
+
+    <div class="non-taxable-table">
+
+        <div class="non-taxable-row non-taxable-header">
+            <span>Income description</span>
+            <span>ITA subsection / reference</span>
+            <span>Deduct (RM)</span>
+        </div>
+
+        <div id="non-business-list"></div>
+
+    </div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addNonBusinessIncome()">
+        + ADD ITEM
+    </button>
 
     <div class="tax-total">
         <label for="non-business-income">
@@ -445,11 +464,11 @@
                min="0"
                step="0.01"
                value="0"
-               placeholder="Enter non-business income">
+               readonly>
     </div>
 
 </div>
-      
+
 <!-- 1. NON-ALLOWABLE EXPENSES -->
 <div class="non-allowable-expenses">
 
@@ -1246,6 +1265,62 @@ function addNonTaxableIncome() {
 
 // Add one blank income row when the page loads.
 addNonTaxableIncome();
+
+
+// NON-BUSINESS INCOME
+function addNonBusinessIncome() {
+    const list = document.getElementById("non-business-list");
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-taxable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter income description";
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "non-business-item";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.addEventListener("input", updateNonBusinessIncomeTotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateNonBusinessIncomeTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateNonBusinessIncomeTotal();
+}
+
+function updateNonBusinessIncomeTotal() {
+    const amounts = document.querySelectorAll(".non-business-item");
+    let total = 0;
+
+    amounts.forEach(function (input) {
+        total += Math.max(0, Number(input.value) || 0);
+    });
+
+    document.getElementById("non-business-income").value =
+        total.toFixed(2);
+}
+
+// Add one blank row when the page loads
+addNonBusinessIncome();
+
     
 function updateNonTaxableTotal() {
     const total = Array.from(document.querySelectorAll(".non-taxable-item"))
