@@ -641,15 +641,35 @@
 </div>
 
 
-<!-- LESS: DOUBLE DEDUCTION -->
+
+<!-- DOUBLE DEDUCTION -->
 <div class="non-allowable-expenses">
 
-    <h4>LESS: Double Deduction</h4>
+    <h4>Double Deduction</h4>
 
     <p>
         Enter qualifying expenses that are eligible for
         double deduction under the relevant tax provisions.
+        Include only expenses that satisfy the applicable conditions.
     </p>
+
+    <div class="non-taxable-table">
+
+        <div class="non-taxable-row non-taxable-header">
+            <span>Expense description</span>
+            <span>ITA subsection / reference</span>
+            <span>Deduct (RM)</span>
+        </div>
+
+        <div id="double-deduction-list"></div>
+
+    </div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addDoubleDeduction()">
+        + ADD ITEM
+    </button>
 
     <div class="tax-total">
         <label for="double-deductions">
@@ -661,10 +681,11 @@
                min="0"
                step="0.01"
                value="0"
-               placeholder="Enter double deduction">
+               readonly>
     </div>
 
 </div>
+
 
 
         <h3>3. Capital Allowances and Balancing Adjustments</h3>
@@ -1473,6 +1494,62 @@ function updateSpecialDeductionTotal() {
 
 // Add one blank row when the page loads
 addSpecialDeduction();
+
+
+// DOUBLE DEDUCTION
+function addDoubleDeduction() {
+    const list = document.getElementById("double-deduction-list");
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-taxable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter expense description";
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "double-deduction-item";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.addEventListener("input", updateDoubleDeductionTotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateDoubleDeductionTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateDoubleDeductionTotal();
+}
+
+function updateDoubleDeductionTotal() {
+    const amounts = document.querySelectorAll(".double-deduction-item");
+    let total = 0;
+
+    amounts.forEach(function (input) {
+        total += Math.max(0, Number(input.value) || 0);
+    });
+
+    document.getElementById("double-deductions").value =
+        total.toFixed(2);
+}
+
+// Add one blank row when the page loads
+addDoubleDeduction();
+
 
 
 function updateNonTaxableTotal() {
