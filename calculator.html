@@ -7,19 +7,59 @@
     <title>Module 2 - Dynamic Form C Optimization Calculator</title>
     <link rel="stylesheet" href="style.css">
 <style>
-    
+
 /* Consistent tax adjustment cards */
 .non-allowable-expenses {
-    background: #fbfdff;
+    background: #ffffff;
     border: 1px solid #d5dfed;
     border-radius: 8px;
-    padding: 16px;
+    padding: 12px;
     margin: 12px 0 18px;
 }
 
 .non-allowable-expenses h4 {
-    margin-top: 0;
-    margin-bottom: 10px;
+    margin: 0 0 10px;
+    color: #17365d;
+    font-weight: 700;
+}
+
+.non-allowable-expenses p {
+    margin: 8px 0 14px;
+}
+
+.non-allowable-grid {
+    display: grid;
+    gap: 0;
+}
+
+.non-allowable-header,
+.non-allowable-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1.5fr 1fr;
+    gap: 8px;
+    align-items: center;
+}
+
+.non-allowable-header {
+    font-weight: 600;
+    padding: 8px 0;
+    border-bottom: 1px solid #d5dfed;
+}
+
+.non-allowable-row {
+    padding: 9px 0;
+    border-bottom: 1px solid #e5ebf3;
+}
+
+.non-allowable-row input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.non-allowable-row button {
+    grid-column: 1 / -1;
+    width: fit-content;
 }
 
 .tax-total {
@@ -49,17 +89,29 @@
     border: 1px solid #d5dfed;
     border-radius: 8px;
     padding: 12px;
-    margin: 12px 0;
+    margin: 12px 0 18px;
     background: #ffffff;
 }
 
-.non-taxable-header {
+.non-taxable-row {
     display: grid;
     grid-template-columns: 1.4fr 1.5fr 1fr;
     gap: 8px;
-    font-weight: 600;
-    padding: 8px 0;
-    border-bottom: 1px solid #d5dfed;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #e5ebf3;
+}
+
+@media (max-width: 720px) {
+    .non-allowable-header,
+    .non-taxable-header {
+        display: none;
+    }
+
+    .non-allowable-row,
+    .non-taxable-row {
+        grid-template-columns: 1fr;
+    }
 }
 
 </style>
