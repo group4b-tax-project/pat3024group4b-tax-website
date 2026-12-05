@@ -251,19 +251,15 @@
 
         <h3>2. Tax Adjustments</h3>
 
-        <label for="add-back">Total Add Back: Non-Allowable Expenses (RM)</label>
-        <input type="number" id="add-back" value="0" readonly
-               aria-describedby="add-back-help">
-        <p id="add-back-help">Enter only the amount that is tax-disallowed for each item below. The total is calculated automatically and used in the tax computation. Enter 0 for NIL.</p>
-
-
+       
+<!-- 1. NON-ALLOWABLE EXPENSES -->
 <div class="non-allowable-expenses">
+
     <h4>Non-Allowable Expenses / Add-Backs</h4>
 
     <p>
-        Add any expenses that require adjustment under the
-        Income Tax Act 1967. Enter the description, relevant
-        tax reference and disallowed amount.
+        Add expenses that require adjustment under the Income Tax Act 1967.
+        Enter the description, relevant tax reference and disallowed amount.
     </p>
 
     <div class="non-allowable-grid">
@@ -282,43 +278,65 @@
             onclick="addNonAllowableExpense()">
         + ADD EXPENSE
     </button>
+
+    <div class="tax-total">
+        <label for="add-back">Total Add-Back (RM)</label>
+        <input type="number" id="add-back" value="0"
+               readonly aria-describedby="add-back-help">
+        <p id="add-back-help">
+            Automatically calculated from the expenses entered above.
+            Enter 0 for NIL.
+        </p>
+    </div>
 </div>
 
-        <div class="non-allowable-expenses">
+
+<!-- 2. ALLOWABLE DEDUCTIONS -->
+<div class="non-allowable-expenses">
+
     <h4>Allowable Deductions</h4>
 
     <p>
-        Enter the total amount of expenses that are allowable
-        for tax purposes under the Income Tax Act 1967.
-        Only include deductions that have not already been
-        deducted in arriving at accounting profit.
+        Enter allowable expenses under the Income Tax Act 1967.
+        Only include deductions that have not already been deducted
+        in arriving at accounting profit.
     </p>
 
-    <input type="number" id="deductions"
-           placeholder="Enter total allowable deductions"
-           min="0" step="0.01" value="0">
+    <div class="tax-total">
+        <label for="deductions">
+            Total Allowable Deductions (RM)
+        </label>
+
+        <input type="number" id="deductions"
+               placeholder="Enter total allowable deductions"
+               min="0" step="0.01" value="0">
+    </div>
 </div>
 
-       <h4>Non-Taxable Income (Working 2)</h4>
 
-<p class="tax-input-note">
-    Add income items that qualify as non-taxable or exempt
-    under the Income Tax Act 1967. Enter the description,
-    relevant tax reference and amount to be deducted.
-    Apply exemptions only when the relevant conditions are satisfied.
-</p>
+<!-- 3. NON-TAXABLE INCOME -->
+<div class="non-allowable-expenses">
 
-<div class="non-taxable-table"
-     style="border:1px solid #d5dfed;border-radius:8px;padding:12px;margin:12px 0 18px;background:#fbfdff;">
+    <h4>Non-Taxable Income (Working 2)</h4>
 
-    <div class="non-taxable-row"
-         style="display:grid;grid-template-columns:1.4fr 1.5fr 1fr;gap:8px;font-weight:600;padding:8px 0;border-bottom:1px solid #d5dfed;">
-        <span>Income description</span>
-        <span>ITA subsection / reference</span>
-        <span>Deduct (RM)</span>
+    <p>
+        Add income items that qualify as non-taxable or exempt
+        under the Income Tax Act 1967. Enter the description,
+        relevant tax reference and amount to be deducted.
+        Apply exemptions only when the relevant conditions are satisfied.
+    </p>
+
+    <div class="non-taxable-table">
+
+        <div class="non-taxable-row non-taxable-header">
+            <span>Income description</span>
+            <span>ITA subsection / reference</span>
+            <span>Deduct (RM)</span>
+        </div>
+
+        <div id="non-taxable-list"></div>
+
     </div>
-
-    <div id="non-taxable-list"></div>
 
     <button type="button"
             class="learning-mode-button"
@@ -326,19 +344,19 @@
         + ADD INCOME
     </button>
 
-    <label for="non-taxable-income"
-           style="display:block;margin-top:12px;">
-        Total Non-Taxable Income (RM)
-    </label>
+    <div class="tax-total">
+        <label for="non-taxable-income">
+            Total Non-Taxable Income (RM)
+        </label>
 
-    <input type="number"
-           id="non-taxable-income"
-           min="0"
-           step="0.01"
-           value="0"
-           readonly
-           aria-label="Total non-taxable income calculated automatically">
+        <input type="number" id="non-taxable-income"
+               min="0" step="0.01" value="0"
+               readonly
+               aria-label="Total non-taxable income calculated automatically">
+    </div>
+
 </div>
+
         <h3>3. Capital Allowances and Balancing Adjustments</h3>
 
         <label for="balancing-charge">Balancing Charge (RM)</label>
