@@ -209,6 +209,19 @@
 <main>
 
     <section id="module-intro">
+<div class="module-selection-buttons">
+
+    <button type="button"
+            onclick="showTaxSection('tax-computation-format')">
+        CORPORATE TAX COMPUTATION FORMAT
+    </button>
+
+    <button type="button"
+            onclick="showTaxSection('tax-calculator-section')">
+        TAX CALCULATOR
+    </button>
+
+</div>   
         <h2>Corporate Tax Calculator</h2>
 
         <p>
@@ -236,7 +249,7 @@
     </section>
 
 <!-- CORPORATE TAX COMPUTATION FORMAT -->
-<section id="tax-computation-format" class="learning-mode-section">
+<section id="tax-calculator-section" class="calculator-section" style="display: none;">
 
     <div class="calculator-heading">
         <span class="learning-mode-label">TAX COMPUTATION GUIDE</span>
@@ -366,7 +379,7 @@
 
 
     
-<section id="company-information" class="calculator-section">
+<section id="tax-calculator-section" class="calculator-section">
     <div class="calculator-heading">
         <span class="learning-mode-label">TAX CALCULATOR</span>
         <h2>Corporate Tax Computation</h2>
@@ -1971,6 +1984,19 @@ function toggleModuleCompletion(moduleId) {
     };
 
     document.body.appendChild(script);
+}
+function showTaxSection(sectionId) {
+
+    const sections = [
+        "tax-computation-format",
+        "tax-calculator-section"
+    ];
+
+    sections.forEach(function(id) {
+        document.getElementById(id).style.display =
+            id === sectionId ? "block" : "none";
+    });
+
 }
 </script>
 <script>updateNonAllowableTotal();</script>
