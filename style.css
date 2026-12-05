@@ -1638,7 +1638,7 @@ footer {
    AaDab OPTIMIZATION LEARNING GUIDE
 ========================================= */
 
-.aadab-learning-guide {
+.tax-planning-guide {
     background-color: #f4f7fc;
     border: 1px solid #d5dfed;
     border-left: 5px solid #2475c7;
@@ -1647,17 +1647,17 @@ footer {
     margin: 25px 0;
 }
 
-.aadab-learning-guide h3 {
+.tax-planning-guide h3 {
     color: #17365d;
     margin-bottom: 15px;
 }
 
-.aadab-learning-guide > p {
+.tax-planning-guide > p {
     color: #40536b;
     line-height: 1.7;
 }
 
-.aadab-guide-item {
+.tax-planning-item {
     background-color: #ffffff;
     border: 1px solid #d5dfed;
     border-radius: 8px;
@@ -1665,18 +1665,18 @@ footer {
     margin: 15px 0;
 }
 
-.aadab-guide-item h4 {
+.tax-planning-item h4 {
     color: #17365d;
     margin-bottom: 10px;
 }
 
-.aadab-guide-item p {
+.tax-planning-item p {
     color: #52647a;
     line-height: 1.6;
     margin-bottom: 0;
 }
 
-.aadab-learning-guide .aadab-warning {
+.tax-planning-guide .tax-planning-warning {
     background-color: #fff8e7;
     border-left: 4px solid #d99a24;
     border-radius: 5px;
@@ -1689,11 +1689,11 @@ footer {
 /* Mobile responsive design */
 
 @media screen and (max-width: 600px) {
-    .aadab-learning-guide {
+    .tax-planning-guide {
         padding: 17px;
     }
 
-    .aadab-guide-item {
+    .tax-planning-item {
         padding: 14px;
     }
 }
