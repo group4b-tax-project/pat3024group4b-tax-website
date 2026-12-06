@@ -899,8 +899,41 @@
     </div>
 </div>
 
+
+<h3>4. Business Losses Brought Forward</h3>
+
+<div class="non-allowable-expenses">
+    <h4>Unabsorbed Business Losses Brought Forward</h4>
+    <p>
+        Enter the description, relevant tax reference and
+        eligible business loss balance brought forward.
+    </p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Business loss description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="business-loss-bf-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('business-loss-bf')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="business-loss-bf">
+            Total Business Losses Brought Forward (RM)
+        </label>
+        <input type="number" id="business-loss-bf"
+            value="0" readonly>
+    </div>
+</div>
+
     
-<h3>4. Other Income and Donations</h3>
+<h3>5. Other Income and Donations</h3>
 
 <!-- OTHER STATUTORY INCOME -->
 <div class="non-allowable-expenses">
@@ -986,7 +1019,7 @@
 </div>
 
 
-<h3>5. Additional Tax Planning Adjustments</h3>
+<h3>6. Additional Tax Planning Adjustments</h3>
 
 <p>
     Enter any additional deductions or capital allowances
@@ -1649,7 +1682,7 @@ function calculateTax() {
 const nonNegativeFields = [
     "add-back",
     "deductions",
-    "non-taxable-income",
+    "non-taxable-income", 
     "non-business-income",
     "double-deductions",
     "balancing-charge",
@@ -2273,6 +2306,7 @@ function resetCalculator() {
         "non-business-income",
         "non-taxable-income",
         "current-year-business-loss",
+        "business-loss-bf",
         "double-deductions",
         "optimized-deductions",
         "optimized-capital-allowance"
@@ -2302,7 +2336,15 @@ function resetCalculator() {
         if (list) list.innerHTML = "";
     });
 
-    // Clear Section 4 dynamic containers
+// Clear Section 4 dynamic containers
+[
+    "business-loss-bf-list"
+].forEach(id => {
+    const list = document.getElementById(id);
+    if (list) list.innerHTML = "";
+});
+
+// Clear Section 5 dynamic containers
 [
     "other-income-list",
     "current-year-business-loss-list",
@@ -2311,16 +2353,6 @@ function resetCalculator() {
     const list = document.getElementById(id);
     if (list) list.innerHTML = "";
 });
-
-    // Clear Section 5 dynamic containers
-    [
-        "optimized-deductions-list",
-        "optimized-capital-allowance-list"
-    ].forEach(id => {
-        const list = document.getElementById(id);
-        if (list) list.innerHTML = "";
-    });
-
     // Reset all total fields
     document.querySelectorAll(".tax-total input").forEach(input => {
         input.value = "0";
