@@ -1638,6 +1638,21 @@ document.addEventListener("input", function(event) {
     }
 });
 
+let latestTaxResults = null;
+
+// Clear saved results whenever tax inputs are changed
+document.addEventListener("input", function(event) {
+    if (event.target.closest("#tax-input")) {
+        latestTaxResults = null;
+    }
+});
+
+document.addEventListener("change", function(event) {
+    if (event.target.closest("#tax-input")) {
+        latestTaxResults = null;
+    }
+});
+    
 function calculateTax() {
     // CHECK REQUIRED INPUTS BEFORE CALCULATION
 
@@ -1743,8 +1758,8 @@ const nonNegativeFields = [
     "approved-donations",
     "optimized-deductions",
     "optimized-capital-allowance",
-    "special-deduction"
-    "business-loss-bf",
+"special-deduction",
+"business-loss-bf",
 "current-year-business-loss",
 "tax-rebate-credit",
 "investment-incentives"
@@ -1966,12 +1981,21 @@ const optimized = calculateScenario(
 // 5. Calculate tax savings after rebates and credits
 const taxSavings =
     unoptimized.finalTaxPayable - optimized.finalTaxPayable;
-
+    
 // 5A. Calculate percentage reduction in final tax payable
 const taxReductionPercentage =
     unoptimized.finalTaxPayable > 0
         ? (taxSavings / unoptimized.finalTaxPayable) * 100
         : 0;
+    
+// Store the latest calculation for student submission
+latestTaxResults = {
+    unoptimized,
+    optimized,
+    taxSavings,
+    taxReductionPercentage
+};
+
     // 6. Format Malaysian Ringgit
     function formatRM(amount) {
         return "RM " + amount.toLocaleString("en-MY", {
@@ -2213,8 +2237,10 @@ ${buildScenarioTable(
 
     `;
 }
+
 async function submitTaxComputation() {
     const status = document.getElementById("submission-status");
+    const resultArea = document.getElementById("calculation-result");
 
     // Get student details saved on the HOME page
     const studentName =
@@ -2230,83 +2256,103 @@ async function submitTaxComputation() {
         return;
     }
 
-    // Make sure the student has calculated the tax first
-    const resultArea = document.getElementById("calculation-result");
-
-    if (!resultArea.innerText.includes("Detailed Tax Computation Results")) {
+    // Ensure the latest tax calculation exists
+    if (
+        !latestTaxResults ||
+        !resultArea.innerText.includes("Detailed Tax Computation Results")
+    ) {
         status.textContent =
             "Please complete your tax computation and click CALCULATE TAX first.";
         status.style.color = "red";
         return;
     }
 
-    // Get input amounts
+    // Retrieve input amounts
     function getAmount(id) {
-        return Number(document.getElementById(id).value) || 0;
+        const field = document.getElementById(id);
+        return field ? Number(field.value) || 0 : 0;
     }
-
-    const pbt = getAmount("profit-before-tax");
-    const nonAllowable = getAmount("add-back");
-    const allowableDeductions = getAmount("deductions");
-    const nonTaxableIncome = getAmount("non-taxable-income");
-    const balancingCharge = getAmount("balancing-charge");
-    const currentCA = getAmount("capital-allowance");
-    const broughtForwardCA = getAmount("capital-allowance-bf");
-    const industrialBuildingAllowance =
-        getAmount("industrial-building-allowance");
-    const otherIncome = getAmount("other-income");
-    const donations = getAmount("approved-donations");
-    const doubleDeductions = getAmount("double-deductions");
-    const extraCA = getAmount("optimized-capital-allowance");
-    const specialDeduction = getAmount("special-deduction");
-
-// Calculate the Tax Planning computation
-    const adjustedIncome =
-        pbt + nonAllowable - allowableDeductions
-        - nonTaxableIncome - doubleDeductions
-        - specialDeduction + balancingCharge;
-
-    const totalCA = currentCA + broughtForwardCA + extraCA;
-
-    const caAbsorbed = Math.min(
-        totalCA,
-        Math.max(0, adjustedIncome)
-    );
-
-    const statutoryIncome = Math.max(
-        0,
-        adjustedIncome - caAbsorbed - industrialBuildingAllowance
-    );
-
-    const aggregateIncome = statutoryIncome + otherIncome;
-
-    const allowableDonations = Math.min(
-        donations,
-        aggregateIncome * 0.10
-    );
-
-    const chargeableIncome = Math.max(
-        0,
-        aggregateIncome - allowableDonations
-    );
-
-const taxPayable = finalTaxPayable;
-    // Include the displayed computation as a full text record
-    const fullTaxComputation = resultArea.innerText;
 
     const submissionData = {
         studentName: studentName,
         matricNo: matricNo,
         caseStudy: "the company",
-        profitBeforeTax: pbt,
-        nonAllowable: nonAllowable,
-        allowableDeductions: allowableDeductions,
-        doubleDeductions: doubleDeductions,
-        statutoryIncome: statutoryIncome,
-        capitalAllowances: totalCA,
-        chargeableIncome: chargeableIncome,
-        taxPayable: taxPayable,
-        fullTaxComputation: fullTaxComputation
+
+        companyName:
+            document.getElementById("company-name").value,
+
+        financialYear:
+            document.getElementById("financial-year").value,
+
+        yearAssessment:
+            document.getElementById("year-assessment").value,
+
+        companyStatus:
+            document.getElementById("company-status").value,
+
+        profitBeforeTax: getAmount("profit-before-tax"),
+        nonAllowable: getAmount("add-back"),
+        allowableDeductions: getAmount("deductions"),
+        nonBusinessIncome: getAmount("non-business-income"),
+        nonTaxableIncome: getAmount("non-taxable-income"),
+        doubleDeductions: getAmount("double-deductions"),
+        specialDeduction: getAmount("special-deduction"),
+        balancingCharge: getAmount("balancing-charge"),
+
+        capitalAllowance: getAmount("capital-allowance"),
+        capitalAllowanceBF: getAmount("capital-allowance-bf"),
+        industrialBuildingAllowance:
+            getAmount("industrial-building-allowance"),
+
+        businessLossBF: getAmount("business-loss-bf"),
+        currentYearBusinessLoss:
+            getAmount("current-year-business-loss"),
+
+        otherIncome: getAmount("other-income"),
+        approvedDonations: getAmount("approved-donations"),
+
+        optimizedDeductions:
+            getAmount("optimized-deductions"),
+
+        optimizedCapitalAllowance:
+            getAmount("optimized-capital-allowance"),
+
+        taxRebateCredit: getAmount("tax-rebate-credit"),
+        investmentIncentives:
+            getAmount("investment-incentives"),
+
+        // Use the actual results from calculateTax()
+        unoptimizedChargeableIncome:
+            latestTaxResults.unoptimized.chargeableIncome,
+
+        unoptimizedTaxPayable:
+            latestTaxResults.unoptimized.finalTaxPayable,
+
+        optimizedChargeableIncome:
+            latestTaxResults.optimized.chargeableIncome,
+
+        optimizedTaxPayable:
+            latestTaxResults.optimized.finalTaxPayable,
+
+        taxSavings: latestTaxResults.taxSavings,
+
+        taxReductionPercentage:
+            latestTaxResults.taxReductionPercentage,
+
+        // Preserve existing submission fields
+        statutoryIncome:
+            latestTaxResults.optimized.statutoryBusinessIncome,
+
+        capitalAllowances:
+            latestTaxResults.optimized.totalCapitalAllowances,
+
+        chargeableIncome:
+            latestTaxResults.optimized.chargeableIncome,
+
+        taxPayable:
+            latestTaxResults.optimized.finalTaxPayable,
+
+        fullTaxComputation: resultArea.innerText
     };
 
     status.textContent = "Submitting your computation...";
@@ -2326,7 +2372,7 @@ const taxPayable = finalTaxPayable;
         );
 
         status.textContent =
-            "Submission sent. Please check with your lecturer or verify that your record appears in the Google Sheet.";
+            "Submission sent. Please verify that your record appears in the Google Sheet.";
         status.style.color = "green";
 
     } catch (error) {
@@ -2336,7 +2382,8 @@ const taxPayable = finalTaxPayable;
 
         console.error("Tax computation submission error:", error);
     }
-}      
+}
+
 const taxAdjustmentAnswers = {
     1: {
         answer: "b",
