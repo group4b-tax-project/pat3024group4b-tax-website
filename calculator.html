@@ -814,7 +814,7 @@
     </div>
 
     <button type="button" class="learning-mode-button"
-        onclick="addCapitalAllowanceItem('balancing-charge')">
+        onclick="addTaxComputationItem('balancing-charge')">
         + ADD ITEM
     </button>
 
@@ -839,7 +839,7 @@
     </div>
 
     <button type="button" class="learning-mode-button"
-        onclick="addCapitalAllowanceItem('capital-allowance')">
+        onclick="addTaxComputationItem('capital-allowance')">
         + ADD ITEM
     </button>
 
@@ -864,7 +864,7 @@
     </div>
 
     <button type="button" class="learning-mode-button"
-        onclick="addCapitalAllowanceItem('capital-allowance-bf')">
+        onclick="addTaxComputationItem('capital-allowance-bf')">
         + ADD ITEM
     </button>
 
@@ -889,7 +889,7 @@
     </div>
 
     <button type="button" class="learning-mode-button"
-        onclick="addCapitalAllowanceItem('industrial-building-allowance')">
+        onclick="addTaxComputationItem('industrial-building-allowance')">
         + ADD ITEM
     </button>
 
@@ -899,15 +899,59 @@
     </div>
 </div>
 
-        <h3>4. Other Income and Donations</h3>
+    
+<h3>4. Other Income and Donations</h3>
 
-<label for="other-income">Other Statutory Income (RM)</label>
-<input type="number" id="other-income"
-       placeholder="Enter other statutory income">
+<!-- OTHER STATUTORY INCOME -->
+<div class="non-allowable-expenses">
+    <h4>Other Statutory Income</h4>
+    <p>Enter the income description, relevant tax reference and amount, where applicable.</p>
 
-<label for="approved-donations">Approved Donations (RM)</label>
-<input type="number" id="approved-donations"
-       placeholder="Enter approved donations">
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Income description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="other-income-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('other-income')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="other-income">Total Other Statutory Income (RM)</label>
+        <input type="number" id="other-income" value="0" readonly>
+    </div>
+</div>
+
+<!-- APPROVED DONATIONS -->
+<div class="non-allowable-expenses">
+    <h4>Approved Donations</h4>
+    <p>Enter the donation description, relevant tax reference and amount, where applicable.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Donation description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="approved-donations-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('approved-donations')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="approved-donations">Total Approved Donations (RM)</label>
+        <input type="number" id="approved-donations" value="0" readonly>
+    </div>
+</div>
+
 
 <h3>5. Additional Tax Planning Adjustments</h3>
 
@@ -1053,7 +1097,7 @@ function addNonAllowableExpense() {
 
 // MODULE 2 - CAPITAL ALLOWANCES DYNAMIC ITEMS
 
-function addCapitalAllowanceItem(type) {
+function addTaxComputationItem(type) {
 
     const list = document.getElementById(type + "-list");
 
@@ -1081,7 +1125,7 @@ function addCapitalAllowanceItem(type) {
     amount.className = "capital-allowance-amount";
 
     amount.addEventListener("input", function() {
-        updateCapitalAllowanceTotal(type);
+        updateTaxComputationTotal(type);
     });
 
     const removeButton = document.createElement("button");
@@ -1090,19 +1134,19 @@ function addCapitalAllowanceItem(type) {
 
     removeButton.addEventListener("click", function() {
         row.remove();
-        updateCapitalAllowanceTotal(type);
+        updateTaxComputationTotal(type);
     });
 
     row.append(description, reference, amount, removeButton);
     list.appendChild(row);
 
-    updateCapitalAllowanceTotal(type);
+    updateTaxComputationTotal(type);
 }
 
 
 // UPDATE CAPITAL ALLOWANCE TOTALS
 
-function updateCapitalAllowanceTotal(type) {
+function updateTaxComputationTotal(type) {
 
     const list = document.getElementById(type + "-list");
     const totalField = document.getElementById(type);
@@ -1117,6 +1161,7 @@ function updateCapitalAllowanceTotal(type) {
 
     totalField.value = total.toFixed(2);
 }
+
 
 
 addNonAllowableExpense();
