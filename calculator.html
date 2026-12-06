@@ -415,132 +415,178 @@
 </section>
 
 <!-- CORPORATE TAX COMPUTATION FORMAT -->
-<section id="tax-computation-format" class="calculator-section" style="display: none;">
 
-    <div class="calculator-heading">
-        <span class="learning-mode-label">TAX COMPUTATION GUIDE</span>
+<section id="tax-computation-format" class="tax-format-section">
 
-        <h2>Corporate Tax Computation Format</h2>
-
+    <div class="tax-format-heading">
+        <span class="format-label">TAX COMPUTATION GUIDE</span>
+        <h2>Corporate Income Tax Computation</h2>
         <p>
-            Follow this format when preparing the company's
-            corporate income tax computation.
+            Complete format for preparing a company's corporate
+            income tax computation under the Income Tax Act 1967.
         </p>
     </div>
 
-    <div class="tax-computation-format">
+    <!-- COMPANY INFORMATION -->
+    <div class="format-info-card">
+        <h3>Company Information</h3>
+        <p><strong>Company Name:</strong> __________________________</p>
+        <p><strong>Year of Assessment:</strong> _______________________</p>
+        <p><strong>Basis Period:</strong> ______________________________</p>
+        <p><strong>Business Activity:</strong> __________________________</p>
+    </div>
 
-        <table class="tax-computation-table">
+    <!-- MAIN TAX COMPUTATION -->
+    <h3 class="format-section-title">PART A: CORPORATE TAX COMPUTATION</h3>
+
+    <div class="tax-table-wrapper">
+        <table class="full-tax-table">
             <thead>
                 <tr>
                     <th>Particulars</th>
                     <th>Amount (RM)</th>
                 </tr>
             </thead>
-
             <tbody>
-                <tr>
-                    <td>Profit Before Tax</td>
-                    <td>XXX</td>
-                </tr>
+                <tr class="table-category"><td colspan="2">1. BUSINESS INCOME</td></tr>
+                <tr><td>Profit Before Tax as per Statement of Comprehensive Income</td><td>XXX</td></tr>
 
-                <tr>
-                    <td>Add: Non-Allowable Expenses</td>
-                    <td>XXX</td>
-                </tr>
+                <tr class="table-category"><td colspan="2">2. ADD: NON-ALLOWABLE EXPENSES</td></tr>
+                <tr><td>Depreciation</td><td>XXX</td></tr>
+                <tr><td>Private and Domestic Expenses</td><td>XXX</td></tr>
+                <tr><td>Income Tax Expenses</td><td>XXX</td></tr>
+                <tr><td>General Provisions and Unrealised Losses (where disallowed)</td><td>XXX</td></tr>
+                <tr><td>Capital Expenditure Charged to Profit or Loss</td><td>XXX</td></tr>
+                <tr><td>Non-Approved Donations</td><td>XXX</td></tr>
+                <tr><td>Other Non-Allowable Expenses</td><td>XXX</td></tr>
+                <tr class="table-total"><td>Total Non-Allowable Expenses</td><td>XXX</td></tr>
 
-                <tr>
-                    <td>Less: Allowable Deductions</td>
-                    <td>(XXX)</td>
-                </tr>
+                <tr class="table-category"><td colspan="2">3. LESS: ALLOWABLE DEDUCTIONS</td></tr>
+                <tr><td>Expenses Not Charged in Profit or Loss but Wholly and Exclusively Incurred</td><td>(XXX)</td></tr>
+                <tr><td>Other Allowable Business Expenses</td><td>(XXX)</td></tr>
+                <tr class="table-total"><td>Total Allowable Deductions</td><td>(XXX)</td></tr>
 
-                <tr>
-                    <td>Less: Non-Taxable Income</td>
-                    <td>(XXX)</td>
-                </tr>
+                <tr><td>Adjusted Business Income</td><td>XXX</td></tr>
 
-                <tr>
-                    <td>Less: Special Deduction</td>
-                    <td>(XXX)</td>
-                </tr>
+                <tr class="table-category"><td colspan="2">4. TAX INCENTIVES AND SPECIAL DEDUCTIONS</td></tr>
+                <tr><td>Double Deductions</td><td>(XXX)</td></tr>
+                <tr><td>Special Deductions</td><td>(XXX)</td></tr>
+                <tr><td>Other Qualifying Deductions</td><td>(XXX)</td></tr>
+                <tr class="table-total"><td>Adjusted Income</td><td>XXX</td></tr>
 
-                <tr>
-                    <td><strong>Adjusted Business Income</strong></td>
-                    <td><strong>XXX</strong></td>
-                </tr>
+                <tr class="table-category"><td colspan="2">5. STATUTORY BUSINESS INCOME</td></tr>
+                <tr><td>Add: Balancing Charge</td><td>XXX</td></tr>
+                <tr><td>Less: Capital Allowances</td><td>(XXX)</td></tr>
+                <tr><td>Less: Industrial Building Allowance</td><td>(XXX)</td></tr>
+                <tr><td>Less: Unabsorbed Capital Allowances Brought Forward</td><td>(XXX)</td></tr>
+                <tr class="table-total"><td>Statutory Business Income</td><td>XXX</td></tr>
 
-                <tr>
-                    <td>Add: Balancing Charge</td>
-                    <td>XXX</td>
-                </tr>
+                <tr class="table-category"><td colspan="2">6. OTHER SOURCES OF INCOME</td></tr>
+                <tr><td>Statutory Rental Income</td><td>XXX</td></tr>
+                <tr><td>Statutory Interest Income</td><td>XXX</td></tr>
+                <tr><td>Statutory Dividend Income (where taxable)</td><td>XXX</td></tr>
+                <tr><td>Other Statutory Income</td><td>XXX</td></tr>
+                <tr class="table-total"><td>Aggregate Income</td><td>XXX</td></tr>
 
-                <tr>
-                    <td>Less: Capital Allowances</td>
-                    <td>(XXX)</td>
-                </tr>
+                <tr class="table-category"><td colspan="2">7. LESS: DEDUCTIONS FROM AGGREGATE INCOME</td></tr>
+                <tr><td>Approved Donations</td><td>(XXX)</td></tr>
+                <tr><td>Current Year Business Losses (where allowable)</td><td>(XXX)</td></tr>
+                <tr><td>Unabsorbed Business Losses Brought Forward</td><td>(XXX)</td></tr>
+                <tr><td>Other Applicable Deductions</td><td>(XXX)</td></tr>
+                <tr class="table-total"><td>Total Income</td><td>XXX</td></tr>
 
-                <tr>
-                    <td>Less: Industrial Building Allowance</td>
-                    <td>(XXX)</td>
-                </tr>
+                <tr class="table-category"><td colspan="2">8. CHARGEABLE INCOME</td></tr>
+                <tr><td>Less: Further Applicable Exemptions / Deductions, if any</td><td>(XXX)</td></tr>
+                <tr class="table-final"><td>CHARGEABLE INCOME</td><td>XXX</td></tr>
 
-                <tr>
-                    <td><strong>Statutory Business Income</strong></td>
-                    <td><strong>XXX</strong></td>
-                </tr>
-
-                <tr>
-                    <td>Add: Other Statutory Income</td>
-                    <td>XXX</td>
-                </tr>
-
-                <tr>
-                    <td><strong>Aggregate Income</strong></td>
-                    <td><strong>XXX</strong></td>
-                </tr>
-
-                <tr>
-                    <td>Less: Approved Donations</td>
-                    <td>(XXX)</td>
-                </tr>
-
-                <tr>
-                    <td>Less: Other Applicable Deductions</td>
-                    <td>(XXX)</td>
-                </tr>
-
-                <tr>
-                    <td><strong>Chargeable Income</strong></td>
-                    <td><strong>XXX</strong></td>
-                </tr>
-
-                <tr>
-                    <td>Corporate Income Tax</td>
-                    <td>XXX</td>
-                </tr>
-
-                <tr>
-                    <td>Less: Tax Rebates / Credits, if applicable</td>
-                    <td>(XXX)</td>
-                </tr>
-
-                <tr class="final-row">
-                    <td><strong>Tax Payable</strong></td>
-                    <td><strong>XXX</strong></td>
-                </tr>
+                <tr class="table-category"><td colspan="2">9. CORPORATE INCOME TAX PAYABLE</td></tr>
+                <tr><td>Corporate Income Tax Based on Applicable Tax Rates</td><td>XXX</td></tr>
+                <tr><td>Less: Tax Rebates / Credits, if applicable</td><td>(XXX)</td></tr>
+                <tr><td>Less: Tax Instalments / Tax Credits, if applicable</td><td>(XXX)</td></tr>
+                <tr class="table-final"><td>BALANCE OF TAX PAYABLE</td><td>XXX</td></tr>
             </tbody>
         </table>
+    </div>
 
-        <p class="tax-computation-note">
-            Note: Enter NIL where no adjustment or deduction applies.
-            This is a general computation format. The actual tax
-            treatment depends on the relevant tax provisions and
-            the company's circumstances.
-        </p>
+    <!-- CAPITAL ALLOWANCE SCHEDULE -->
+    <h3 class="format-section-title">PART B: CAPITAL ALLOWANCE SCHEDULE</h3>
 
+    <div class="tax-table-wrapper">
+        <table class="full-tax-table">
+            <thead>
+                <tr>
+                    <th>Particulars</th>
+                    <th>Amount (RM)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Qualifying Expenditure (QE)</td><td>XXX</td></tr>
+                <tr><td>Less: Initial Allowance (IA)</td><td>(XXX)</td></tr>
+                <tr><td>Less: Annual Allowance (AA)</td><td>(XXX)</td></tr>
+                <tr><td>Capital Allowance for Current Year</td><td>XXX</td></tr>
+                <tr><td>Add: Unabsorbed Capital Allowance Brought Forward</td><td>XXX</td></tr>
+                <tr><td>Less: Capital Allowance Utilised</td><td>(XXX)</td></tr>
+                <tr class="table-final"><td>Unabsorbed Capital Allowance Carried Forward</td><td>XXX</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- BUSINESS LOSS SCHEDULE -->
+    <h3 class="format-section-title">PART C: BUSINESS LOSS SCHEDULE</h3>
+
+    <div class="tax-table-wrapper">
+        <table class="full-tax-table">
+            <thead>
+                <tr>
+                    <th>Particulars</th>
+                    <th>Amount (RM)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Business Loss Brought Forward</td><td>XXX</td></tr>
+                <tr><td>Add: Current Year Adjusted Business Loss</td><td>XXX</td></tr>
+                <tr><td>Less: Business Loss Utilised</td><td>(XXX)</td></tr>
+                <tr class="table-final"><td>Unabsorbed Business Loss Carried Forward</td><td>XXX</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- BALANCING CHARGE / ALLOWANCE -->
+    <h3 class="format-section-title">PART D: BALANCING CHARGE / BALANCING ALLOWANCE</h3>
+
+    <div class="tax-table-wrapper">
+        <table class="full-tax-table">
+            <thead>
+                <tr>
+                    <th>Particulars</th>
+                    <th>Amount (RM)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Disposal Value</td><td>XXX</td></tr>
+                <tr><td>Tax Written Down Value (TWDV)</td><td>XXX</td></tr>
+                <tr><td>Balancing Charge, if applicable</td><td>XXX</td></tr>
+                <tr><td>Balancing Allowance, if applicable</td><td>XXX</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- IMPORTANT NOTES -->
+    <div class="format-note">
+        <h3>Important Notes</h3>
+        <ul>
+            <li>Use NIL for every relevant item where no adjustment or amount applies.</li>
+            <li>Non-allowable expenses must be added back where required.</li>
+            <li>Capital allowances are claimed subject to qualifying expenditure and applicable tax rules.</li>
+            <li>Business losses and capital allowances must be tracked separately.</li>
+            <li>Approved donations are subject to the applicable statutory restrictions.</li>
+            <li>Apply the correct corporate income tax rate based on the company's eligibility and Year of Assessment.</li>
+            <li>Pioneer Status and Investment Tax Allowance should be considered separately according to their respective incentive conditions.</li>
+        </ul>
     </div>
 
 </section>
+
 <!-- END CORPORATE TAX COMPUTATION FORMAT -->
 
 
