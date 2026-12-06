@@ -796,30 +796,108 @@
 
 
 
-        <h3>3. Capital Allowances and Balancing Adjustments</h3>
+       
+<h3>3. Capital Allowances and Balancing Adjustments</h3>
 
-        <label for="balancing-charge">Balancing Charge (RM)</label>
-        <input type="number" id="balancing-charge"
-               placeholder="Enter balancing charge">
+<!-- BALANCING CHARGE -->
+<div class="non-allowable-expenses">
+    <h4>Balancing Charge</h4>
+    <p>Enter the description, relevant tax reference and balancing charge amount, where applicable.</p>
 
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Asset / adjustment description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="balancing-charge-list"></div>
+    </div>
 
-        <label for="capital-allowance">Current Year Capital Allowances (RM)</label>
-        <input type="number" id="capital-allowance"
-               min="0" step="0.01"
-               placeholder="Enter current year capital allowances">
+    <button type="button" class="learning-mode-button"
+        onclick="addCapitalAllowanceItem('balancing-charge')">
+        + ADD ITEM
+    </button>
 
-        <label for="capital-allowance-bf">Unabsorbed Capital Allowances Brought Forward (RM)</label>
-        <input type="number" id="capital-allowance-bf"
-               min="0" step="0.01"
-               placeholder="Enter capital allowances brought forward">
+    <div class="tax-total">
+        <label for="balancing-charge">Total Balancing Charge (RM)</label>
+        <input type="number" id="balancing-charge" value="0" readonly>
+    </div>
+</div>
 
-        <label for="industrial-building-allowance">
-    Less: Industrial Building Allowance (RM)
-</label>
-<input type="number" id="industrial-building-allowance"
-       min="0" step="0.01"
-       placeholder="Enter industrial building allowance">
+<!-- CURRENT YEAR CAPITAL ALLOWANCES -->
+<div class="non-allowable-expenses">
+    <h4>Current Year Capital Allowances</h4>
+    <p>Enter qualifying assets and their current year capital allowances.</p>
 
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Asset description</span>
+            <span>Schedule 3 / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="capital-allowance-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addCapitalAllowanceItem('capital-allowance')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="capital-allowance">Total Current Year Capital Allowances (RM)</label>
+        <input type="number" id="capital-allowance" value="0" readonly>
+    </div>
+</div>
+
+<!-- CAPITAL ALLOWANCES BROUGHT FORWARD -->
+<div class="non-allowable-expenses">
+    <h4>Unabsorbed Capital Allowances Brought Forward</h4>
+    <p>Enter the brought-forward capital allowance balances and relevant references.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Description</span>
+            <span>Tax reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="capital-allowance-bf-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addCapitalAllowanceItem('capital-allowance-bf')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="capital-allowance-bf">Total Capital Allowances Brought Forward (RM)</label>
+        <input type="number" id="capital-allowance-bf" value="0" readonly>
+    </div>
+</div>
+
+<!-- INDUSTRIAL BUILDING ALLOWANCE -->
+<div class="non-allowable-expenses">
+    <h4>Industrial Building Allowance</h4>
+    <p>Enter qualifying industrial building details and the applicable allowance.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Building description</span>
+            <span>Schedule 3 / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="industrial-building-allowance-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addCapitalAllowanceItem('industrial-building-allowance')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="industrial-building-allowance">Total Industrial Building Allowance (RM)</label>
+        <input type="number" id="industrial-building-allowance" value="0" readonly>
+    </div>
+</div>
 
         <h3>4. Other Income and Donations</h3>
 
@@ -972,7 +1050,75 @@ function addNonAllowableExpense() {
     updateNonAllowableTotal();
 }
 
-// Add one blank expense row when the page loads.
+
+// MODULE 2 - CAPITAL ALLOWANCES DYNAMIC ITEMS
+
+function addCapitalAllowanceItem(type) {
+
+    const list = document.getElementById(type + "-list");
+
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-allowable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter description";
+    description.setAttribute("aria-label", "Asset or adjustment description");
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter tax reference";
+    reference.setAttribute("aria-label", "Tax reference");
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.className = "capital-allowance-amount";
+
+    amount.addEventListener("input", function() {
+        updateCapitalAllowanceTotal(type);
+    });
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+
+    removeButton.addEventListener("click", function() {
+        row.remove();
+        updateCapitalAllowanceTotal(type);
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateCapitalAllowanceTotal(type);
+}
+
+
+// UPDATE CAPITAL ALLOWANCE TOTALS
+
+function updateCapitalAllowanceTotal(type) {
+
+    const list = document.getElementById(type + "-list");
+    const totalField = document.getElementById(type);
+
+    if (!list || !totalField) return;
+
+    let total = 0;
+
+    list.querySelectorAll(".capital-allowance-amount").forEach(input => {
+        total += Number(input.value) || 0;
+    });
+
+    totalField.value = total.toFixed(2);
+}
+
+
 addNonAllowableExpense();
 
 function updateNonAllowableTotal() {
