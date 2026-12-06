@@ -4148,3 +4148,46 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* MODULE 2 - TAX PLANNING EXAMPLES GUIDE */
+.tax-planning-guide {
+    background: #f0f6ff;
+    border: 1px solid #d5e5fa;
+    border-left: 5px solid #2475c7;
+    border-radius: 14px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.tax-planning-guide h3 {
+    color: #16345c;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.tax-planning-guide .tax-planning-item {
+    background: #ffffff;
+    border: 1px solid #dce7f5;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.tax-planning-guide .tax-planning-item h4 {
+    color: #1d4ed8;
+    margin-bottom: 10px;
+}
+
+.tax-planning-guide ul {
+    padding-left: 22px;
+    color: #475569;
+    line-height: 1.8;
+}
+
+.tax-planning-guide .tax-planning-warning {
+    background: #fff8e8;
+    border-radius: 8px;
+    padding: 14px;
+    color: #805b16;
+    line-height: 1.7;
+}
