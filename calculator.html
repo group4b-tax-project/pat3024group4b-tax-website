@@ -1190,38 +1190,103 @@ with the Income Tax Act 1967.
 </div>
 
     
+
 <!-- SECTION 8: INVESTMENT INCENTIVES -->
 <h3>8. Investment Incentives</h3>
 
-<div class="non-allowable-expenses">
-    <h4>Investment Incentives</h4>
+<p>
+    Calculate Malaysian investment incentives using
+    separate multi-year schedules.
+</p>
+
+<div class="learning-activity-grid">
+
+    <div class="learning-activity-card">
+        <div class="learning-activity-icon">🏭</div>
+        <span class="learning-activity-label">INCENTIVE 01</span>
+        <h3>Pioneer Status</h3>
+        <p>
+            Calculate pioneer exemption, exempt income,
+            business losses and chargeable income
+            across multiple Years of Assessment.
+        </p>
+        <button type="button"
+            onclick="showIncentiveCalculator('pioneer-calculator')">
+            Open Pioneer Status →
+        </button>
+    </div>
+
+    <div class="learning-activity-card">
+        <div class="learning-activity-icon">📊</div>
+        <span class="learning-activity-label">INCENTIVE 02</span>
+        <h3>Investment Tax Allowance (ITA)</h3>
+        <p>
+            Calculate qualifying expenditure, ITA utilisation
+            and unutilised allowance carried forward
+            across multiple Years of Assessment.
+        </p>
+        <button type="button"
+            onclick="showIncentiveCalculator('ita-calculator')">
+            Open ITA Calculator →
+        </button>
+    </div>
+
+</div>
+
+<!-- PIONEER STATUS CALCULATOR -->
+<section id="pioneer-calculator" style="display:none;">
+
+    <h3>Pioneer Status Calculator</h3>
+
     <p>
-        Enter applicable investment incentives, their
-        relevant tax references and eligible amounts.
+        Multi-year Pioneer Status computation based on
+        the assumptions in the Pioneer Status exercise.
     </p>
 
-    <div class="non-taxable-table">
-        <div class="non-taxable-row non-taxable-header">
-            <span>Investment incentive description</span>
-            <span>ITA subsection / reference</span>
-            <span>Amount (RM)</span>
-        </div>
-        <div id="investment-incentives-list"></div>
-    </div>
+    <div id="pioneer-year-inputs"></div>
 
     <button type="button" class="learning-mode-button"
-        onclick="addTaxComputationItem('investment-incentives')">
-        + ADD ITEM
+        onclick="addPioneerYear()">
+        + ADD YEAR OF ASSESSMENT
     </button>
 
-    <div class="tax-total">
-        <label for="investment-incentives">
-            Total Investment Incentives (RM)
-        </label>
-        <input type="number" id="investment-incentives"
-            value="0" readonly>
-    </div>
+    <button type="button" class="learning-mode-button"
+        onclick="calculatePioneerStatus()">
+        CALCULATE PIONEER STATUS
+    </button>
+
+    <div id="pioneer-results"></div>
+
+</section>
+
+<!-- INVESTMENT TAX ALLOWANCE CALCULATOR -->
+<section id="ita-calculator" style="display:none;">
+
+    <h3>Investment Tax Allowance (ITA) Calculator</h3>
+
+    <p>
+        Multi-year ITA computation based on qualifying
+        expenditure, annual utilisation and carry-forward.
+    </p>
+
+    <div id="ita-year-inputs"></div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addITAYear()">
+        + ADD YEAR OF ASSESSMENT
+    </button>
+
+    <button type="button" class="learning-mode-button"
+        onclick="calculateITA()">
+        CALCULATE INVESTMENT TAX ALLOWANCE
+    </button>
+
+    <div id="ita-results"></div>
+
+</section>
+
 </div>
+
 
         <button type="button" onclick="calculateTax()">
     CALCULATE TAX
@@ -2285,6 +2350,251 @@ ${buildScenarioTable(
     `;
 }
 
+
+// ======================================
+// INVESTMENT INCENTIVES - NAVIGATION
+// ======================================
+
+function showIncentiveCalculator(sectionId) {
+    const sections = [
+        "pioneer-calculator",
+        "ita-calculator"
+    ];
+
+    sections.forEach(id => {
+        document.getElementById(id).style.display = "none";
+    });
+
+    const selected = document.getElementById(sectionId);
+    selected.style.display = "block";
+
+    selected.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// ======================================
+// PIONEER STATUS - YEAR INPUTS
+// ======================================
+
+let pioneerYearCount = 0;
+
+function addPioneerYear() {
+    pioneerYearCount++;
+
+    const container = document.getElementById("pioneer-year-inputs");
+
+    const yearCard = document.createElement("div");
+    yearCard.className = "non-allowable-expenses";
+
+    yearCard.innerHTML = `
+        <h4>Year of Assessment ${pioneerYearCount}</h4>
+
+        <label>Year of Assessment</label>
+        <input type="number" class="pioneer-ya"
+            placeholder="e.g. 2021">
+
+        <label>Statutory Income (RM)</label>
+        <input type="number" class="pioneer-si"
+            min="0" step="0.01" value="0">
+
+        <label>Capital Allowances Brought Forward (RM)</label>
+        <input type="number" class="pioneer-ca-bf"
+            min="0" step="0.01" value="0">
+
+        <label>Current Year Capital Allowances (RM)</label>
+        <input type="number" class="pioneer-ca-current"
+            min="0" step="0.01" value="0">
+
+        <label>Other Income (RM)</label>
+        <input type="number" class="pioneer-other-income"
+            min="0" step="0.01" value="0">
+
+        <label>Current Year Business Loss (RM)</label>
+        <input type="number" class="pioneer-current-loss"
+            min="0" step="0.01" value="0">
+
+        <label>Business Loss Brought Forward - Pioneer Business (RM)</label>
+        <input type="number" class="pioneer-loss-bf"
+            min="0" step="0.01" value="0">
+
+        <label>Approved Donations (RM)</label>
+        <input type="number" class="pioneer-donations"
+            min="0" step="0.01" value="0">
+
+        <button type="button"
+            onclick="this.parentElement.remove()">
+            REMOVE YEAR
+        </button>
+    `;
+
+    container.appendChild(yearCard);
+}
+
+// ======================================
+// INVESTMENT TAX ALLOWANCE - YEAR INPUTS
+// ======================================
+
+let itaYearCount = 0;
+
+function addITAYear() {
+    itaYearCount++;
+
+    const container = document.getElementById("ita-year-inputs");
+
+    const yearCard = document.createElement("div");
+    yearCard.className = "non-allowable-expenses";
+
+    yearCard.innerHTML = `
+        <h4>Year of Assessment ${itaYearCount}</h4>
+
+        <label>Year of Assessment</label>
+        <input type="number" class="ita-ya"
+            placeholder="e.g. 2021">
+
+        <label>Qualifying Expenditure (RM)</label>
+        <input type="number" class="ita-qe"
+            min="0" step="0.01" value="0">
+
+        <label>Statutory Income (RM)</label>
+        <input type="number" class="ita-si"
+            min="0" step="0.01" value="0">
+
+        <label>Other Income (RM)</label>
+        <input type="number" class="ita-other-income"
+            min="0" step="0.01" value="0">
+
+        <label>Current Year Business Loss (RM)</label>
+        <input type="number" class="ita-current-loss"
+            min="0" step="0.01" value="0">
+
+        <label>Approved Donations (RM)</label>
+        <input type="number" class="ita-donations"
+            min="0" step="0.01" value="0">
+
+        <button type="button"
+            onclick="this.parentElement.remove()">
+            REMOVE YEAR
+        </button>
+    `;
+
+    container.appendChild(yearCard);
+}
+
+    
+function calculatePioneerStatus() {
+    const cards = document.querySelectorAll(
+        "#pioneer-year-inputs .non-allowable-expenses"
+    );
+
+    if (cards.length === 0) {
+        alert("Please add at least one Year of Assessment.");
+        return;
+    }
+
+    let previousPioneerLoss = 0;
+    let previousCapitalAllowance = 0;
+    let results = "";
+
+    const formatRM = amount =>
+        "RM " + amount.toLocaleString("en-MY", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    cards.forEach((card, index) => {
+        const getValue = selector =>
+            Number(card.querySelector(selector)?.value) || 0;
+
+        const ya = card.querySelector(".pioneer-ya").value;
+        const statutoryIncome = getValue(".pioneer-si");
+        const capitalAllowanceBF =
+            getValue(".pioneer-ca-bf") + previousCapitalAllowance;
+        const currentCA = getValue(".pioneer-ca-current");
+        const otherIncome = getValue(".pioneer-other-income");
+        const currentLoss = getValue(".pioneer-current-loss");
+        const lossBF =
+            getValue(".pioneer-loss-bf") + previousPioneerLoss;
+        const donations = getValue(".pioneer-donations");
+
+        if (!ya) {
+            alert("Please enter the Year of Assessment for every year.");
+            return;
+        }
+
+        const pioneerExemption = statutoryIncome * 0.70;
+        const taxablePioneerIncome = statutoryIncome - pioneerExemption;
+
+        const totalCA = capitalAllowanceBF + currentCA;
+        const caAbsorbed = Math.min(totalCA, taxablePioneerIncome);
+        const unabsorbedCA = totalCA - caAbsorbed;
+
+        const incomeAfterCA = Math.max(
+            0,
+            taxablePioneerIncome - caAbsorbed
+        );
+
+        const lossesAbsorbed = Math.min(lossBF, incomeAfterCA);
+        const incomeAfterLoss = Math.max(
+            0,
+            incomeAfterCA - lossesAbsorbed
+        );
+
+        const totalIncome = incomeAfterLoss + otherIncome;
+        const currentLossAbsorbed = Math.min(currentLoss, totalIncome);
+        const incomeBeforeDonations = Math.max(
+            0,
+            totalIncome - currentLossAbsorbed
+        );
+
+        const allowableDonations = Math.min(
+            donations,
+            incomeBeforeDonations * 0.10
+        );
+
+        const chargeableIncome = Math.max(
+            0,
+            incomeBeforeDonations - allowableDonations
+        );
+
+        const tax = chargeableIncome * 0.24;
+
+        previousPioneerLoss = Math.max(
+            0,
+            lossBF - lossesAbsorbed
+        );
+
+        previousCapitalAllowance = unabsorbedCA;
+
+        results += `
+            <div class="scenario-card">
+                <h3>Year of Assessment ${ya}</h3>
+                <table class="tax-computation-table">
+                    <tr><td>Statutory Income</td><td>${formatRM(statutoryIncome)}</td></tr>
+                    <tr><td>Pioneer Exemption (70%)</td><td>${formatRM(pioneerExemption)}</td></tr>
+                    <tr><td>Taxable Pioneer Income (30%)</td><td>${formatRM(taxablePioneerIncome)}</td></tr>
+                    <tr><td>Total Capital Allowances</td><td>${formatRM(totalCA)}</td></tr>
+                    <tr><td>Capital Allowances Absorbed</td><td>${formatRM(caAbsorbed)}</td></tr>
+                    <tr><td>Unabsorbed Capital Allowances Carried Forward</td><td>${formatRM(unabsorbedCA)}</td></tr>
+                    <tr><td>Pioneer Business Losses Absorbed</td><td>${formatRM(lossesAbsorbed)}</td></tr>
+                    <tr><td>Unabsorbed Pioneer Business Losses Carried Forward</td><td>${formatRM(previousPioneerLoss)}</td></tr>
+                    <tr><td>Other Income</td><td>${formatRM(otherIncome)}</td></tr>
+                    <tr><td>Current Year Business Loss Absorbed</td><td>${formatRM(currentLossAbsorbed)}</td></tr>
+                    <tr><td>Allowable Donations</td><td>${formatRM(allowableDonations)}</td></tr>
+                    <tr><td>Chargeable Income</td><td>${formatRM(chargeableIncome)}</td></tr>
+                    <tr><td>Estimated Tax (24%)</td><td>${formatRM(tax)}</td></tr>
+                </table>
+            </div>
+        `;
+    });
+
+    document.getElementById("pioneer-results").innerHTML =
+        "<h3>Pioneer Status Results</h3>" + results;
+}
+
+
+    
 async function submitTaxComputation() {
     const status = document.getElementById("submission-status");
     const resultArea = document.getElementById("calculation-result");
