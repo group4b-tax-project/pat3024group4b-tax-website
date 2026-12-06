@@ -2319,25 +2319,36 @@ ${buildScenarioTable(
 
 function showIncentiveCalculator(sectionId) {
 
-    const section03 = document.getElementById("investment-incentives-section");
-
-    if (section03) {
-        section03.style.display = "block";
+    const section03 = document.getElementById(
+    "investment-incentives-section"
+);
+    if (!section03) {
+        console.error("Investment Incentives section not found.");
+        return;
     }
 
-    const sections = ["pioneer-calculator", "ita-calculator"];
+    const panels = [
+        "pioneer-calculator",
+        "ita-calculator"
+    ];
 
-    sections.forEach(id => {
+    // Show Investment Incentives section
+    section03.style.display = "block";
+
+    // Hide both calculator panels first
+    panels.forEach(id => {
         const panel = document.getElementById(id);
+
         if (panel) {
             panel.style.display = "none";
         }
     });
 
+    // Show selected calculator
     const selected = document.getElementById(sectionId);
 
     if (!selected) {
-        console.error("Calculator section not found:", sectionId);
+        console.error("Calculator not found:", sectionId);
         return;
     }
 
@@ -2348,6 +2359,7 @@ function showIncentiveCalculator(sectionId) {
         block: "start"
     });
 }
+
 
 // ======================================
 // PIONEER STATUS - YEAR INPUTS
@@ -3218,18 +3230,38 @@ function showTaxSection(sectionId) {
     });
 }
 
+
 function showModule2Menu() {
-    ["tax-computation-format", "tax-calculator-section", "tax-input"].forEach(id => {
+
+    // Hide all calculator-related sections
+    [
+        "tax-computation-format",
+        "tax-calculator-section",
+        "tax-input",
+        "investment-incentives-section"
+    ].forEach(id => {
+
         const section = document.getElementById(id);
-        if (section) section.style.display = "none";
+
+        if (section) {
+            section.style.display = "none";
+        }
+
     });
 
+    // Show Module 2 homepage menu
     const menu = document.getElementById("module2-menu");
+
     if (menu) {
         menu.style.display = "block";
-        menu.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        menu.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
     }
 }
+
 
 </script>
 <script src="chatbot.js"></script>
