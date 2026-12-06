@@ -927,6 +927,39 @@
     </div>
 </div>
 
+<!-- CURRENT YEAR BUSINESS LOSSES -->
+<div class="non-allowable-expenses">
+    <h4>Current Year Business Losses (Adjusted Loss)</h4>
+    <p>
+        Enter the description, relevant tax reference and amount
+        of any current year adjusted business loss, where applicable.
+    </p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Business loss description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="current-year-business-loss-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('current-year-business-loss')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="current-year-business-loss">
+            Total Current Year Business Losses (RM)
+        </label>
+        <input type="number"
+            id="current-year-business-loss"
+            value="0" readonly>
+    </div>
+</div>
+
+
 <!-- APPROVED DONATIONS -->
 <div class="non-allowable-expenses">
     <h4>Approved Donations</h4>
