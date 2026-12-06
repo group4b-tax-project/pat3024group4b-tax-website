@@ -2576,6 +2576,23 @@ function calculatePioneerStatus() {
 }
 
 
+// ======================================
+// PREVENT UNWANTED FORM SUBMISSION
+// ======================================
+
+document.addEventListener("keydown", function(event) {
+
+    if (
+        event.key === "Enter" &&
+        event.target.matches(".pioneer-ya, .ita-ya")
+    ) {
+        event.preventDefault();
+    }
+
+});
+
+
+
 function calculateITA() {
     const cards = document.querySelectorAll(
         "#ita-year-inputs .non-allowable-expenses"
