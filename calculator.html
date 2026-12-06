@@ -996,21 +996,63 @@ with the Income Tax Act 1967.
 
 </div>
 
-<label for="optimized-deductions">
-    Additional Eligible Tax Planning Deductions (RM)
-</label>
 
-<input type="number" id="optimized-deductions"
-       min="0" step="0.01"
-       placeholder="Enter additional eligible tax planning deductions">
+<!-- ADDITIONAL ELIGIBLE TAX PLANNING DEDUCTIONS -->
+<div class="non-allowable-expenses">
+    <h4>Additional Eligible Tax Planning Deductions</h4>
+    <p>Enter the deduction description, relevant ITA subsection or reference and amount.</p>
 
-<label for="optimized-capital-allowance">
-    Additional Eligible Capital Allowances (RM)
-</label>
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Deduction description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="optimized-deductions-list"></div>
+    </div>
 
-<input type="number" id="optimized-capital-allowance"
-       min="0" step="0.01"
-       placeholder="Enter additional eligible capital allowances">
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('optimized-deductions')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="optimized-deductions">
+            Total Additional Eligible Deductions (RM)
+        </label>
+        <input type="number" id="optimized-deductions"
+            value="0" readonly>
+    </div>
+</div>
+
+<!-- ADDITIONAL ELIGIBLE CAPITAL ALLOWANCES -->
+<div class="non-allowable-expenses">
+    <h4>Additional Eligible Capital Allowances</h4>
+    <p>Enter the qualifying asset description, Schedule 3 reference and amount.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Asset description</span>
+            <span>Schedule 3 / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="optimized-capital-allowance-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('optimized-capital-allowance')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="optimized-capital-allowance">
+            Total Additional Eligible Capital Allowances (RM)
+        </label>
+        <input type="number" id="optimized-capital-allowance"
+            value="0" readonly>
+    </div>
+</div>
+
 
         <button type="button" onclick="calculateTax()">
     CALCULATE TAX
@@ -1161,7 +1203,6 @@ function updateTaxComputationTotal(type) {
 
     totalField.value = total.toFixed(2);
 }
-
 
 
 addNonAllowableExpense();
