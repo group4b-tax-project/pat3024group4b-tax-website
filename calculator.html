@@ -1249,7 +1249,10 @@ with the Income Tax Act 1967.
 </section>
 
         <div id="student-submission-section">
-    <h3>Submit Your Tax Computation</h3>
+
+<section id="tax-submission-section" style="display: none;">
+
+    <h2>Submit Your Tax Computation</h2>
 
     <p>
         After calculating your tax, submit your completed
@@ -1260,9 +1263,8 @@ with the Income Tax Act 1967.
         SUBMIT TAX COMPUTATION
     </button>
 
-    <p id="submission-status"></p>
-</div>
-    </section>
+</section>
+
 
 </main>
 
@@ -2304,12 +2306,38 @@ ${buildScenarioTable(
 
     `;
 
-    const incentiveSection = document.getElementById("investment-incentives-section");
-    if (incentiveSection) incentiveSection.style.display = "block";
 
-    const resultArea = document.getElementById("calculation-result");
-    if (resultArea) resultArea.scrollIntoView({ behavior: "smooth", block: "start" });
+    // SHOW INVESTMENT INCENTIVES
+    const incentiveSection = document.getElementById(
+        "investment-incentives-section"
+    );
+
+    if (incentiveSection) {
+        incentiveSection.style.display = "block";
+    }
+
+    // SHOW STUDENT SUBMISSION SECTION
+    const submissionSection = document.getElementById(
+        "student-submission-section"
+    );
+
+    if (submissionSection) {
+        submissionSection.style.display = "block";
+    }
+
+    // SCROLL TO CALCULATION RESULTS
+    const resultArea = document.getElementById(
+        "calculation-result"
+    );
+
+    if (resultArea) {
+        resultArea.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 }
+
 
 
 // ======================================
@@ -3239,6 +3267,7 @@ function showModule2Menu() {
         "tax-calculator-section",
         "tax-input",
         "investment-incentives-section"
+        "student-submission-section"
     ].forEach(id => {
 
         const section = document.getElementById(id);
