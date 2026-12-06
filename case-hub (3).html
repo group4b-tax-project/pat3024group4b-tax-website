@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PAT3024 universal corporate tax learning resources and practice cases.">
+<title>Module 1 | Corporate Tax Learning Resources</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--navy:#173a63;--blue:#2563eb;--sky:#eaf3ff;--pale:#f5f9ff;--ink:#243449;--muted:#64748b;--line:#dce7f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f8fc;color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#12345a,#245b96);color:#fff;padding:42px 20px 35px;text-align:center}header h1{margin:0 auto 8px;max-width:1000px;font-size:clamp(23px,4vw,34px);line-height:1.2}header p{margin:0;color:#dcecff}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:13px 16px;background:#fff;box-shadow:0 3px 14px #173a6312;position:sticky;top:0;z-index:20}nav a{color:var(--navy);text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.5px;padding:9px 14px;border-radius:8px}nav a:hover,nav a.active{background:var(--sky);color:var(--blue)}
+main{width:min(1120px,calc(100% - 32px));margin:32px auto 60px}.hero{background:linear-gradient(135deg,#fff,#eef5ff);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,5vw,46px);box-shadow:0 12px 30px #173a6314;text-align:center}
+.eyebrow{display:inline-block;background:#e3efff;color:#2458ad;border-radius:30px;padding:6px 13px;font-size:11px;font-weight:900;letter-spacing:1px}.hero h2{font-size:clamp(26px,4vw,36px);margin:14px 0 10px;color:var(--navy)}.hero p{max-width:760px;margin:0 auto;color:var(--muted)}
+.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:10px;padding:12px 18px;background:var(--blue);color:#fff;font-weight:800;font-size:13px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(.96)}.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.section{margin-top:38px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:17px}.section-head h2{margin:0;font-size:24px;color:var(--navy)}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:0 5px 18px #173a630b}.card h3{margin:8px 0;color:var(--navy);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}.card-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--sky);font-size:21px}.tag{display:inline-block;margin-top:13px;background:#f0f5fc;color:#365a82;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.resource-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}details.resource{background:#fff;border:1px solid var(--line);border-radius:13px;padding:0 17px;box-shadow:0 3px 12px #173a6309}details.resource summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;position:relative;font-weight:800;color:var(--navy)}details.resource summary::-webkit-details-marker{display:none}details.resource summary:after{content:"＋";position:absolute;right:0;top:14px;color:var(--blue);font-size:19px}details.resource[open] summary:after{content:"−"}.resource-content{padding:0 0 17px;color:var(--muted);font-size:14px}.resource-content ul{padding-left:20px}
+.case-panel,.progress-panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 12px 30px #173a6314}.case-panel h3{color:var(--navy);margin:0 0 7px}.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.case-option{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fbfdff}.case-option strong{color:var(--navy);display:block;margin-bottom:4px}.case-option p{font-size:13px;color:var(--muted);margin:0}
+.progress-row{display:flex;justify-content:space-between;gap:10px;font-weight:800;color:var(--navy);font-size:14px}.progress-track{height:11px;background:#e8eef7;border-radius:20px;overflow:hidden;margin:12px 0}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#60a5fa);border-radius:20px;transition:width .25s}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}.checklist label{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfdff;font-size:13px}.checklist input{margin-top:4px;accent-color:var(--blue)}
+.next-panel{margin-top:38px;padding:28px;border-radius:18px;background:linear-gradient(120deg,#173a63,#2563a8);color:#fff;text-align:center}.next-panel h2{color:#fff;margin:0 0 8px}.next-panel p{color:#dcecff;margin:0 auto 18px;max-width:700px}.next-panel .btn{background:#fff;color:var(--navy)}.note{margin-top:15px;padding:14px 16px;border-left:4px solid var(--blue);background:#eff6ff;border-radius:8px;color:#405875;font-size:13px}
+footer{text-align:center;padding:25px 16px;background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){main{width:calc(100% - 22px);margin-top:18px}.grid,.resource-list,.case-grid,.checklist{grid-template-columns:1fr}.section-head{display:block}.section-head h2{font-size:21px}.card{padding:18px}nav{gap:2px}nav a{padding:8px 9px;font-size:11px}}
+
+.topic-link{display:inline-block;margin-top:14px;color:#2563eb;font-size:12px;font-weight:900;text-decoration:none}.topic-link:hover{text-decoration:underline}
+.learning-notes{margin-top:22px}.notes-heading{margin:0 0 14px}.notes-heading h3{margin:0;color:var(--navy);font-size:21px}.notes-heading p{margin:4px 0;color:var(--muted);font-size:13px}
+details.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;margin:11px 0;overflow:hidden;box-shadow:0 4px 14px #173a6309;scroll-margin-top:85px}
+details.lesson summary{list-style:none;cursor:pointer;padding:17px 48px 17px 18px;font-weight:900;color:var(--navy);position:relative}
+details.lesson summary::-webkit-details-marker{display:none}details.lesson summary:after{content:"＋";position:absolute;right:18px;top:13px;color:var(--blue);font-size:21px}details.lesson[open] summary:after{content:"−"}
+.lesson-body{padding:0 19px 20px;color:#52647a;font-size:14px}.lesson-body h4{color:var(--navy);margin:18px 0 5px;font-size:15px}.lesson-body p{margin:7px 0}.lesson-body ul{padding-left:22px}.lesson-body li{margin:4px 0}
+.example,.warning{padding:13px 15px;margin:13px 0;border-radius:9px;background:#eff6ff;border-left:4px solid #3b82f6;color:#36516f}.warning{background:#fff8e8;border-left-color:#e4a52b;color:#73551b}
+.lesson-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}.lesson-table th,.lesson-table td{padding:9px 10px;border:1px solid var(--line);text-align:left}.lesson-table th{background:#eff5fd;color:var(--navy)}.lesson-table td:last-child,.lesson-table th:last-child{text-align:right}
+.flow-list{display:flex;flex-direction:column;align-items:center;gap:7px;margin:15px 0}.flow-list div{width:min(100%,390px);padding:10px;text-align:center;background:#eaf3ff;border:1px solid #d2e3fb;border-radius:9px;color:var(--navy);font-weight:800}.flow-list span{font-size:12px;color:var(--muted);text-align:center}.flow-list .flow-final{background:#e5f4eb;border-color:#c4e5d0}
+.resource-content a{color:#2563eb;font-weight:800;text-decoration:none}.resource-content a:hover{text-decoration:underline}
+@media(max-width:600px){.lesson-body{padding:0 14px 17px}.lesson-table{font-size:11px}.lesson-table th,.lesson-table td{padding:7px 6px}}
+
+</style>
+</head>
+<body>
+<header><h1>PAT3024 Corporate Tax Interactive Learning Hub</h1><p>Module 1 · Corporate Tax Learning Resources</p></header>
+<nav aria-label="Main navigation">
+<a href="index.html">HOME</a><a class="active" href="case-hub.html">MODULE 1</a><a href="calculator.html">MODULE 2</a><a href="risk-scanner.html">MODULE 3</a><a href="legal-explorer.html">MODULE 4</a>
+</nav>
+<main>
+<section class="hero"><span class="eyebrow">UNIVERSAL LEARNING SPACE</span><h2>Corporate Tax Learning Resources</h2>
+<p>Build your understanding of Malaysian corporate taxation through topic-based learning resources, tax reference materials, computation guidance and practice case studies. Use these resources with different companies and assessment scenarios.</p>
+<div class="hero-actions"><a class="btn" href="#learning-topics">Explore Learning Topics</a><a class="btn secondary" href="#practice-cases">Explore Practice Cases</a></div></section>
+
+<section class="section" id="learning-topics"><div class="section-head"><div><h2>1. Corporate Tax Learning Topics</h2><p>Explore the main areas commonly involved in corporate tax computation.</p></div></div>
+<div class="grid">
+<article class="card topic-card"><div class="card-icon">🏢</div><h3>Introduction to Corporate Tax</h3><p>Understand the Malaysian corporate tax system, chargeability, residence status, basis period and year of assessment.</p><span class="tag">Tax fundamentals</span><a class="topic-link" href="#topic-intro">Open learning notes ↓</a></article>
+<article class="card topic-card"><div class="card-icon">🧾</div><h3>Business Income & Adjustments</h3><p>Learn how to reconcile accounting profit to adjusted income through allowable deductions and non-allowable expenses.</p><span class="tag">Tax adjustments</span><a class="topic-link" href="#topic-adjustments">Open learning notes ↓</a></article>
+<article class="card topic-card"><div class="card-icon">🏭</div><h3>Capital Allowances</h3><p>Explore qualifying expenditure, initial allowance, annual allowance, balancing charge and balancing allowance.</p><span class="tag">Schedule 3</span><a class="topic-link" href="#topic-capital">Open learning notes ↓</a></article>
+<article class="card topic-card"><div class="card-icon">📊</div><h3>Statutory & Aggregate Income</h3><p>Understand adjusted income, statutory income, aggregate income, total income and chargeable income.</p><span class="tag">Income computation</span><a class="topic-link" href="#topic-income">Open learning notes ↓</a></article>
+<article class="card topic-card"><div class="card-icon">📉</div><h3>Losses & Deductions</h3><p>Review business losses, unabsorbed losses, approved donations and other relevant deductions.</p><span class="tag">Tax reliefs</span><a class="topic-link" href="#topic-losses">Open learning notes ↓</a></article>
+<article class="card topic-card"><div class="card-icon">💰</div><h3>Corporate Tax Payable</h3><p>Understand applicable corporate tax rates, tax rebates, credits, instalments and balance of tax payable.</p><span class="tag">Final tax liability</span><a class="topic-link" href="#topic-tax">Open learning notes ↓</a></article>
+</div>
+
+<div class="learning-notes">
+  <div class="notes-heading"><h3>Detailed Learning Notes</h3><p>Read each topic, review the examples and remember the key points.</p></div>
+  <details class="lesson" id="topic-intro"><summary>🏢 1.1 Introduction to Corporate Tax</summary><div class="lesson-body">
+    <h4>Meaning of corporate tax</h4><p>Corporate income tax is imposed on the chargeable income of a company. In Malaysia, the main legislation governing income tax is the Income Tax Act 1967 (ITA 1967).</p>
+    <h4>Chargeability to tax</h4><p>A company may be taxable on income accruing in or derived from Malaysia. The treatment of foreign-sourced income received in Malaysia depends on the applicable legislation, exemptions and conditions.</p>
+    <h4>Residence status</h4><p>A company is generally resident in Malaysia for a basis year if, at any time during that basis year, the management and control of its business is exercised in Malaysia.</p>
+    <div class="example"><strong>Example:</strong> ABC Sdn. Bhd. conducts its business in Malaysia and its management and control are exercised in Malaysia. It may qualify as a Malaysian tax-resident company, depending on the facts.</div>
+    <h4>Basis period and year of assessment</h4><ul><li><strong>Basis period:</strong> The period for which income is assessed for a particular YA.</li><li><strong>Year of Assessment (YA):</strong> The year in which income is assessed to tax.</li></ul>
+    <div class="example"><strong>Example:</strong> If a company closes its accounts on 31 December 2025, its basis period is generally 1 January 2025 to 31 December 2025 and the relevant YA is 2025.</div>
+    <h4>Key points</h4><ul><li>Identify the company and its source of income.</li><li>Determine residence status using management and control.</li><li>Identify the accounting period, basis period and YA.</li><li>Check the law applicable to that YA.</li></ul>
+  </div></details>
+  <details class="lesson" id="topic-adjustments"><summary>🧾 1.2 Business Income & Adjustments</summary><div class="lesson-body">
+    <h4>Accounting profit versus taxable income</h4><p>Accounting profit is prepared under accounting standards. Taxable income is determined under tax legislation. Therefore, some accounting expenses must be adjusted for tax purposes.</p>
+    <h4>Allowable expenses</h4><p>Under section 33(1) of the ITA 1967, expenses may be deductible if they are incurred wholly and exclusively in the production of gross income, subject to the relevant rules.</p><ul><li>Business premises rental.</li><li>Employee salaries and wages.</li><li>Business electricity and water expenses.</li><li>Business-related repairs and maintenance.</li><li>Advertising and promotional expenses.</li></ul>
+    <h4>Non-allowable expenses</h4><p>Section 39 and other relevant provisions restrict deductions for certain expenses. Examples may include private expenses, income tax, capital expenditure (unless a specific allowance or deduction applies), and expenses not incurred in producing gross income.</p>
+    <h4>Tax adjustment example</h4><table class="lesson-table"><tr><th>Particulars</th><th>RM</th></tr><tr><td>Accounting profit before tax</td><td>200,000</td></tr><tr><td>Add: Depreciation</td><td>20,000</td></tr><tr><td>Add: Non-allowable expense</td><td>5,000</td></tr><tr><td>Adjusted amount before further deductions</td><td><strong>225,000</strong></td></tr></table>
+    <p><strong>General learning formula:</strong> Accounting profit + tax add-backs − allowable deductions not previously deducted = adjusted amount, subject to the correct tax computation sequence.</p>
+    <h4>Key points</h4><ul><li>Depreciation is generally added back.</li><li>Capital allowances are considered separately.</li><li>Check each expense against the ITA 1967.</li><li>Do not assume every accounting expense is tax-deductible.</li></ul>
+  </div></details>
+  <details class="lesson" id="topic-capital"><summary>🏭 1.3 Capital Allowances</summary><div class="lesson-body">
+    <h4>Meaning of capital allowances</h4><p>Capital allowances provide tax relief for qualifying capital expenditure on qualifying assets used for business purposes. They are generally claimed instead of accounting depreciation.</p>
+    <h4>Qualifying expenditure</h4><p>Depending on the statutory conditions, qualifying expenditure may include machinery, plant, computers and office equipment used in a business. Specific restrictions may apply to certain assets, including vehicles.</p>
+    <h4>Types of allowances and charges</h4><ul><li><strong>Initial Allowance (IA):</strong> An allowance potentially available in the year qualifying expenditure is incurred, subject to conditions.</li><li><strong>Annual Allowance (AA):</strong> An allowance potentially available annually at the prescribed rate.</li><li><strong>Balancing Charge (BC):</strong> An amount that may arise on disposal when the disposal value exceeds the tax written-down value, subject to statutory limits and rules.</li><li><strong>Balancing Allowance (BA):</strong> An allowance that may arise when the disposal value is lower than the tax written-down value, subject to conditions.</li></ul>
+    <h4>Illustrative example</h4><p>A company purchases qualifying machinery costing RM100,000. Assume, for illustration only, IA of 20% and AA of 14% apply.</p><table class="lesson-table"><tr><th>Particulars</th><th>Computation</th><th>RM</th></tr><tr><td>Qualifying expenditure</td><td>—</td><td>100,000</td></tr><tr><td>Initial allowance</td><td>100,000 × 20%</td><td>20,000</td></tr><tr><td>Annual allowance</td><td>100,000 × 14%</td><td>14,000</td></tr><tr><td><strong>Total allowance</strong></td><td></td><td><strong>34,000</strong></td></tr></table>
+    <div class="warning"><strong>Important:</strong> The rates above are illustrative only. Always verify the asset category, qualifying expenditure, applicable rates and conditions for the relevant YA.</div>
+    <h4>Key points</h4><ul><li>Accounting depreciation is not capital allowance.</li><li>Identify the correct asset category and qualifying expenditure.</li><li>Check acquisition and use conditions.</li><li>Consider disposal value and balancing adjustments.</li><li>Refer to Schedule 3 of the ITA 1967.</li></ul>
+  </div></details>
+  <details class="lesson" id="topic-income"><summary>📊 1.4 Statutory & Aggregate Income</summary><div class="lesson-body">
+    <h4>Stages of income computation</h4><ul><li><strong>Adjusted income:</strong> Business income after relevant tax adjustments.</li><li><strong>Statutory income:</strong> Income determined after applying relevant capital allowances and statutory adjustments.</li><li><strong>Aggregate income:</strong> The relevant statutory income from sources combined in accordance with the Act.</li><li><strong>Total income:</strong> Aggregate income after permitted deductions, such as eligible losses and approved donations where applicable.</li><li><strong>Chargeable income:</strong> The amount remaining after applicable deductions and reliefs, on which tax is calculated.</li></ul>
+    <h4>Simplified computation flow</h4><div class="flow-list"><div>Adjusted Income</div><span>↓ Less relevant capital allowances and adjustments</span><div>Statutory Income</div><span>↓ Combine relevant income sources</span><div>Aggregate Income</div><span>↓ Less applicable losses and deductions</span><div>Total Income</div><span>↓ Apply further permitted deductions, where relevant</span><div class="flow-final">Chargeable Income</div><span>↓ Apply the relevant tax rate</span><div class="flow-final">Income Tax Liability</div></div>
+    <div class="warning"><strong>Note:</strong> This is a simplified learning flow. The exact order and treatment depend on the type of income, losses, deductions and applicable tax provisions.</div>
+    <h4>Key points</h4><ul><li>Do not confuse adjusted income with statutory income.</li><li>Capital allowances affect the computation of statutory income.</li><li>Aggregate income combines relevant income sources.</li><li>Chargeable income is used to calculate tax.</li></ul>
+  </div></details>
+  <details class="lesson" id="topic-losses"><summary>📉 1.5 Losses & Deductions</summary><div class="lesson-body">
+    <h4>Business losses</h4><p>A tax-adjusted business loss may arise when allowable business deductions exceed the relevant business income. The availability and use of the loss are governed by the ITA 1967.</p>
+    <h4>Unabsorbed business losses</h4><p>Unabsorbed losses are losses that have not been fully utilised. Carry-forward, utilisation, time limits and restrictions must be checked under the legislation applicable to the relevant YA.</p>
+    <h4>Approved donations</h4><p>Donations to approved institutions or organisations may qualify for deduction under section 44(6), subject to approval requirements, limits and other conditions.</p>
+    <h4>Illustrative example</h4><table class="lesson-table"><tr><th>Particulars</th><th>RM</th></tr><tr><td>Aggregate income</td><td>300,000</td></tr><tr><td>Less: Eligible brought-forward loss (illustrative)</td><td>(40,000)</td></tr><tr><td>Subtotal</td><td>260,000</td></tr><tr><td>Less: Eligible approved donation (illustrative)</td><td>(10,000)</td></tr><tr><td><strong>Illustrative total income</strong></td><td><strong>250,000</strong></td></tr></table>
+    <div class="warning"><strong>Important:</strong> This example assumes the deductions are eligible and available. Verify the order, limits, time restrictions and conditions before using them in an actual computation.</div>
+    <h4>Key points</h4><ul><li>Distinguish current-year losses from brought-forward losses.</li><li>Check the permitted utilisation and carry-forward period.</li><li>Verify that donations are made to approved recipients.</li><li>Apply statutory limits and restrictions.</li></ul>
+  </div></details>
+  <details class="lesson" id="topic-tax"><summary>💰 1.6 Corporate Tax Payable</summary><div class="lesson-body">
+    <h4>Corporate tax rates</h4><p>Tax rates depend on the Year of Assessment and whether the company satisfies the conditions for preferential rates. Do not apply a rate solely because a company is small or has a particular paid-up capital.</p>
+    <h4>Illustrative preferential-rate calculation</h4><p>For a qualifying company, assume the following rates apply: 15% on the first RM150,000, 17% on the next RM450,000 and 24% on chargeable income above RM600,000. Confirm the actual rates and eligibility for the relevant YA.</p>
+    <table class="lesson-table"><tr><th>Particulars</th><th>Computation</th><th>RM</th></tr><tr><td>First RM150,000</td><td>150,000 × 15%</td><td>22,500</td></tr><tr><td>Next RM350,000</td><td>350,000 × 17%</td><td>59,500</td></tr><tr><td><strong>Illustrative tax</strong></td><td></td><td><strong>82,000</strong></td></tr></table>
+    <h4>Tax instalments and balance payable</h4><p>Companies may be required to submit an estimate of tax payable and make instalment payments under the relevant rules, including section 107C where applicable.</p><div class="example"><strong>Formula:</strong> Balance of tax payable = Final tax liability − tax instalments and other relevant payments already made.</div>
+    <h4>Key points</h4><ul><li>Identify the correct YA.</li><li>Confirm eligibility for preferential rates.</li><li>Calculate tax using chargeable income.</li><li>Account for instalments and other relevant payments.</li><li>Check filing and payment deadlines.</li></ul>
+  </div></details>
+</div>
+
+</section>
+
+<section class="section" id="reference-materials"><div class="section-head"><div><h2>2. Tax Reference Materials</h2><p>Use these reference categories when studying or preparing a computation.</p></div></div>
+<div class="resource-list">
+<details class="resource"><summary>Income Tax Act 1967</summary><div class="resource-content"><p>The Income Tax Act 1967 (ITA 1967) is the principal legislation governing income tax in Malaysia. Use the version and amendments applicable to the relevant Year of Assessment.</p><ul><li><strong>Section 4:</strong> Classes of income.</li><li><strong>Section 8:</strong> Residence of companies and other persons.</li><li><strong>Section 21A:</strong> Basis period rules.</li><li><strong>Section 33:</strong> General deduction rule.</li><li><strong>Section 39:</strong> Expenses not deductible.</li><li><strong>Section 44:</strong> Deductions from aggregate income, subject to conditions.</li><li><strong>Section 107C:</strong> Instalment payments by companies.</li><li><strong>Schedule 3:</strong> Capital allowances and balancing adjustments.</li></ul><p><a href="https://www.hasil.gov.my/en/legislation/acts/" target="_blank" rel="noopener">Visit HASiL legislation and Acts ↗</a></p></div></details>
+<details class="resource"><summary>Public Rulings & Guidelines</summary><div class="resource-content"><p>Public Rulings explain HASiL's interpretation of selected provisions of the ITA 1967 and how they are applied in practice. Guidelines and technical guidance may also explain procedures and compliance requirements.</p><ul><li>Read the ruling relevant to the issue in the question.</li><li>Check its publication date and whether it has been updated or replaced.</li><li>Use the ruling together with the legislation, not as a replacement for the Act.</li></ul><p><a href="https://www.hasil.gov.my/en/legislation/public-rulings/" target="_blank" rel="noopener">Browse HASiL Public Rulings ↗</a></p></div></details>
+<details class="resource"><summary>Capital Allowance Reference</summary><div class="resource-content"><p>Schedule 3 of the ITA 1967 is a key reference for capital allowances. It should be consulted when identifying qualifying expenditure, allowance rates, disposal values and balancing adjustments.</p><ul><li>Identify the asset and its qualifying expenditure.</li><li>Check the relevant allowance category and prescribed rate.</li><li>Review ownership, business-use and other qualifying conditions.</li><li>Consider disposal value and balancing charge or allowance.</li></ul><p><a href="https://www.hasil.gov.my/en/legislation/acts/" target="_blank" rel="noopener">Open the official legislation collection ↗</a></p></div></details>
+<details class="resource"><summary>Tax Rates & Incentives</summary><div class="resource-content"><p>Corporate tax rates and incentives may change. Always confirm the rate for the relevant Year of Assessment and whether the company satisfies every eligibility condition.</p><ul><li>General corporate income tax rate.</li><li>Preferential rates for qualifying companies.</li><li>Pioneer Status and Investment Tax Allowance, where available.</li><li>Reinvestment Allowance and other sector-specific incentives, subject to legislation and approval.</li></ul><p><a href="https://www.hasil.gov.my/en/company/tax-rate/" target="_blank" rel="noopener">Check HASiL company tax-rate information ↗</a></p><p><a href="https://www.mida.gov.my/" target="_blank" rel="noopener">Visit MIDA for investment incentives ↗</a></p></div></details>
+</div><div class="note"><strong>Study reminder:</strong> Tax treatment can depend on the facts, Year of Assessment and current legislation. Verify relevant law and official guidance before finalising an answer.</div></section>
+
+<section class="section" id="computation-guide"><div class="section-head"><div><h2>3. Corporate Tax Computation Guide</h2><p>A general learning sequence. The actual computation may vary according to each case.</p></div></div>
+<div class="grid">
+<article class="card"><h3>Step 1 · Accounting Profit</h3><p>Start with profit before tax from the statement of profit or loss.</p></article>
+<article class="card"><h3>Step 2 · Tax Adjustments</h3><p>Add back non-allowable expenses and deduct relevant allowable expenses not already recognised.</p></article>
+<article class="card"><h3>Step 3 · Adjusted Income</h3><p>Determine adjusted income after relevant business adjustments and deductions.</p></article>
+<article class="card"><h3>Step 4 · Statutory Income</h3><p>Apply capital allowances and balancing adjustments as appropriate to determine statutory income.</p></article>
+<article class="card"><h3>Step 5 · Aggregate & Total Income</h3><p>Combine relevant statutory income and apply permitted deductions from aggregate income.</p></article>
+<article class="card"><h3>Step 6 · Chargeable Income & Tax</h3><p>Determine chargeable income and calculate tax using the applicable rate and credits.</p></article>
+</div><div class="hero-actions"><a class="btn" href="calculator.html">Open Corporate Tax Calculator →</a></div></section>
+
+<section class="section" id="practice-cases"><div class="section-head"><div><h2>4. Practice Case Studies</h2><p>Use case studies as learning examples. This hub is not limited to one company.</p></div></div>
+<div class="case-panel"><h3>Explore different company scenarios</h3><p style="color:var(--muted);margin:0">Each case study should provide its own facts, financial statements and supporting information. Select the relevant case supplied by your lecturer or learning activity.</p>
+<div class="case-grid">
+<div class="case-option"><strong>Manufacturing Company</strong><p>Practise adjustments involving cost of sales, inventory, plant and machinery, staff costs and capital allowances.</p></div>
+<div class="case-option"><strong>Trading Company</strong><p>Practise business income, purchases, sales-related expenses, bad debts and operating adjustments.</p></div>
+<div class="case-option"><strong>Service Company</strong><p>Practise professional fees, employee expenses, service income, rental and financing costs.</p></div>
+<div class="case-option"><strong>Investment-Holding Scenario</strong><p>Review investment income and relevant tax treatment based on facts and applicable provisions.</p></div>
+</div>
+<details class="resource" style="margin-top:14px"><summary>Existing classroom example: Maju Mampan Sdn Bhd</summary><div class="resource-content"><p>Your previous Maju Mampan Sdn Bhd material can remain as one practice case. It is an example, not the only company supported by this universal learning hub.</p><p><strong>Previously supplied case details:</strong> Malaysian resident manufacturing company; financial year ended 31 October 2025; Year of Assessment 2025; paid-up capital RM2.8 million.</p><p>Use the original case documents and lecturer's question when answering this practice case.</p></div></details>
+</div></section>
+
+<section class="section" id="learning-checklist"><div class="section-head"><div><h2>5. Your Learning Progress</h2><p>Tick each area when reviewed. Your progress is saved in this browser.</p></div></div>
+<div class="progress-panel"><div class="progress-row"><span id="progress-count">0 of 6 topics reviewed</span><span id="progress-percent">0%</span></div>
+<div class="progress-track" role="progressbar" aria-label="Learning topic progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="learning-progress"><div class="progress-fill" id="learning-progress-fill"></div></div>
+<div class="checklist" id="learning-checklist-items">
+<label><input type="checkbox" value="intro"> Introduction to Corporate Tax</label><label><input type="checkbox" value="adjustments"> Business Income & Adjustments</label><label><input type="checkbox" value="capital"> Capital Allowances</label><label><input type="checkbox" value="income"> Statutory & Aggregate Income</label><label><input type="checkbox" value="losses"> Losses & Deductions</label><label><input type="checkbox" value="tax"> Corporate Tax Payable</label>
+</div><p id="progress-message" style="color:var(--muted);font-size:13px;margin:14px 0 0" aria-live="polite">Your learning progress will appear here.</p></div></section>
+
+<section class="next-panel"><h2>Ready to Apply What You Have Learned?</h2><p>Continue to Module 2 to practise a corporate tax computation using the interactive calculator. You can work with different company information and case scenarios.</p><a class="btn" href="calculator.html">CONTINUE TO MODULE 2 →</a></section>
+</main>
+<footer><p>Prepared by: Group 4(B) · PAT3024 Corporate Taxation</p><p>Educational learning resource. Refer to current legislation and lecturer-provided materials for assessment work.</p></footer>
+<script>
+(function(){
+ const key="pat3024_module1_learning_topics";
+ const boxes=Array.from(document.querySelectorAll("#learning-checklist-items input[type='checkbox']"));
+ const count=document.getElementById("progress-count"),percent=document.getElementById("progress-percent");
+ const fill=document.getElementById("learning-progress-fill"),bar=document.getElementById("learning-progress");
+ const message=document.getElementById("progress-message");
+ function read(){try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[]}catch(e){return[]}}
+ function update(){
+  const selected=boxes.filter(b=>b.checked).map(b=>b.value),total=boxes.length,done=selected.length,rate=total?Math.round(done/total*100):0;
+  localStorage.setItem(key,JSON.stringify(selected));count.textContent=done+" of "+total+" topics reviewed";
+  percent.textContent=rate+"%";fill.style.width=rate+"%";bar.setAttribute("aria-valuenow",String(done));
+  message.textContent=done===total?"Excellent! You have reviewed all learning topics in Module 1.":(total-done)+" learning topic(s) remaining. Keep going!";
+ }
+ const saved=read();boxes.forEach(b=>{b.checked=saved.includes(b.value);b.addEventListener("change",update)});update();
+})();
+</script>
+<script>
+document.querySelectorAll('.topic-link').forEach(link=>{
+  link.addEventListener('click',()=>{
+    const target=document.querySelector(link.getAttribute('href'));
+    if(target) target.open=true;
+  });
+});
+</script>
+<script src="chatbot.js"></script>
+</body>
+</html>
