@@ -1192,14 +1192,17 @@ with the Income Tax Act 1967.
         
 <div id="calculation-result"></div>
 
+
 <section id="investment-incentives-section" class="calculator-section" style="display:none; margin-top:28px;">
+
     <div class="calculator-heading">
         <span class="learning-mode-label">SECTION 03</span>
         <h2>Investment Incentives</h2>
         <p>After reviewing the Unoptimized Scenario and Tax Planning Computation above, calculate Pioneer Status or Investment Tax Allowance (ITA) separately.</p>
     </div>
 
- <section id="investment-incentives">
+    <div class="learning-activity-grid">
+
         <div class="learning-activity-card">
             <div class="learning-activity-icon">🏭</div>
             <span class="learning-activity-label">INCENTIVE 01</span>
@@ -1207,6 +1210,7 @@ with the Income Tax Act 1967.
             <p>Calculate pioneer exemption, taxable income, losses and capital allowances across multiple Years of Assessment.</p>
             <button type="button" onclick="showIncentiveCalculator('pioneer-calculator')">Open Pioneer Status →</button>
         </div>
+
         <div class="learning-activity-card">
             <div class="learning-activity-icon">📊</div>
             <span class="learning-activity-label">INCENTIVE 02</span>
@@ -1214,6 +1218,7 @@ with the Income Tax Act 1967.
             <p>Calculate qualifying expenditure, ITA utilisation and unutilised allowance carried forward across multiple Years of Assessment.</p>
             <button type="button" onclick="showIncentiveCalculator('ita-calculator')">Open ITA Calculator →</button>
         </div>
+
     </div>
 
     <section id="pioneer-calculator" class="non-allowable-expenses" style="display:none; margin-top:20px;">
@@ -1233,8 +1238,8 @@ with the Income Tax Act 1967.
         <button type="button" class="learning-mode-button" onclick="calculateITA()">CALCULATE INVESTMENT TAX ALLOWANCE</button>
         <div id="ita-results"></div>
     </section>
-</section>
 
+</section>
 
         <div id="student-submission-section">
     <h3>Submit Your Tax Computation</h3>
@@ -2304,8 +2309,10 @@ ${buildScenarioTable(
 // INVESTMENT INCENTIVES - NAVIGATION
 // ======================================
 
+
 function showIncentiveCalculator(sectionId) {
-    const section03 = document.getElementById("investment-incentives");
+
+    const section03 = document.getElementById("investment-incentives-section");
 
     if (section03) {
         section03.style.display = "block";
@@ -2334,7 +2341,6 @@ function showIncentiveCalculator(sectionId) {
         block: "start"
     });
 }
-
 
 // ======================================
 // PIONEER STATUS - YEAR INPUTS
