@@ -3445,6 +3445,32 @@ function showModule2Menu() {
     }
 }
 
+// SET MODULE 2 HOMEPAGE AS THE DEFAULT VIEW
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menu = document.getElementById("module2-menu");
+
+    if (menu) {
+        menu.style.display = "block";
+    }
+
+    [
+        "tax-computation-format",
+        "tax-calculator-section",
+        "tax-input",
+        "investment-incentives-section",
+        "student-submission-section"
+    ].forEach(id => {
+
+        const section = document.getElementById(id);
+
+        if (section) {
+            section.style.display = "none";
+        }
+
+    });
+
+});
 
 </script>
 <script src="chatbot.js"></script>
