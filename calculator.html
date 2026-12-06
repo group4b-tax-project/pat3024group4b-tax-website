@@ -1199,7 +1199,7 @@ with the Income Tax Act 1967.
         <p>After reviewing the Unoptimized Scenario and Tax Planning Computation above, calculate Pioneer Status or Investment Tax Allowance (ITA) separately.</p>
     </div>
 
-    <div class="learning-activity-grid">
+ <section id="investment-incentives">
         <div class="learning-activity-card">
             <div class="learning-activity-icon">🏭</div>
             <span class="learning-activity-label">INCENTIVE 01</span>
@@ -2305,15 +2305,34 @@ ${buildScenarioTable(
 // ======================================
 
 function showIncentiveCalculator(sectionId) {
+    const section03 = document.getElementById("investment-incentives");
+
+    if (section03) {
+        section03.style.display = "block";
+    }
+
     const sections = ["pioneer-calculator", "ita-calculator"];
+
     sections.forEach(id => {
         const panel = document.getElementById(id);
-        if (panel) panel.style.display = "none";
+        if (panel) {
+            panel.style.display = "none";
+        }
     });
+
     const selected = document.getElementById(sectionId);
-    if (!selected) return;
+
+    if (!selected) {
+        console.error("Calculator section not found:", sectionId);
+        return;
+    }
+
     selected.style.display = "block";
-    selected.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    selected.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }
 
 
