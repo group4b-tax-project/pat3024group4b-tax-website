@@ -4191,3 +4191,19 @@ footer {
     color: #805b16;
     line-height: 1.7;
 }
+
+/* Center the Corporate Tax Calculator card */
+#tax-calculator-menu,
+.tax-activities-container,
+.activity-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Center the individual activity card */
+.activity-card {
+    margin-left: auto;
+    margin-right: auto;
+}
