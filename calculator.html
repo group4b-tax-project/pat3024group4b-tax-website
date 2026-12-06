@@ -1155,6 +1155,41 @@ with the Income Tax Act 1967.
 </div>
 
 
+<!-- TAX REBATES / TAX CREDITS -->
+<h3>7. Tax Rebates / Tax Credits</h3>
+
+<div class="non-allowable-expenses">
+    <h4>Tax Rebates and Tax Credits</h4>
+    <p>
+        Enter applicable tax rebates or tax credits,
+        together with their relevant tax references and amounts.
+    </p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Rebate / credit description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+
+        <div id="tax-rebate-credit-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('tax-rebate-credit')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="tax-rebate-credit">
+            Total Tax Rebates / Tax Credits (RM)
+        </label>
+        <input type="number" id="tax-rebate-credit"
+            value="0" readonly>
+    </div>
+</div>
+
+    
 <!-- SECTION 8: INVESTMENT INCENTIVES -->
 <h3>8. Investment Incentives</h3>
 
