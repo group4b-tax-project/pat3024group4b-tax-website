@@ -2661,6 +2661,7 @@ function calculateITA() {
 }
 
     
+
 async function submitTaxComputation() {
     const status = document.getElementById("submission-status");
     const resultArea = document.getElementById("calculation-result");
@@ -2696,11 +2697,18 @@ async function submitTaxComputation() {
         return field ? Number(field.value) || 0 : 0;
     }
 
+    // Retrieve incentive calculation results
+    const pioneerResults =
+        document.getElementById("pioneer-results")?.innerText || "";
+
+    const itaResults =
+        document.getElementById("ita-results")?.innerText || "";
+
     const submissionData = {
         studentName: studentName,
         matricNo: matricNo,
-        caseStudy: "the company",
 
+        // Company information
         companyName:
             document.getElementById("company-name").value,
 
@@ -2713,6 +2721,7 @@ async function submitTaxComputation() {
         companyStatus:
             document.getElementById("company-status").value,
 
+        // Basic tax computation
         profitBeforeTax: getAmount("profit-before-tax"),
         nonAllowable: getAmount("add-back"),
         allowableDeductions: getAmount("deductions"),
@@ -2734,6 +2743,7 @@ async function submitTaxComputation() {
         otherIncome: getAmount("other-income"),
         approvedDonations: getAmount("approved-donations"),
 
+        // Tax planning
         optimizedDeductions:
             getAmount("optimized-deductions"),
 
@@ -2744,13 +2754,14 @@ async function submitTaxComputation() {
         investmentIncentives:
             getAmount("investment-incentives"),
 
-        // Use the actual results from calculateTax()
+        // Section 01: Unoptimized Scenario
         unoptimizedChargeableIncome:
             latestTaxResults.unoptimized.chargeableIncome,
 
         unoptimizedTaxPayable:
             latestTaxResults.unoptimized.finalTaxPayable,
 
+        // Section 02: Tax Planning Computation
         optimizedChargeableIncome:
             latestTaxResults.optimized.chargeableIncome,
 
@@ -2762,7 +2773,7 @@ async function submitTaxComputation() {
         taxReductionPercentage:
             latestTaxResults.taxReductionPercentage,
 
-        // Preserve existing submission fields
+        // Main tax computation results
         statutoryIncome:
             latestTaxResults.optimized.statutoryBusinessIncome,
 
@@ -2775,7 +2786,11 @@ async function submitTaxComputation() {
         taxPayable:
             latestTaxResults.optimized.finalTaxPayable,
 
-        fullTaxComputation: resultArea.innerText
+        fullTaxComputation: resultArea.innerText,
+
+        // Section 03: Investment Incentives
+        pioneerResults: pioneerResults,
+        itaResults: itaResults
     };
 
     status.textContent = "Submitting your computation...";
@@ -2806,6 +2821,7 @@ async function submitTaxComputation() {
         console.error("Tax computation submission error:", error);
     }
 }
+
 
 const taxAdjustmentAnswers = {
     1: {
