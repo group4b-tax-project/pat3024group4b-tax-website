@@ -1727,9 +1727,16 @@ function calculateTax() {
 }
     ];
 
-    const missingFields = requiredFields.filter(field =>
-        document.getElementById(field.id).value.trim() === ""
-    );
+const missingFields = requiredFields.filter(field => {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+        console.error("Missing HTML field ID:", field.id);
+        return true;
+    }
+
+    return input.value.trim() === "";
+});
 
     if (missingFields.length > 0) {
 
@@ -1738,7 +1745,12 @@ function calculateTax() {
             missingFields.map(field => "- " + field.name).join("\n")
         );
 
-        document.getElementById(missingFields[0].id).focus();
+       const firstMissingField =
+    document.getElementById(missingFields[0].id);
+
+if (firstMissingField) {
+    firstMissingField.focus();
+}
 
         return;
     }
