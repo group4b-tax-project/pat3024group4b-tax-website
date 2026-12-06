@@ -2105,7 +2105,8 @@ latestTaxResults = {
     unoptimized,
     optimized,
     taxSavings,
-    taxReductionPercentage
+    taxReductionPercentage,
+    statutoryIncomeForIncentives: unoptimized.statutoryBusinessIncome
 };
 
     // 6. Format Malaysian Ringgit
@@ -2395,10 +2396,10 @@ function addPioneerYear() {
         <input type="number" class="pioneer-ya"
             placeholder="e.g. 2021">
 
-        <label>Statutory Income (RM)</label>
-        <input type="number" class="pioneer-si"
-            min="0" step="0.01" value="0">
-
+<label>Statutory Income from Basic Tax Computation (RM)</label>
+<input type="number" class="pioneer-si"
+    min="0" step="0.01" value="0" readonly>
+    
         <label>Capital Allowances Brought Forward (RM)</label>
         <input type="number" class="pioneer-ca-bf"
             min="0" step="0.01" value="0">
@@ -2430,6 +2431,13 @@ function addPioneerYear() {
     `;
 
     container.appendChild(yearCard);
+
+const statutoryIncomeField =
+    yearCard.querySelector(".pioneer-si");
+
+if (latestTaxResults) {
+    statutoryIncomeField.value =
+        latestTaxResults.statutoryIncomeForIncentives.toFixed(2);
 }
 
 // ======================================
@@ -2457,9 +2465,9 @@ function addITAYear() {
         <input type="number" class="ita-qe"
             min="0" step="0.01" value="0">
 
-        <label>Statutory Income (RM)</label>
-        <input type="number" class="ita-si"
-            min="0" step="0.01" value="0">
+        <label>Statutory Income from Basic Tax Computation (RM)</label>
+<input type="number" class="ita-si"
+    min="0" step="0.01" value="0" readonly>
 
         <label>Other Income (RM)</label>
         <input type="number" class="ita-other-income"
