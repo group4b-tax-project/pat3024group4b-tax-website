@@ -2208,47 +2208,98 @@ const taxAdjustmentAnswers = {
     }
 };
 
+
 function resetCalculator() {
 
     const confirmReset = confirm(
-        "Are you sure you want to reset the calculator? All entered tax adjustments and optimization inputs will be cleared."
+        "Are you sure you want to reset the calculator? All entered information will be cleared."
     );
 
     if (!confirmReset) {
         return;
     }
 
-    // Restore original case-study figures
-    document.getElementById("profit-before-tax").value = 1069000;
-    document.getElementById("balancing-charge").value = 15000;
-    document.getElementById("capital-allowance").value = 123000;
+    // Clear company information
+    document.getElementById("company-name").value = "";
+    document.getElementById("financial-year").value = "";
+    document.getElementById("year-assessment").value = "";
+    document.getElementById("company-status").value = "";
 
-    // Clear student-entered tax adjustments
-    document.querySelectorAll(".nonallowable-amount").forEach(input => input.value = "0");
-    document.querySelectorAll('[id^="nonallow-ref-"]').forEach(input => input.value = "");
-    updateNonAllowableTotal();
-    document.getElementById("deductions").value = "";
-    document.getElementById("capital-allowance-bf").value = "";
-    document.querySelectorAll(".non-taxable-item").forEach(input => input.value = "0");
-    updateNonTaxableTotal();
-    document.getElementById("industrial-building-allowance").value = "";
-    document.getElementById("other-income").value = "";
-    document.getElementById("approved-donations").value = "";
-    document.getElementById("special-deduction").value = "";
+    // Clear basic tax computation inputs
+    const inputIds = [
+        "profit-before-tax",
+        "other-income",
+        "approved-donations",
+        "special-deduction",
+        "balancing-charge",
+        "capital-allowance",
+        "capital-allowance-bf",
+        "industrial-building-allowance",
+        "add-back",
+        "deductions",
+        "non-business-income",
+        "non-taxable-income",
+        "double-deductions",
+        "optimized-deductions",
+        "optimized-capital-allowance"
+    ];
 
-// Clear Tax Planning inputs
-    document.getElementById("optimized-deductions").value = "";
-    document.getElementById("optimized-capital-allowance").value = "";
+    inputIds.forEach(id => {
+        const field = document.getElementById(id);
+        if (field) field.value = "";
+    });
 
-    // Restore the initial calculation result message
-    document.getElementById("calculation-result").innerHTML = `
-        <h3>Calculation Results</h3>
-        <p>
-            Your case-study figures have been pre-filled.
-            Complete the tax adjustment inputs before
-            calculating the company's tax liability.
-        </p>
-    `;
+    // Clear all nine dynamic item containers
+    const listIds = [
+        "non-business-list",
+        "non-allowable-list",
+        "allowable-deduction-list",
+        "non-taxable-list",
+        "special-deduction-list",
+        "double-deduction-list",
+        "balancing-charge-list",
+        "capital-allowance-list",
+        "capital-allowance-bf-list",
+        "industrial-building-allowance-list"
+    ];
+
+    listIds.forEach(id => {
+        const list = document.getElementById(id);
+        if (list) list.innerHTML = "";
+    });
+
+    // Clear Section 4 dynamic containers
+    ["other-income-list", "approved-donations-list"].forEach(id => {
+        const list = document.getElementById(id);
+        if (list) list.innerHTML = "";
+    });
+
+    // Clear Section 5 dynamic containers
+    [
+        "optimized-deductions-list",
+        "optimized-capital-allowance-list"
+    ].forEach(id => {
+        const list = document.getElementById(id);
+        if (list) list.innerHTML = "";
+    });
+
+    // Reset all total fields
+    document.querySelectorAll(".tax-total input").forEach(input => {
+        input.value = "0";
+    });
+
+    // Clear previous calculation results
+    const result = document.getElementById("calculation-result");
+
+    if (result) {
+        result.innerHTML = `
+            <h3>Calculation Results</h3>
+            <p>
+                Enter your company information and tax computation
+                details before calculating the company's tax liability.
+            </p>
+        `;
+    }
 
     alert("Calculator successfully reset!");
 
@@ -2257,6 +2308,7 @@ function resetCalculator() {
         block: "start"
     });
 }
+
 
 function toggleModuleCompletion(moduleId) {
 
