@@ -962,10 +962,11 @@
 
 <!-- CURRENT YEAR BUSINESS LOSSES -->
 <div class="non-allowable-expenses">
-    <h4>Current Year Business Losses (Adjusted Loss)</h4>
+    <h4>Current Year Adjusted Losses from Other Businesses</h4>
     <p>
         Enter the description, relevant tax reference and amount
-        of any current year adjusted business loss, where applicable.
+of adjusted losses from other businesses in the current year,
+where applicable.
     </p>
 
     <div class="non-taxable-table">
@@ -1853,6 +1854,10 @@ function calculateScenario(
     const adjustedIncomeAfterBC =
         adjustedBusinessIncome + balancingCharge;
 
+// Identify Adjusted Business Loss
+const adjustedBusinessLoss =
+    Math.max(0, -adjustedIncomeAfterBC);
+    
     // Calculate Capital Allowances
     const totalCapitalAllowances =
         capitalAllowance
@@ -1891,9 +1896,16 @@ const statutoryBusinessIncome =
         - businessLossesAbsorbed
         + otherIncome;
 
-    // Deduct Current Year Business Losses
-    const currentYearBusinessLossAbsorbed =
-        Math.min(currentYearBusinessLoss, aggregateIncome);
+// Combine current year adjusted losses
+const totalCurrentYearBusinessLoss =
+    adjustedBusinessLoss + currentYearBusinessLoss;
+
+// Deduct current year business losses
+const currentYearBusinessLossAbsorbed =
+    Math.min(
+        totalCurrentYearBusinessLoss,
+        Math.max(0, aggregateIncome)
+    );
 
     const incomeAfterBusinessLoss =
         Math.max(0, aggregateIncome - currentYearBusinessLossAbsorbed);
@@ -1922,6 +1934,7 @@ const finalTaxPayable =
 
     return {
         adjustedBusinessIncome,
+        adjustedBusinessLoss,
         adjustedIncomeAfterBC,
         totalCapitalAllowances,
         capitalAllowancesAbsorbed,
@@ -2007,6 +2020,9 @@ function buildScenarioTable(title, scenario, extraDeductions, extraCapitalAllowa
                     : ""}
 
                     ${tableRow("Adjusted Business Income", scenario.adjustedBusinessIncome, "total-row")}
+                    ${scenario.adjustedBusinessLoss > 0
+    ? tableRow("Adjusted Business Loss", scenario.adjustedBusinessLoss, "total-row")
+    : ""}
                     ${tableRow("Add: Balancing Charge", balancingCharge)}
                     ${tableRow("Adjusted Income After Balancing Charge", scenario.adjustedIncomeAfterBC, "subtotal-row")}
                     ${tableRow("Current Year Capital Allowances", capitalAllowance)}
@@ -2018,13 +2034,13 @@ function buildScenarioTable(title, scenario, extraDeductions, extraCapitalAllowa
 
                     ${tableRow("Total Capital Allowances Available", scenario.totalCapitalAllowances, "subtotal-row")}
                     ${tableRow("Less: Capital Allowances Absorbed", scenario.capitalAllowancesAbsorbed)}
-                    ${tableRow("Less: Industrial Building Allowance", industrialBuildingAllowance)}
+                    ${tableRow("Less: Industrial Building Allowance Absorbed", scenario.industrialBuildingAllowanceAbsorbed)}
                     ${tableRow("Unabsorbed Capital Allowances Carried Forward", scenario.unabsorbedCapitalAllowances)}
                     ${tableRow("Statutory Business Income", scenario.statutoryBusinessIncome, "total-row")}
                     ${tableRow("Less: Unabsorbed Business Losses Brought Forward", scenario.businessLossesAbsorbed)}
                     ${tableRow("Add: Other Statutory Income", otherIncome)}
                     ${tableRow("Aggregate Income", scenario.aggregateIncome, "total-row")}
-                    ${tableRow("Less: Current Year Business Losses", scenario.currentYearBusinessLossAbsorbed)}
+                    ${tableRow("Less: Current Year Adjusted Business Losses", scenario.currentYearBusinessLossAbsorbed)}
                     ${tableRow("Allowable Donations", scenario.allowableDonations)}
                     ${tableRow("Chargeable Income", scenario.chargeableIncome, "final-row")}
                     ${tableRow("Estimated Corporate Tax (24%)", scenario.estimatedTax, "subtotal-row")}
@@ -2070,14 +2086,14 @@ ${buildScenarioTable(
 
     <div class="optimization-summary-grid">
 
-        <div class="optimization-summary-item">
-            <p>Unoptimized Estimated Tax</p>
-            <h4>${formatRM(unoptimized.estimatedTax)}</h4>
-        </div>
+       <div class="optimization-summary-item">
+    <p>Unoptimized Final Tax Payable</p>
+    <h4>${formatRM(unoptimized.finalTaxPayable)}</h4>
+</div>
 
         <div class="optimization-summary-item">
-    <p>Tax Planning Estimated Tax</p>
-    <h4>${formatRM(optimized.estimatedTax)}</h4>
+    <p>Tax Planning Final Tax Payable</p>
+    <h4>${formatRM(optimized.finalTaxPayable)}</h4>
 </div>
 
         <div class="optimization-summary-item">
@@ -2086,7 +2102,7 @@ ${buildScenarioTable(
         </div>
 
         <div class="optimization-summary-item">
-            <p>Percentage Change in Estimated Tax</p>
+            <p>Percentage Reduction in Final Tax Payable</p>
             <h4>${taxReductionPercentage.toFixed(2)}%</h4>
         </div>
 
@@ -2104,10 +2120,10 @@ ${buildScenarioTable(
             </thead>
 
             <tbody>
-                ${tableRow("Unoptimized Tax Payable", unoptimized.estimatedTax)}
-                ${tableRow("Tax Planning Tax Payable", optimized.estimatedTax)}
-                ${tableRow("Tax Savings", taxSavings, "final-row")}
-            </tbody>
+    ${tableRow("Unoptimized Final Tax Payable", unoptimized.finalTaxPayable)}
+    ${tableRow("Tax Planning Final Tax Payable", optimized.finalTaxPayable)}
+    ${tableRow("Tax Savings", taxSavings, "final-row")}
+</tbody>
         </table>
 
         
@@ -2240,7 +2256,7 @@ async function submitTaxComputation() {
         getAmount("industrial-building-allowance");
     const otherIncome = getAmount("other-income");
     const donations = getAmount("approved-donations");
-    const doubleDeductions = getAmount("optimized-deductions");
+    const doubleDeductions = getAmount("double-deductions");
     const extraCA = getAmount("optimized-capital-allowance");
     const specialDeduction = getAmount("special-deduction");
 
@@ -2274,8 +2290,7 @@ async function submitTaxComputation() {
         aggregateIncome - allowableDonations
     );
 
-    const taxPayable = chargeableIncome * 0.24;
-
+const taxPayable = finalTaxPayable;
     // Include the displayed computation as a full text record
     const fullTaxComputation = resultArea.innerText;
 
@@ -2470,6 +2485,15 @@ function resetCalculator() {
 // Clear Section 8 dynamic containers
 [
     "investment-incentives-list"
+].forEach(id => {
+    const list = document.getElementById(id);
+    if (list) list.innerHTML = "";
+});
+
+    // Clear Tax Planning dynamic containers
+[
+    "optimized-deductions-list",
+    "optimized-capital-allowance-list"
 ].forEach(id => {
     const list = document.getElementById(id);
     if (list) list.innerHTML = "";
