@@ -1,0 +1,3227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2 - Corporate Tax Calculator</title>
+    <link rel="stylesheet" href="style.css">
+<style>
+/* Non-Allowable Expenses card */
+.non-allowable-expenses {
+    background: #ffffff;
+    border: 1px solid #d5dfed;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0 18px;
+}
+
+.non-allowable-expenses h4 {
+    margin: 0 0 10px;
+    color: #17365d;
+    font-weight: 700;
+}
+
+.non-allowable-expenses p {
+    margin: 8px 0 14px;
+}
+
+/* Non-Allowable Expenses layout */
+.non-allowable-grid {
+    display: grid;
+    gap: 0;
+    border: 1px solid #d5dfed;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0 18px;
+    background: #ffffff;
+}
+
+.non-allowable-header,
+.non-allowable-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1.5fr 1fr;
+    gap: 8px;
+    align-items: center;
+}
+
+.non-allowable-header {
+    font-weight: 600;
+    padding: 8px 0;
+    border-bottom: 1px solid #d5dfed;
+}
+
+.non-allowable-row {
+    padding: 9px 0;
+    border-bottom: 1px solid #e5ebf3;
+}
+
+.non-allowable-row input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.non-allowable-row button {
+    grid-column: 1;
+    justify-self: start;
+    width: 100%;
+    margin-top: 8px;
+    box-sizing: border-box;
+}
+
+/* Total Add Back */
+.tax-total {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #d5dfed;
+}
+
+.tax-total label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.tax-total input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tax-total p {
+    margin-bottom: 0;
+    font-size: 12px;
+    color: #52647a;
+}
+
+/* Non-Taxable Income card */
+.non-taxable-table {
+    border: 1px solid #d5dfed;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0 18px;
+    background: #ffffff;
+}
+
+.non-taxable-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1.5fr 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #e5ebf3;
+}
+
+/* Mobile layout */
+@media (max-width: 720px) {
+    .non-allowable-header {
+        display: none;
+    }
+
+    .non-allowable-row,
+    .non-taxable-row {
+        grid-template-columns: 1fr;
+    }
+
+    .non-allowable-row button {
+        grid-column: 1;
+    }
+}
+/* Align Remove button with Action column */
+.non-allowable-header span:last-child {
+    text-align: center;
+}
+
+.non-allowable-row button {
+    grid-column: 1;
+    justify-self: start;
+    width: 180px;
+    max-width: 100%;
+    margin-top: 8px;
+    box-sizing: border-box;
+}
+/* Match Non-Taxable Income header with Non-Allowable Expenses */
+.non-taxable-header {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 0.8fr;
+    gap: 8px;
+    align-items: center;
+    font-weight: 700;
+    color: #17365d;
+    padding: 8px 0;
+    border-bottom: 1px solid #d5dfed;
+}
+
+.non-taxable-header span {
+    font-weight: 700;
+}
+
+.non-taxable-row:not(.non-taxable-header) {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 0.8fr;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #e5ebf3;
+}
+
+.non-taxable-row input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.non-taxable-row button {
+    grid-column: 1;
+    justify-self: start;
+    width: 180px;
+    max-width: 100%;
+    margin: 6px 0 0;
+}
+
+@media (max-width: 720px) {
+    .non-taxable-header {
+        display: none;
+    }
+
+    .non-taxable-row:not(.non-taxable-header) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Module 2 navigation refinements */
+.module2-back-button {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 10px 16px;
+    border: 1px solid #cbd8ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #17365d;
+    font-weight: 700;
+    cursor: pointer;
+}
+.learning-activity-card .secondary-button {
+    margin-top: 9px;
+    background: #ffffff;
+    color: #1d4ed8;
+    border: 1px solid #1d4ed8;
+}
+#tax-planning-adjustments, #investment-incentives-section {
+    scroll-margin-top: 24px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PAT3024 Corporate Tax Interactive Learning Hub</h1>
+    <p>Module 2 - Corporate Tax Calculator</p>
+</header>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="case-hub.html">MODULE 1</a>
+    <a href="calculator.html">MODULE 2</a>
+    <a href="risk-scanner.html">MODULE 3</a>
+    <a href="legal-explorer.html">MODULE 4</a>
+</nav>
+
+<main>
+
+  <!-- MODULE 2 INTRODUCTION -->
+
+<section id="module-intro" class="risk-hero">
+
+    <div class="risk-hero-content">
+
+        <h2>
+            Corporate Tax Calculator
+        </h2>
+
+        <p>
+            Explore corporate income tax computations
+            and tax planning under the Income Tax Act 1967.
+        </p>
+
+        <div class="risk-hero-highlights">
+
+            <div class="risk-highlight">
+                <span>📋</span>
+                <strong>Tax Computation Format</strong>
+            </div>
+
+            <div class="risk-highlight">
+                <span>🧮</span>
+                <strong>Corporate Tax Calculator</strong>
+            </div>
+
+            <div class="risk-highlight">
+                <span>📊</span>
+                <strong>Tax Planning Comparison</strong>
+            </div>
+
+        </div>
+
+        <div class="module3-hero-completion"
+             style="text-align:center;">
+
+            <button
+                type="button"
+                id="complete-module-2"
+                onclick="toggleModuleCompletion('module2')"
+                style="background:#ffffff;color:#1d4ed8;
+                border:none;border-radius:8px;padding:12px 22px;
+                font-weight:bold;cursor:pointer;margin-top:15px;">
+
+                MARK MODULE 2 AS COMPLETED
+
+            </button>
+
+            <div id="module2-status">
+                You have not completed this module yet.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MODULE 2 ACTIVITY MENU -->
+<section id="module2-menu" class="module-learning-menu">
+  <div class="learning-menu-heading">
+    <span class="learning-menu-label">CHOOSE YOUR LEARNING ACTIVITY</span>
+    <h2>Explore Module 2</h2>
+    <p>Select an activity below to begin.</p>
+  </div>
+  <div class="learning-activity-grid">
+    <div class="learning-activity-card">
+      <div class="learning-activity-icon">📋</div>
+      <span class="learning-activity-label">ACTIVITY 01</span>
+      <h3>Unoptimized Scenario</h3>
+      <p>Prepare the basic corporate tax computation using the company's original financial and tax information, without additional tax-planning adjustments.</p>
+      <button type="button" onclick="showTaxSection('tax-calculator-section')">Start Basic Computation →</button>
+      <button type="button" class="secondary-button" onclick="showTaxSection('tax-computation-format')">View Computation Format</button>
+    </div>
+    <div class="learning-activity-card">
+      <div class="learning-activity-icon">📊</div>
+      <span class="learning-activity-label">ACTIVITY 02</span>
+      <h3>Tax Planning Computation</h3>
+      <p>Enter additional eligible deductions and capital allowances, then compare the optimized tax result with the unoptimized scenario.</p>
+      <button type="button" onclick="showTaxSection('tax-planning-adjustments')">Open Tax Planning →</button>
+    </div>
+    <div class="learning-activity-card">
+      <div class="learning-activity-icon">🏭</div>
+      <span class="learning-activity-label">ACTIVITY 03</span>
+      <h3>Investment Incentives</h3>
+      <p>Calculate Pioneer Status and Investment Tax Allowance separately using their own multi-year schedules.</p>
+      <button type="button" onclick="showTaxSection('investment-incentives-section')">Explore Investment Incentives →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE TAX COMPUTATION FORMAT -->
+<section id="tax-computation-format" class="calculator-section" style="display: none;">
+
+    <div class="calculator-heading">
+        <span class="learning-mode-label">TAX COMPUTATION GUIDE</span>
+
+        <h2>Corporate Tax Computation Format</h2>
+
+        <p>
+            Follow this format when preparing the company's
+            corporate income tax computation.
+        </p>
+    </div>
+
+    <div class="tax-computation-format">
+
+        <table class="tax-computation-table">
+            <thead>
+                <tr>
+                    <th>Particulars</th>
+                    <th>Amount (RM)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Profit Before Tax</td>
+                    <td>XXX</td>
+                </tr>
+
+                <tr>
+                    <td>Add: Non-Allowable Expenses</td>
+                    <td>XXX</td>
+                </tr>
+
+                <tr>
+                    <td>Less: Allowable Deductions</td>
+                    <td>(XXX)</td>
+                </tr>
+
+                <tr>
+                    <td>Less: Non-Taxable Income</td>
+                    <td>(XXX)</td>
+                </tr>
+
+                <tr>
+                    <td>Less: Special Deduction</td>
+                    <td>(XXX)</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Adjusted Business Income</strong></td>
+                    <td><strong>XXX</strong></td>
+                </tr>
+
+                <tr>
+                    <td>Add: Balancing Charge</td>
+                    <td>XXX</td>
+                </tr>
+
+                <tr>
+                    <td>Less: Capital Allowances</td>
+                    <td>(XXX)</td>
+                </tr>
+
+                <tr>
+                    <td>Less: Industrial Building Allowance</td>
+                    <td>(XXX)</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Statutory Business Income</strong></td>
+                    <td><strong>XXX</strong></td>
+                </tr>
+
+                <tr>
+                    <td>Add: Other Statutory Income</td>
+                    <td>XXX</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Aggregate Income</strong></td>
+                    <td><strong>XXX</strong></td>
+                </tr>
+
+                <tr>
+                    <td>Less: Approved Donations</td>
+                    <td>(XXX)</td>
+                </tr>
+
+                <tr>
+                    <td>Less: Other Applicable Deductions</td>
+                    <td>(XXX)</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Chargeable Income</strong></td>
+                    <td><strong>XXX</strong></td>
+                </tr>
+
+                <tr>
+                    <td>Corporate Income Tax</td>
+                    <td>XXX</td>
+                </tr>
+
+                <tr>
+                    <td>Less: Tax Rebates / Credits, if applicable</td>
+                    <td>(XXX)</td>
+                </tr>
+
+                <tr class="final-row">
+                    <td><strong>Tax Payable</strong></td>
+                    <td><strong>XXX</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="tax-computation-note">
+            Note: Enter NIL where no adjustment or deduction applies.
+            This is a general computation format. The actual tax
+            treatment depends on the relevant tax provisions and
+            the company's circumstances.
+        </p>
+
+    </div>
+
+</section>
+<!-- END CORPORATE TAX COMPUTATION FORMAT -->
+
+
+    
+<section id="tax-calculator-section" class="calculator-section" style="display: none;">
+    <div class="calculator-heading">
+        <span class="learning-mode-label">TAX CALCULATOR</span>
+        <h2>Corporate Tax Computation</h2>
+        <p>
+            Prepare a corporate income tax computation for any
+            company using the relevant figures for its Year of Assessment.
+        </p>
+    </div>
+
+    
+<div class="learning-mode-card company-info-card">
+
+    <div class="company-info-heading">
+        <span class="company-info-icon">🏢</span>
+        <div>
+            <h3>Company Information</h3>
+            <p>Enter your company's details before starting the tax computation.</p>
+        </div>
+    </div>
+
+    <div class="company-info-grid">
+
+        <div class="company-form-group">
+            <label for="company-name">Company Name</label>
+            <input type="text" id="company-name"
+                placeholder="e.g. ABC Sdn. Bhd.">
+        </div>
+
+        <div class="company-form-group">
+            <label for="financial-year">Financial Year Ended</label>
+            <input type="date" id="financial-year">
+        </div>
+
+        <div class="company-form-group">
+            <label for="year-assessment">Year of Assessment</label>
+            <input type="number" id="year-assessment"
+                placeholder="e.g. 2026">
+        </div>
+
+        <div class="company-form-group">
+            <label for="company-status">Company Status</label>
+            <select id="company-status">
+                <option value="">Select company status</option>
+                <option value="Malaysian Resident Company">Malaysian Resident Company</option>
+                <option value="Non-Resident Company">Non-Resident Company</option>
+            </select>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<section id="tax-input" style="display: none;">
+        <h2>Tax Computation Input Form</h2>
+
+        <p>
+            Enter the relevant financial information to calculate
+            the company's adjusted business income and chargeable income.
+        </p>
+
+
+        <h3>1. Business Income</h3>
+
+        <label for="profit-before-tax">Profit Before Tax (RM)</label>
+        <input type="number" id="profit-before-tax"
+               placeholder="Enter profit before tax">
+
+        <h3>2. Tax Adjustments</h3>
+
+
+
+<!-- NON-BUSINESS INCOME -->
+<div class="non-allowable-expenses">
+
+    <h4>Non-Business Income</h4>
+
+    <p>
+        Enter income included in accounting profit that relates
+        to non-business sources and should be excluded from
+        business income, where applicable.
+    </p>
+
+    <div class="non-taxable-table">
+
+        <div class="non-taxable-row non-taxable-header">
+            <span>Income description</span>
+            <span>ITA subsection / reference</span>
+            <span>Deduct (RM)</span>
+        </div>
+
+        <div id="non-business-list"></div>
+
+    </div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addNonBusinessIncome()">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="non-business-income">
+            Total Non-Business Income (RM)
+        </label>
+
+        <input type="number"
+               id="non-business-income"
+               min="0"
+               step="0.01"
+               value="0"
+               readonly>
+    </div>
+
+</div>
+
+<!-- 1. NON-ALLOWABLE EXPENSES -->
+<div class="non-allowable-expenses">
+
+    <h4>Non-Allowable Expenses</h4>
+
+    <p>
+        Add expenses that require adjustment under the Income Tax Act 1967.
+        Enter the description, relevant tax reference and disallowed amount.
+    </p>
+
+    <div class="non-allowable-grid">
+<div class="non-allowable-header">
+    <span>Expense description</span>
+    <span>ITA subsection / reference</span>
+    <span>Add-back (RM)</span>
+</div>
+
+        <div id="non-allowable-list"></div>
+    </div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addNonAllowableExpense()">
+        + ADD EXPENSE
+    </button>
+
+    <div class="tax-total">
+        <label for="add-back">Total Add-Back (RM)</label>
+        <input type="number" id="add-back" value="0"
+               readonly aria-describedby="add-back-help">
+        <p id="add-back-help">
+            Automatically calculated from the expenses entered above.
+            Enter 0 for NIL.
+        </p>
+    </div>
+</div>
+
+
+
+<!-- 2. ALLOWABLE DEDUCTIONS -->
+<div class="non-allowable-expenses">
+
+    <h4>Allowable Deductions</h4>
+
+    <p>
+        Enter allowable expenses under the Income Tax Act 1967.
+        Only include deductions that have not already been deducted
+        in arriving at accounting profit. Ensure that each item
+        qualifies for tax deduction.
+    </p>
+
+    <div class="non-taxable-table">
+
+        <div class="non-taxable-row non-taxable-header">
+            <span>Expense description</span>
+            <span>ITA subsection / reference</span>
+            <span>Deduct (RM)</span>
+        </div>
+
+        <div id="allowable-deduction-list"></div>
+
+    </div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addAllowableDeduction()">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="deductions">
+            Total Allowable Deductions (RM)
+        </label>
+
+        <input type="number"
+               id="deductions"
+               min="0"
+               step="0.01"
+               value="0"
+               readonly>
+    </div>
+
+</div>
+
+<!-- 3. NON-TAXABLE INCOME -->
+<div class="non-allowable-expenses">
+
+    <h4>Non-Taxable Income</h4>
+
+    <p>
+        Add income items that qualify as non-taxable or exempt
+        under the Income Tax Act 1967. Enter the description,
+        relevant tax reference and amount to be deducted.
+        Apply exemptions only when the relevant conditions are satisfied.
+    </p>
+
+    <div class="non-taxable-table">
+
+        <div class="non-taxable-row non-taxable-header">
+            <span>Income description</span>
+            <span>ITA subsection / reference</span>
+            <span>Deduct (RM)</span>
+        </div>
+
+        <div id="non-taxable-list"></div>
+
+    </div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addNonTaxableIncome()">
+        + ADD INCOME
+    </button>
+
+    <div class="tax-total">
+        <label for="non-taxable-income">
+            Total Non-Taxable Income (RM)
+        </label>
+
+        <input type="number" id="non-taxable-income"
+               min="0" step="0.01" value="0"
+               readonly
+               aria-label="Total non-taxable income calculated automatically">
+    </div>
+</div>
+
+
+<!-- SPECIAL DEDUCTION -->
+<div class="non-allowable-expenses">
+
+    <h4>Special Deduction</h4>
+
+    <p>
+        Enter special deductions allowable under the relevant
+        provisions of the Income Tax Act 1967. Include only
+        deductions that satisfy the relevant conditions.
+    </p>
+
+    <div class="non-taxable-table">
+
+        <div class="non-taxable-row non-taxable-header">
+            <span>Deduction description</span>
+            <span>ITA subsection / reference</span>
+            <span>Deduct (RM)</span>
+        </div>
+
+        <div id="special-deduction-list"></div>
+
+    </div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addSpecialDeduction()">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="special-deduction">
+            Total Special Deduction (RM)
+        </label>
+
+        <input type="number"
+               id="special-deduction"
+               min="0"
+               step="0.01"
+               value="0"
+               readonly>
+    </div>
+
+</div>
+
+
+
+<!-- DOUBLE DEDUCTION -->
+<div class="non-allowable-expenses">
+
+    <h4>Double Deduction</h4>
+
+    <p>
+        Enter qualifying expenses that are eligible for
+        double deduction under the relevant tax provisions.
+        Include only expenses that satisfy the applicable conditions.
+    </p>
+
+    <div class="non-taxable-table">
+
+        <div class="non-taxable-row non-taxable-header">
+            <span>Expense description</span>
+            <span>ITA subsection / reference</span>
+            <span>Deduct (RM)</span>
+        </div>
+
+        <div id="double-deduction-list"></div>
+
+    </div>
+
+    <button type="button"
+            class="learning-mode-button"
+            onclick="addDoubleDeduction()">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="double-deductions">
+            Total Double Deduction (RM)
+        </label>
+
+        <input type="number"
+               id="double-deductions"
+               min="0"
+               step="0.01"
+               value="0"
+               readonly>
+    </div>
+
+</div>
+
+
+
+       
+<h3>3. Capital Allowances and Balancing Adjustments</h3>
+
+<!-- BALANCING CHARGE -->
+<div class="non-allowable-expenses">
+    <h4>Balancing Charge</h4>
+    <p>Enter the description, relevant tax reference and balancing charge amount, where applicable.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Asset / adjustment description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="balancing-charge-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('balancing-charge')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="balancing-charge">Total Balancing Charge (RM)</label>
+        <input type="number" id="balancing-charge" value="0" readonly>
+    </div>
+</div>
+
+<!-- CURRENT YEAR CAPITAL ALLOWANCES -->
+<div class="non-allowable-expenses">
+    <h4>Current Year Capital Allowances</h4>
+    <p>Enter qualifying assets and their current year capital allowances.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Asset description</span>
+            <span>Schedule 3 / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="capital-allowance-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('capital-allowance')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="capital-allowance">Total Current Year Capital Allowances (RM)</label>
+        <input type="number" id="capital-allowance" value="0" readonly>
+    </div>
+</div>
+
+<!-- CAPITAL ALLOWANCES BROUGHT FORWARD -->
+<div class="non-allowable-expenses">
+    <h4>Unabsorbed Capital Allowances Brought Forward</h4>
+    <p>Enter the brought-forward capital allowance balances and relevant references.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Description</span>
+            <span>Tax reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="capital-allowance-bf-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('capital-allowance-bf')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="capital-allowance-bf">Total Capital Allowances Brought Forward (RM)</label>
+        <input type="number" id="capital-allowance-bf" value="0" readonly>
+    </div>
+</div>
+
+<!-- INDUSTRIAL BUILDING ALLOWANCE -->
+<div class="non-allowable-expenses">
+    <h4>Industrial Building Allowance</h4>
+    <p>Enter qualifying industrial building details and the applicable allowance.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Building description</span>
+            <span>Schedule 3 / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="industrial-building-allowance-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('industrial-building-allowance')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="industrial-building-allowance">Total Industrial Building Allowance (RM)</label>
+        <input type="number" id="industrial-building-allowance" value="0" readonly>
+    </div>
+</div>
+
+
+<h3>4. Business Losses Brought Forward</h3>
+
+<div class="non-allowable-expenses">
+    <h4>Unabsorbed Business Losses Brought Forward</h4>
+    <p>
+        Enter the description, relevant tax reference and
+        eligible business loss balance brought forward.
+    </p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Business loss description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="business-loss-bf-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('business-loss-bf')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="business-loss-bf">
+            Total Business Losses Brought Forward (RM)
+        </label>
+        <input type="number" id="business-loss-bf"
+            value="0" readonly>
+    </div>
+</div>
+
+    
+<h3>5. Other Income and Donations</h3>
+
+<!-- OTHER STATUTORY INCOME -->
+<div class="non-allowable-expenses">
+    <h4>Other Statutory Income</h4>
+    <p>Enter the income description, relevant tax reference and amount, where applicable.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Income description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="other-income-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('other-income')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="other-income">Total Other Statutory Income (RM)</label>
+        <input type="number" id="other-income" value="0" readonly>
+    </div>
+</div>
+
+<!-- CURRENT YEAR BUSINESS LOSSES -->
+<div class="non-allowable-expenses">
+    <h4>Current Year Adjusted Losses from Other Businesses</h4>
+    <p>
+        Enter the description, relevant tax reference and amount
+of adjusted losses from other businesses in the current year,
+where applicable.
+    </p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Business loss description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="current-year-business-loss-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('current-year-business-loss')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="current-year-business-loss">
+            Total Current Year Business Losses (RM)
+        </label>
+        <input type="number"
+            id="current-year-business-loss"
+            value="0" readonly>
+    </div>
+</div>
+
+
+<!-- APPROVED DONATIONS -->
+<div class="non-allowable-expenses">
+    <h4>Approved Donations</h4>
+    <p>Enter the donation description, relevant tax reference and amount, where applicable.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Donation description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="approved-donations-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('approved-donations')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="approved-donations">Total Approved Donations (RM)</label>
+        <input type="number" id="approved-donations" value="0" readonly>
+    </div>
+</div>
+
+
+<h3 id="tax-planning-adjustments">6. Additional Tax Planning Adjustments</h3>
+
+<p>
+    Enter any additional deductions or capital allowances
+    that are legally eligible and supported by documentation.
+</p>
+<div class="tax-planning-guide">
+
+    <h3>Understanding Tax Planning Adjustments</h3>
+
+    <p>
+        Tax Planning compares the Basic Tax Computation
+with a scenario that includes additional legally
+eligible tax deductions and capital allowances.
+    </p>
+
+    <div class="tax-planning-item">
+        <h4>1. Additional Allowable Deductions</h4>
+        <p>
+            Enter additional deductions only where the
+            expenditure qualifies under the relevant tax
+            provisions and is supported by proper documents.
+        </p>
+    </div>
+
+    <div class="tax-planning-item">
+        <h4>2. Additional Eligible Capital Allowances</h4>
+        <p>
+            Enter additional capital allowances only where
+            the qualifying capital expenditure and applicable
+            allowance requirements are satisfied.
+        </p>
+    </div>
+
+    <p class="tax-planning-warning">
+        <strong>Important:</strong> Only include additional
+tax planning adjustments that are legally eligible,
+properly supported by documentation and compliant
+with the Income Tax Act 1967.
+    </p>
+
+</div>
+
+
+<!-- SECTION 5 - EXAMPLES GUIDE -->
+<div class="tax-planning-guide">
+    <h3>Examples of Eligible Tax Planning Items</h3>
+
+    <div class="tax-planning-item">
+        <h4>1. Additional Eligible Tax Planning Deductions</h4>
+        <ul>
+            <li>Qualifying research and development expenditure</li>
+            <li>Qualifying training expenditure</li>
+            <li>Eligible employment-related tax incentives</li>
+            <li>Other qualifying expenditure under specific tax incentives</li>
+        </ul>
+    </div>
+
+    <div class="tax-planning-item">
+        <h4>2. Additional Eligible Capital Allowances</h4>
+        <ul>
+            <li>Manufacturing machinery and equipment</li>
+            <li>Computers and information technology equipment</li>
+            <li>Office furniture and equipment</li>
+            <li>Qualifying commercial vehicles</li>
+            <li>Qualifying environmental protection equipment</li>
+        </ul>
+    </div>
+
+    <p class="tax-planning-warning">
+        <strong>Important:</strong> These are illustrative examples.
+        Eligibility depends on the applicable tax provisions,
+        qualifying conditions and supporting documents.
+        Do not claim an item twice if it has already been included
+        in the Basic Tax Computation.
+    </p>
+</div>
+
+<!-- ADDITIONAL ELIGIBLE TAX PLANNING DEDUCTIONS -->
+<div class="non-allowable-expenses">
+    <h4>Additional Eligible Tax Planning Deductions</h4>
+    <p>Enter the deduction description, relevant ITA subsection or reference and amount.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Deduction description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="optimized-deductions-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('optimized-deductions')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="optimized-deductions">
+            Total Additional Eligible Deductions (RM)
+        </label>
+        <input type="number" id="optimized-deductions"
+            value="0" readonly>
+    </div>
+</div>
+
+<!-- ADDITIONAL ELIGIBLE CAPITAL ALLOWANCES -->
+<div class="non-allowable-expenses">
+    <h4>Additional Eligible Capital Allowances</h4>
+    <p>Enter the qualifying asset description, Schedule 3 reference and amount.</p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Asset description</span>
+            <span>Schedule 3 / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+        <div id="optimized-capital-allowance-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('optimized-capital-allowance')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="optimized-capital-allowance">
+            Total Additional Eligible Capital Allowances (RM)
+        </label>
+        <input type="number" id="optimized-capital-allowance"
+            value="0" readonly>
+    </div>
+</div>
+
+
+<!-- TAX REBATES / TAX CREDITS -->
+<h3>7. Tax Rebates / Tax Credits</h3>
+
+<div class="non-allowable-expenses">
+    <h4>Tax Rebates and Tax Credits</h4>
+    <p>
+        Enter applicable tax rebates or tax credits,
+        together with their relevant tax references and amounts.
+    </p>
+
+    <div class="non-taxable-table">
+        <div class="non-taxable-row non-taxable-header">
+            <span>Rebate / credit description</span>
+            <span>ITA subsection / reference</span>
+            <span>Amount (RM)</span>
+        </div>
+
+        <div id="tax-rebate-credit-list"></div>
+    </div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addTaxComputationItem('tax-rebate-credit')">
+        + ADD ITEM
+    </button>
+
+    <div class="tax-total">
+        <label for="tax-rebate-credit">
+            Total Tax Rebates / Tax Credits (RM)
+        </label>
+        <input type="number" id="tax-rebate-credit"
+            value="0" readonly>
+    </div>
+</div>
+
+    
+
+<!-- SECTION 8: INVESTMENT INCENTIVES -->
+<h3 id="investment-incentives-section">8. Investment Incentives</h3>
+
+<p>
+    Calculate Malaysian investment incentives using
+    separate multi-year schedules.
+</p>
+<div class="tax-total">
+    <label for="investment-incentives">
+        Investment Incentives (RM)
+    </label>
+    <input
+        type="number"
+        id="investment-incentives"
+        value="0"
+        min="0"
+        step="0.01"
+    >
+    <small>
+        Enter 0 if no investment incentive amount is included
+        in the basic tax computation. Calculate Pioneer Status
+        and ITA separately below.
+    </small>
+</div>
+<div class="learning-activity-grid">
+
+    <div class="learning-activity-card">
+        <div class="learning-activity-icon">🏭</div>
+        <span class="learning-activity-label">INCENTIVE 01</span>
+        <h3>Pioneer Status</h3>
+        <p>
+            Calculate pioneer exemption, exempt income,
+            business losses and chargeable income
+            across multiple Years of Assessment.
+        </p>
+        <button type="button"
+            onclick="showIncentiveCalculator('pioneer-calculator')">
+            Open Pioneer Status →
+        </button>
+    </div>
+
+    <div class="learning-activity-card">
+        <div class="learning-activity-icon">📊</div>
+        <span class="learning-activity-label">INCENTIVE 02</span>
+        <h3>Investment Tax Allowance (ITA)</h3>
+        <p>
+            Calculate qualifying expenditure, ITA utilisation
+            and unutilised allowance carried forward
+            across multiple Years of Assessment.
+        </p>
+        <button type="button"
+            onclick="showIncentiveCalculator('ita-calculator')">
+            Open ITA Calculator →
+        </button>
+    </div>
+
+</div>
+
+<!-- PIONEER STATUS CALCULATOR -->
+<section id="pioneer-calculator" style="display:none;">
+
+    <h3>Pioneer Status Calculator</h3>
+
+    <p>
+        Multi-year Pioneer Status computation based on
+        the assumptions in the Pioneer Status exercise.
+    </p>
+
+    <div id="pioneer-year-inputs"></div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addPioneerYear()">
+        + ADD YEAR OF ASSESSMENT
+    </button>
+
+    <button type="button" class="learning-mode-button"
+        onclick="calculatePioneerStatus()">
+        CALCULATE PIONEER STATUS
+    </button>
+
+    <div id="pioneer-results"></div>
+
+</section>
+
+<!-- INVESTMENT TAX ALLOWANCE CALCULATOR -->
+<section id="ita-calculator" style="display:none;">
+
+    <h3>Investment Tax Allowance (ITA) Calculator</h3>
+
+    <p>
+        Multi-year ITA computation based on qualifying
+        expenditure, annual utilisation and carry-forward.
+    </p>
+
+    <div id="ita-year-inputs"></div>
+
+    <button type="button" class="learning-mode-button"
+        onclick="addITAYear()">
+        + ADD YEAR OF ASSESSMENT
+    </button>
+
+    <button type="button" class="learning-mode-button"
+        onclick="calculateITA()">
+        CALCULATE INVESTMENT TAX ALLOWANCE
+    </button>
+
+    <div id="ita-results"></div>
+
+</section>
+
+</div>
+
+
+        <button type="button" onclick="calculateTax()">
+    CALCULATE TAX
+</button>
+    <button type="button" class="reset-calculator-button"
+        onclick="resetCalculator()">
+        RESET CALCULATOR
+    </button>
+        
+<div id="calculation-result"></div>
+
+        <div id="student-submission-section">
+    <h3>Submit Your Tax Computation</h3>
+
+    <p>
+        After calculating your tax, submit your completed
+        computation to your lecturer.
+    </p>
+
+    <button type="button" onclick="submitTaxComputation()">
+        SUBMIT TAX COMPUTATION
+    </button>
+
+    <p id="submission-status"></p>
+</div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Prepared by: Group 4(B) Corporate Taxation 2.</p>
+
+</footer>
+
+
+<script>
+
+let nonAllowableExpenseCount = 0;
+
+function addNonAllowableExpense() {
+    const list = document.getElementById("non-allowable-list");
+
+    if (!list) return;
+
+    nonAllowableExpenseCount++;
+
+    const row = document.createElement("div");
+    row.className = "non-allowable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter expense description";
+    description.setAttribute("aria-label", "Expense description");
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+    reference.setAttribute("aria-label", "Tax reference");
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "nonallowable-amount";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.setAttribute("aria-label", "Add-back amount");
+    amount.addEventListener("input", updateNonAllowableTotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateNonAllowableTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateNonAllowableTotal();
+}
+
+
+// MODULE 2 - CAPITAL ALLOWANCES DYNAMIC ITEMS
+
+function addTaxComputationItem(type) {
+
+    const list = document.getElementById(type + "-list");
+
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-allowable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter description";
+    description.setAttribute("aria-label", "Asset or adjustment description");
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter tax reference";
+    reference.setAttribute("aria-label", "Tax reference");
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.className = "capital-allowance-amount";
+
+    amount.addEventListener("input", function() {
+        updateTaxComputationTotal(type);
+    });
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+
+    removeButton.addEventListener("click", function() {
+        row.remove();
+        updateTaxComputationTotal(type);
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateTaxComputationTotal(type);
+}
+
+
+// UPDATE CAPITAL ALLOWANCE TOTALS
+
+function updateTaxComputationTotal(type) {
+
+    const list = document.getElementById(type + "-list");
+    const totalField = document.getElementById(type);
+
+    if (!list || !totalField) return;
+
+    let total = 0;
+
+    list.querySelectorAll(".capital-allowance-amount").forEach(input => {
+        total += Number(input.value) || 0;
+    });
+
+    totalField.value = total.toFixed(2);
+}
+
+
+addNonAllowableExpense();
+
+function updateNonAllowableTotal() {
+    const inputs = document.querySelectorAll(".nonallowable-amount");
+    const total = Array.from(inputs).reduce((sum, input) => {
+        const amount = Number(input.value);
+        return sum + (Number.isFinite(amount) && amount > 0 ? amount : 0);
+    }, 0);
+    const totalField = document.getElementById("add-back");
+    if (totalField) totalField.value = total.toFixed(2);
+}
+
+document.addEventListener("input", function(event) {
+    if (event.target && event.target.classList.contains("nonallowable-amount")) {
+        updateNonAllowableTotal();
+    }
+});
+function addNonTaxableIncome() {
+    const list = document.getElementById("non-taxable-list");
+
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-taxable-row";
+    row.style.cssText =
+        "display:grid;grid-template-columns:1.4fr 1.5fr 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #e5ebf3;";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter income description";
+    description.setAttribute("aria-label", "Income description");
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+    reference.setAttribute("aria-label", "Tax reference");
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "non-taxable-item";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.setAttribute("aria-label", "Non-taxable income amount");
+
+    amount.addEventListener("input", updateNonTaxableTotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateNonTaxableTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateNonTaxableTotal();
+}
+
+// Add one blank income row when the page loads.
+addNonTaxableIncome();
+
+
+// NON-BUSINESS INCOME
+function addNonBusinessIncome() {
+    const list = document.getElementById("non-business-list");
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-taxable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter income description";
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "non-business-item";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.addEventListener("input", updateNonBusinessIncomeTotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateNonBusinessIncomeTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateNonBusinessIncomeTotal();
+}
+
+function updateNonBusinessIncomeTotal() {
+    const amounts = document.querySelectorAll(".non-business-item");
+    let total = 0;
+
+    amounts.forEach(function (input) {
+        total += Math.max(0, Number(input.value) || 0);
+    });
+
+    document.getElementById("non-business-income").value =
+        total.toFixed(2);
+}
+
+// Add one blank row when the page loads
+addNonBusinessIncome();
+
+
+// ALLOWABLE DEDUCTIONS
+function addAllowableDeduction() {
+    const list = document.getElementById("allowable-deduction-list");
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-taxable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter expense description";
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "allowable-deduction-item";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.addEventListener("input", updateAllowableDeductionTotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateAllowableDeductionTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateAllowableDeductionTotal();
+}
+
+function updateAllowableDeductionTotal() {
+    const amounts = document.querySelectorAll(".allowable-deduction-item");
+    let total = 0;
+
+    amounts.forEach(function (input) {
+        total += Math.max(0, Number(input.value) || 0);
+    });
+
+    document.getElementById("deductions").value = total.toFixed(2);
+}
+
+// Add one blank row when the page loads
+addAllowableDeduction();
+
+
+// SPECIAL DEDUCTION
+function addSpecialDeduction() {
+    const list = document.getElementById("special-deduction-list");
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-taxable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter deduction description";
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "special-deduction-item";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.addEventListener("input", updateSpecialDeductionTotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateSpecialDeductionTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateSpecialDeductionTotal();
+}
+
+function updateSpecialDeductionTotal() {
+    const amounts = document.querySelectorAll(".special-deduction-item");
+    let total = 0;
+
+    amounts.forEach(function (input) {
+        total += Math.max(0, Number(input.value) || 0);
+    });
+
+    document.getElementById("special-deduction").value =
+        total.toFixed(2);
+}
+
+// Add one blank row when the page loads
+addSpecialDeduction();
+
+
+// DOUBLE DEDUCTION
+function addDoubleDeduction() {
+    const list = document.getElementById("double-deduction-list");
+    if (!list) return;
+
+    const row = document.createElement("div");
+    row.className = "non-taxable-row";
+
+    const description = document.createElement("input");
+    description.type = "text";
+    description.placeholder = "Enter expense description";
+
+    const reference = document.createElement("input");
+    reference.type = "text";
+    reference.placeholder = "Enter ITA reference";
+
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "double-deduction-item";
+    amount.min = "0";
+    amount.step = "0.01";
+    amount.value = "0";
+    amount.placeholder = "0.00";
+    amount.addEventListener("input", updateDoubleDeductionTotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", function () {
+        row.remove();
+        updateDoubleDeductionTotal();
+    });
+
+    row.append(description, reference, amount, removeButton);
+    list.appendChild(row);
+
+    updateDoubleDeductionTotal();
+}
+
+function updateDoubleDeductionTotal() {
+    const amounts = document.querySelectorAll(".double-deduction-item");
+    let total = 0;
+
+    amounts.forEach(function (input) {
+        total += Math.max(0, Number(input.value) || 0);
+    });
+
+    document.getElementById("double-deductions").value =
+        total.toFixed(2);
+}
+
+// Add one blank row when the page loads
+addDoubleDeduction();
+
+
+
+function updateNonTaxableTotal() {
+    const total = Array.from(document.querySelectorAll(".non-taxable-item"))
+        .reduce((sum, input) => sum + (Number(input.value) || 0), 0);
+    const totalField = document.getElementById("non-taxable-income");
+    if (totalField) totalField.value = total.toFixed(2);
+}
+
+document.addEventListener("input", function(event) {
+    if (event.target && event.target.classList.contains("non-taxable-item")) {
+        updateNonTaxableTotal();
+    }
+});
+
+let latestTaxResults = null;
+
+// Clear saved results whenever tax inputs are changed
+document.addEventListener("input", function(event) {
+    if (event.target.closest("#tax-input")) {
+        latestTaxResults = null;
+    }
+});
+
+document.addEventListener("change", function(event) {
+    if (event.target.closest("#tax-input")) {
+        latestTaxResults = null;
+    }
+});
+    
+function calculateTax() {
+    // CHECK REQUIRED INPUTS BEFORE CALCULATION
+
+    const requiredFields = [
+        {
+            id: "profit-before-tax",
+            name: "Profit Before Tax"
+        },
+        {
+            id: "add-back",
+            name: "Non-Allowable Expenses"
+        },
+        {
+            id: "deductions",
+            name: "Allowable Deductions"
+        },
+        {
+    id: "non-taxable-income",
+    name: "Non-taxable Income"
+        },
+        {
+            id: "balancing-charge",
+            name: "Balancing Charge"
+        },
+        {
+            id: "capital-allowance",
+            name: "Current Year Capital Allowances"
+        },
+        {
+            id: "capital-allowance-bf",
+            name: "Unabsorbed Capital Allowances Brought Forward"
+        },
+        {
+    id: "industrial-building-allowance",
+    name: "Industrial Building Allowance"
+},
+        {
+            id: "other-income",
+            name: "Other Statutory Income"
+        },
+        {
+    id: "approved-donations",
+    name: "Approved Donations"
+},
+{
+    id: "special-deduction",
+    name: "Special Deduction"
+},
+    {
+    id: "non-business-income",
+    name: "Non-Business Income"
+},
+{
+    id: "double-deductions",
+    name: "Double Deduction"
+},
+{
+    id: "business-loss-bf",
+    name: "Business Losses Brought Forward"
+},
+{
+    id: "current-year-business-loss",
+    name: "Current Year Business Losses"
+},
+{
+    id: "tax-rebate-credit",
+    name: "Tax Rebates / Tax Credits"
+},
+{
+    id: "investment-incentives",
+    name: "Investment Incentives"
+}
+    ];
+
+const missingFields = requiredFields.filter(field => {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+        console.error("Missing HTML field ID:", field.id);
+        return true;
+    }
+
+    return input.value.trim() === "";
+});
+
+    if (missingFields.length > 0) {
+
+        alert(
+            "Please complete the following fields. Enter 0 if the amount is NIL:\n\n" +
+            missingFields.map(field => "- " + field.name).join("\n")
+        );
+
+       const firstMissingField =
+    document.getElementById(missingFields[0].id);
+
+if (firstMissingField) {
+    firstMissingField.focus();
+}
+
+        return;
+    }
+        // CHECK FOR NEGATIVE TAX INPUTS
+
+const nonNegativeFields = [
+    "add-back",
+    "deductions",
+    "non-taxable-income", 
+    "non-business-income",
+    "double-deductions",
+    "balancing-charge",
+    "capital-allowance",
+    "capital-allowance-bf",
+    "industrial-building-allowance",
+    "other-income",
+    "approved-donations",
+    "optimized-deductions",
+    "optimized-capital-allowance",
+    "special-deduction",
+    "business-loss-bf",
+    "current-year-business-loss",
+    "tax-rebate-credit",
+    "investment-incentives"
+];
+
+    const negativeFields = nonNegativeFields.filter(id => {
+        const value = document.getElementById(id).value;
+        return value !== "" && Number(value) < 0;
+    });
+
+    if (negativeFields.length > 0) {
+
+        alert(
+            "Negative amounts are not allowed in these fields. Please enter zero or a positive amount:\n\n" +
+            negativeFields.map(id =>
+                document.querySelector(`label[for="${id}"]`).textContent
+            ).join("\n")
+        );
+
+        document.getElementById(negativeFields[0]).focus();
+
+        return;
+    }
+    // 1. Retrieve original tax inputs
+    const profitBeforeTax =
+        Number(document.getElementById("profit-before-tax").value) || 0;
+
+    const addBack =
+        Number(document.getElementById("add-back").value) || 0;
+
+    const deductions =
+        Number(document.getElementById("deductions").value) || 0;
+
+    const nonTaxableIncome =
+    Number(document.getElementById("non-taxable-income").value) || 0;
+    
+const nonBusinessIncome =
+    Number(document.getElementById("non-business-income").value) || 0;
+
+const doubleDeductions =
+    Number(document.getElementById("double-deductions").value) || 0;
+
+
+    const balancingCharge =
+        Number(document.getElementById("balancing-charge").value) || 0;
+
+    const capitalAllowance =
+        Number(document.getElementById("capital-allowance").value) || 0;
+
+    const capitalAllowanceBF =
+        Number(document.getElementById("capital-allowance-bf").value) || 0;
+
+    const industrialBuildingAllowance =
+    Number(document.getElementById("industrial-building-allowance").value) || 0;
+
+    const otherIncome =
+        Number(document.getElementById("other-income").value) || 0;
+
+    const approvedDonations =
+        Number(document.getElementById("approved-donations").value) || 0;
+    
+// Retrieve Business Losses and Tax Credits
+const businessLossBF =
+    Number(document.getElementById("business-loss-bf").value) || 0;
+
+const currentYearBusinessLoss =
+    Number(document.getElementById("current-year-business-loss").value) || 0;
+
+const taxRebateCredit =
+    Number(document.getElementById("tax-rebate-credit").value) || 0;
+
+const investmentIncentives =
+    Number(document.getElementById("investment-incentives").value) || 0;
+
+
+    // 2. Retrieve Tax Planning inputs
+    const optimizedDeductions =
+        Number(document.getElementById("optimized-deductions").value) || 0;
+
+    const optimizedCapitalAllowance =
+        Number(document.getElementById("optimized-capital-allowance").value) || 0;
+
+    const specialDeduction =
+    Number(document.getElementById("special-deduction").value) || 0;
+
+    // 3. Calculate each scenario
+
+function calculateScenario(
+    extraDeductions,
+    extraCapitalAllowances,
+    extraSpecialDeduction
+) {
+
+    // Calculate Adjusted Business Income
+    const adjustedBusinessIncome =
+        profitBeforeTax
+        + addBack
+        - deductions
+        - nonBusinessIncome
+        - nonTaxableIncome
+        - doubleDeductions
+        - specialDeduction
+        - extraDeductions
+        - extraSpecialDeduction;
+
+    // Add Balancing Charge
+    const adjustedIncomeAfterBC =
+        adjustedBusinessIncome + balancingCharge;
+
+// Identify Adjusted Business Loss
+const adjustedBusinessLoss =
+    Math.max(0, -adjustedIncomeAfterBC);
+    
+    // Calculate Capital Allowances
+    const totalCapitalAllowances =
+        capitalAllowance
+        + capitalAllowanceBF
+        + extraCapitalAllowances;
+
+    const availableIncomeForCA =
+        Math.max(0, adjustedIncomeAfterBC);
+
+    const capitalAllowancesAbsorbed =
+        Math.min(totalCapitalAllowances, availableIncomeForCA);
+
+    const unabsorbedCapitalAllowances =
+        totalCapitalAllowances - capitalAllowancesAbsorbed;
+
+// Calculate Industrial Building Allowance absorbed
+const incomeRemainingAfterCA =
+    Math.max(0, adjustedIncomeAfterBC - capitalAllowancesAbsorbed);
+
+const industrialBuildingAllowanceAbsorbed =
+    Math.min(industrialBuildingAllowance, incomeRemainingAfterCA);
+
+// Calculate Statutory Business Income
+const statutoryBusinessIncome =
+    Math.max(
+        0,
+        incomeRemainingAfterCA - industrialBuildingAllowanceAbsorbed
+    );
+    // Deduct Business Losses Brought Forward
+    const businessLossesAbsorbed =
+        Math.min(businessLossBF, statutoryBusinessIncome);
+
+    // Calculate Aggregate Income
+    const aggregateIncome =
+        statutoryBusinessIncome
+        - businessLossesAbsorbed
+        + otherIncome;
+
+// Combine current year adjusted losses
+const totalCurrentYearBusinessLoss =
+    adjustedBusinessLoss + currentYearBusinessLoss;
+
+// Deduct current year business losses
+const currentYearBusinessLossAbsorbed =
+    Math.min(
+        totalCurrentYearBusinessLoss,
+        Math.max(0, aggregateIncome)
+    );
+
+    const incomeAfterBusinessLoss =
+        Math.max(0, aggregateIncome - currentYearBusinessLossAbsorbed);
+
+    // Calculate Allowable Donations
+    const donationLimit =
+        incomeAfterBusinessLoss * 0.10;
+
+    const allowableDonations =
+        Math.min(approvedDonations, donationLimit);
+
+    // Calculate Chargeable Income
+    const chargeableIncome =
+        Math.max(0, incomeAfterBusinessLoss - allowableDonations);
+
+    // Calculate Corporate Tax at 24%
+    const estimatedTax =
+        chargeableIncome * 0.24;
+
+// Deduct Tax Rebates / Tax Credits
+const taxRebateCreditApplied =
+    Math.min(taxRebateCredit, estimatedTax);
+
+const finalTaxPayable =
+    Math.max(0, estimatedTax - taxRebateCreditApplied);
+
+    return {
+        adjustedBusinessIncome,
+        adjustedBusinessLoss,
+        adjustedIncomeAfterBC,
+        totalCapitalAllowances,
+        capitalAllowancesAbsorbed,
+        industrialBuildingAllowanceAbsorbed,
+        unabsorbedCapitalAllowances,
+        statutoryBusinessIncome,
+        businessLossesAbsorbed,
+        aggregateIncome,
+        currentYearBusinessLossAbsorbed,
+        incomeAfterBusinessLoss,
+        allowableDonations,
+        chargeableIncome,
+        estimatedTax,
+        taxRebateCreditApplied,
+        finalTaxPayable
+    };
+}
+
+    // 4. Calculate both scenarios
+    // Unoptimized Scenario
+const unoptimized = calculateScenario(0, 0, 0);
+
+// Tax Planning Scenario
+const optimized = calculateScenario(
+    optimizedDeductions,
+    optimizedCapitalAllowance,
+    0
+);
+// 5. Calculate tax savings after rebates and credits
+const taxSavings =
+    unoptimized.finalTaxPayable - optimized.finalTaxPayable;
+    
+// 5A. Calculate percentage reduction in final tax payable
+const taxReductionPercentage =
+    unoptimized.finalTaxPayable > 0
+        ? (taxSavings / unoptimized.finalTaxPayable) * 100
+        : 0;
+    
+// Store the latest calculation for student submission
+latestTaxResults = {
+    unoptimized,
+    optimized,
+    taxSavings,
+    taxReductionPercentage,
+    statutoryIncomeForIncentives: unoptimized.statutoryBusinessIncome
+};
+
+    // 6. Format Malaysian Ringgit
+    function formatRM(amount) {
+        return "RM " + amount.toLocaleString("en-MY", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+       // 7. Create accounting-style tax computation tables
+
+    function tableRow(particulars, amount, rowClass = "") {
+        return `
+            <tr class="${rowClass}">
+                <td>${particulars}</td>
+                <td class="amount-cell">${formatRM(amount)}</td>
+            </tr>
+        `;
+    }
+
+   
+function buildScenarioTable(title, scenario, extraDeductions, extraCapitalAllowance) {
+
+    return `
+        <div class="scenario-card">
+            <h3>${title}</h3>
+
+            <table class="tax-computation-table">
+                <thead>
+                    <tr>
+                        <th>Particulars</th>
+                        <th>Amount (RM)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${tableRow("Profit Before Tax", profitBeforeTax)}
+                    ${tableRow("Add: Non-Allowable Expenses", addBack)}
+                    ${tableRow("Less: Non-Business Income", nonBusinessIncome)}
+                    ${tableRow("Less: Allowable Deductions", deductions)}
+                    ${tableRow("Less: Non-Taxable Income", nonTaxableIncome)}
+                    ${tableRow("Less: Special Deduction", specialDeduction)}
+                    ${tableRow("Less: Double Deduction", doubleDeductions)}
+
+                    ${extraDeductions > 0
+                    ? tableRow("Less: Additional Tax Planning Deductions", extraDeductions)
+                    : ""}
+
+                    ${tableRow("Adjusted Business Income", scenario.adjustedBusinessIncome, "total-row")}
+                    ${scenario.adjustedBusinessLoss > 0
+    ? tableRow("Adjusted Business Loss", scenario.adjustedBusinessLoss, "total-row")
+    : ""}
+                    ${tableRow("Add: Balancing Charge", balancingCharge)}
+                    ${tableRow("Adjusted Income After Balancing Charge", scenario.adjustedIncomeAfterBC, "subtotal-row")}
+                    ${tableRow("Current Year Capital Allowances", capitalAllowance)}
+                    ${tableRow("Unabsorbed Capital Allowances Brought Forward", capitalAllowanceBF)}
+
+                    ${extraCapitalAllowance > 0
+                        ? tableRow("Additional Eligible Capital Allowances", extraCapitalAllowance)
+                        : ""}
+
+                    ${tableRow("Total Capital Allowances Available", scenario.totalCapitalAllowances, "subtotal-row")}
+                    ${tableRow("Less: Capital Allowances Absorbed", scenario.capitalAllowancesAbsorbed)}
+                    ${tableRow("Less: Industrial Building Allowance Absorbed", scenario.industrialBuildingAllowanceAbsorbed)}
+                    ${tableRow("Unabsorbed Capital Allowances Carried Forward", scenario.unabsorbedCapitalAllowances)}
+                    ${tableRow("Statutory Business Income", scenario.statutoryBusinessIncome, "total-row")}
+                    ${tableRow("Less: Unabsorbed Business Losses Brought Forward", scenario.businessLossesAbsorbed)}
+                    ${tableRow("Add: Other Statutory Income", otherIncome)}
+                    ${tableRow("Aggregate Income", scenario.aggregateIncome, "total-row")}
+                    ${tableRow("Less: Current Year Adjusted Business Losses", scenario.currentYearBusinessLossAbsorbed)}
+                    ${tableRow("Allowable Donations", scenario.allowableDonations)}
+                    ${tableRow("Chargeable Income", scenario.chargeableIncome, "final-row")}
+                    ${tableRow("Estimated Corporate Tax (24%)", scenario.estimatedTax, "subtotal-row")}
+                    ${tableRow("Less: Tax Rebates / Tax Credits", scenario.taxRebateCreditApplied)}
+                    ${tableRow("Final Tax Payable", scenario.finalTaxPayable, "final-row")}
+                    ${tableRow("Investment Incentives Entered (For Reference)", investmentIncentives)}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+    // 8. Display the results
+
+    document.getElementById("calculation-result").innerHTML = `
+
+        <h3>Detailed Tax Computation Results</h3>
+
+        <p><strong>Tax Rate Used:</strong> 24%</p>
+
+        <div class="scenario-comparison">
+
+${buildScenarioTable(
+    "Unoptimized Scenario",
+    unoptimized,
+    0,
+    0
+)}
+
+${buildScenarioTable(
+    "Tax Planning Computation",
+    optimized,
+    optimizedDeductions,
+    optimizedCapitalAllowance
+)}
+
+        </div>
+
+        <hr>
+<div class="optimization-summary-panel">
+
+    <h3>Tax Savings Overview</h3>
+
+    <div class="optimization-summary-grid">
+
+       <div class="optimization-summary-item">
+    <p>Unoptimized Final Tax Payable</p>
+    <h4>${formatRM(unoptimized.finalTaxPayable)}</h4>
+</div>
+
+        <div class="optimization-summary-item">
+    <p>Tax Planning Final Tax Payable</p>
+    <h4>${formatRM(optimized.finalTaxPayable)}</h4>
+</div>
+
+        <div class="optimization-summary-item">
+            <p>Tax Savings</p>
+            <h4>${formatRM(taxSavings)}</h4>
+        </div>
+
+        <div class="optimization-summary-item">
+            <p>Percentage Reduction in Final Tax Payable</p>
+            <h4>${taxReductionPercentage.toFixed(2)}%</h4>
+        </div>
+
+    </div>
+
+</div>
+        <h3>Tax Planning Summary</h3>
+
+        <table class="tax-computation-table">
+            <thead>
+                <tr>
+                    <th>Particulars</th>
+                    <th>Amount (RM)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+    ${tableRow("Unoptimized Final Tax Payable", unoptimized.finalTaxPayable)}
+    ${tableRow("Tax Planning Final Tax Payable", optimized.finalTaxPayable)}
+    ${tableRow("Tax Savings", taxSavings, "final-row")}
+</tbody>
+        </table>
+
+        
+<div class="tax-planning-result-explanation">
+
+<h3>Understanding Your Tax Planning Results</h3>
+
+    ${
+        taxSavings > 0
+        ? `
+            <p class="result-success">
+                <strong>Tax Reduction Achieved!</strong>
+            </p>
+
+            <p>
+    The Tax Planning Computation produces a lower
+    final tax payable than the Basic Tax
+    Computation.
+</p>
+
+            <p>
+                The final tax payable decreases from
+                <strong>${formatRM(unoptimized.finalTaxPayable)}</strong>
+                to
+                <strong>${formatRM(optimized.finalTaxPayable)}</strong>
+            </p>
+
+            <p>
+                This represents Tax Savings of
+                <strong>${formatRM(taxSavings)}</strong>
+                (${taxReductionPercentage.toFixed(2)}%).
+            </p>
+
+            <p>
+                Review the additional deductions and capital
+                allowances entered to ensure that each item
+                is legally eligible and properly documented.
+            </p>
+        `
+        : taxSavings < 0
+        ? `
+            <p class="result-warning">
+                <strong>Higher final tax payable</strong>
+            </p>
+
+            <p>
+    The Tax Planning Computation produces a higher
+    final tax payable. Review the figures
+    and calculation inputs.
+</p>
+        `
+        : `
+            <p class="result-neutral">
+                <strong>No Change in Estimated Tax</strong>
+            </p>
+
+            <p>
+                Both scenarios produce the same estimated
+                corporate tax liability.
+            </p>
+
+            <p>
+                This may occur when no additional optimization
+                inputs are entered, or when the additional
+                amounts do not reduce chargeable income under
+                the calculator's current assumptions.
+            </p>
+
+            <p>
+                Review the inputs and check whether the proposed
+                deductions or capital allowances can be utilized.
+            </p>
+        `
+    }
+
+</div>
+
+
+        <p><em>
+            Simplified educational calculation only.
+            Additional deductions and capital allowances must be
+            legally eligible, properly supported and subject to
+            the relevant provisions of the Income Tax Act 1967.
+            The 24% tax rate is an illustrative assumption, not
+            a determination of the company's actual tax rate.
+        </em></p>
+
+    `;
+}
+
+
+// ======================================
+// INVESTMENT INCENTIVES - NAVIGATION
+// ======================================
+
+function showIncentiveCalculator(sectionId) {
+    const sections = [
+        "pioneer-calculator",
+        "ita-calculator"
+    ];
+
+    sections.forEach(id => {
+        document.getElementById(id).style.display = "none";
+    });
+
+    const selected = document.getElementById(sectionId);
+    selected.style.display = "block";
+
+    selected.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+// ======================================
+// PIONEER STATUS - YEAR INPUTS
+// ======================================
+
+let pioneerYearCount = 0;
+
+function addPioneerYear() {
+    pioneerYearCount++;
+
+    const container = document.getElementById("pioneer-year-inputs");
+
+    const yearCard = document.createElement("div");
+    yearCard.className = "non-allowable-expenses";
+
+    yearCard.innerHTML = `
+        <h4>Year of Assessment ${pioneerYearCount}</h4>
+
+        <label>Year of Assessment</label>
+        <input type="number" class="pioneer-ya"
+            placeholder="e.g. 2021">
+
+        <label>Statutory Income from Basic Tax Computation (RM)</label>
+        <input type="number" class="pioneer-si"
+            min="0" step="0.01" value="0" readonly>
+
+        <label>Capital Allowances Brought Forward (RM)</label>
+        <input type="number" class="pioneer-ca-bf"
+            min="0" step="0.01" value="0">
+
+        <label>Current Year Capital Allowances (RM)</label>
+        <input type="number" class="pioneer-ca-current"
+            min="0" step="0.01" value="0">
+
+        <label>Other Income (RM)</label>
+        <input type="number" class="pioneer-other-income"
+            min="0" step="0.01" value="0">
+
+        <label>Current Year Business Loss (RM)</label>
+        <input type="number" class="pioneer-current-loss"
+            min="0" step="0.01" value="0">
+
+        <label>Business Loss Brought Forward - Pioneer Business (RM)</label>
+        <input type="number" class="pioneer-loss-bf"
+            min="0" step="0.01" value="0">
+
+        <label>Approved Donations (RM)</label>
+        <input type="number" class="pioneer-donations"
+            min="0" step="0.01" value="0">
+
+        <button type="button"
+            onclick="this.parentElement.remove()">
+            REMOVE YEAR
+        </button>
+    `;
+
+    container.appendChild(yearCard);
+
+const statutoryIncomeField = yearCard.querySelector(".pioneer-si");
+
+    if (latestTaxResults?.unoptimized) {
+        statutoryIncomeField.value =
+            (latestTaxResults.unoptimized.aggregateIncome || 0).toFixed(2);
+    }
+}
+
+
+// INVESTMENT TAX ALLOWANCE - YEAR INPUTS
+// ======================================
+
+let itaYearCount = 0;
+
+function addITAYear() {
+    itaYearCount++;
+
+    const container = document.getElementById("ita-year-inputs");
+
+    const yearCard = document.createElement("div");
+    yearCard.className = "non-allowable-expenses";
+
+    yearCard.innerHTML = `
+        <h4>Year of Assessment ${itaYearCount}</h4>
+
+        <label>Year of Assessment</label>
+        <input type="number" class="ita-ya"
+            placeholder="e.g. 2021">
+
+        <label>Qualifying Expenditure (RM)</label>
+        <input type="number" class="ita-qe"
+            min="0" step="0.01" value="0">
+
+        <label>Statutory Income from Basic Tax Computation (RM)</label>
+        <input type="number" class="ita-si"
+            min="0" step="0.01" value="0" readonly>
+
+        <label>Other Income (RM)</label>
+        <input type="number" class="ita-other-income"
+            min="0" step="0.01" value="0">
+
+        <label>Current Year Business Loss (RM)</label>
+        <input type="number" class="ita-current-loss"
+            min="0" step="0.01" value="0">
+
+        <label>Approved Donations (RM)</label>
+        <input type="number" class="ita-donations"
+            min="0" step="0.01" value="0">
+
+        <button type="button"
+            onclick="this.parentElement.remove()">
+            REMOVE YEAR
+        </button>
+    `;
+
+    container.appendChild(yearCard);
+
+    const statutoryIncomeField =
+        yearCard.querySelector(".ita-si");
+
+    if (latestTaxResults?.unoptimized) {
+        statutoryIncomeField.value =
+            (latestTaxResults.unoptimized.aggregateIncome || 0).toFixed(2);
+    }
+}
+   
+function calculatePioneerStatus() {
+    const cards = document.querySelectorAll(
+        "#pioneer-year-inputs .non-allowable-expenses"
+    );
+
+    if (cards.length === 0) {
+        alert("Please add at least one Year of Assessment.");
+        return;
+    }
+
+    let previousPioneerLoss = 0;
+    let previousCapitalAllowance = 0;
+    let results = "";
+
+    const formatRM = amount =>
+        "RM " + amount.toLocaleString("en-MY", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    cards.forEach((card, index) => {
+        const getValue = selector =>
+            Number(card.querySelector(selector)?.value) || 0;
+
+        const ya = card.querySelector(".pioneer-ya").value;
+        const statutoryIncome = getValue(".pioneer-si");
+        const capitalAllowanceBF =
+            getValue(".pioneer-ca-bf") + previousCapitalAllowance;
+        const currentCA = getValue(".pioneer-ca-current");
+        const otherIncome = getValue(".pioneer-other-income");
+        const currentLoss = getValue(".pioneer-current-loss");
+        const lossBF =
+            getValue(".pioneer-loss-bf") + previousPioneerLoss;
+        const donations = getValue(".pioneer-donations");
+
+        if (!ya) {
+            alert("Please enter the Year of Assessment for every year.");
+            return;
+        }
+
+        const pioneerExemption = statutoryIncome * 0.70;
+        const taxablePioneerIncome = statutoryIncome - pioneerExemption;
+
+        const totalCA = capitalAllowanceBF + currentCA;
+        const caAbsorbed = Math.min(totalCA, taxablePioneerIncome);
+        const unabsorbedCA = totalCA - caAbsorbed;
+
+        const incomeAfterCA = Math.max(
+            0,
+            taxablePioneerIncome - caAbsorbed
+        );
+
+        const lossesAbsorbed = Math.min(lossBF, incomeAfterCA);
+        const incomeAfterLoss = Math.max(
+            0,
+            incomeAfterCA - lossesAbsorbed
+        );
+
+        const totalIncome = incomeAfterLoss + otherIncome;
+        const currentLossAbsorbed = Math.min(currentLoss, totalIncome);
+        const incomeBeforeDonations = Math.max(
+            0,
+            totalIncome - currentLossAbsorbed
+        );
+
+        const allowableDonations = Math.min(
+            donations,
+            incomeBeforeDonations * 0.10
+        );
+
+        const chargeableIncome = Math.max(
+            0,
+            incomeBeforeDonations - allowableDonations
+        );
+
+        const tax = chargeableIncome * 0.24;
+
+        previousPioneerLoss = Math.max(
+            0,
+            lossBF - lossesAbsorbed
+        );
+
+        previousCapitalAllowance = unabsorbedCA;
+
+        results += `
+            <div class="scenario-card">
+                <h3>Year of Assessment ${ya}</h3>
+                <table class="tax-computation-table">
+                    <tr><td>Statutory Income</td><td>${formatRM(statutoryIncome)}</td></tr>
+                    <tr><td>Pioneer Exemption (70%)</td><td>${formatRM(pioneerExemption)}</td></tr>
+                    <tr><td>Taxable Pioneer Income (30%)</td><td>${formatRM(taxablePioneerIncome)}</td></tr>
+                    <tr><td>Total Capital Allowances</td><td>${formatRM(totalCA)}</td></tr>
+                    <tr><td>Capital Allowances Absorbed</td><td>${formatRM(caAbsorbed)}</td></tr>
+                    <tr><td>Unabsorbed Capital Allowances Carried Forward</td><td>${formatRM(unabsorbedCA)}</td></tr>
+                    <tr><td>Pioneer Business Losses Absorbed</td><td>${formatRM(lossesAbsorbed)}</td></tr>
+                    <tr><td>Unabsorbed Pioneer Business Losses Carried Forward</td><td>${formatRM(previousPioneerLoss)}</td></tr>
+                    <tr><td>Other Income</td><td>${formatRM(otherIncome)}</td></tr>
+                    <tr><td>Current Year Business Loss Absorbed</td><td>${formatRM(currentLossAbsorbed)}</td></tr>
+                    <tr><td>Allowable Donations</td><td>${formatRM(allowableDonations)}</td></tr>
+                    <tr><td>Chargeable Income</td><td>${formatRM(chargeableIncome)}</td></tr>
+                    <tr><td>Estimated Tax (24%)</td><td>${formatRM(tax)}</td></tr>
+                </table>
+            </div>
+        `;
+    });
+
+    document.getElementById("pioneer-results").innerHTML =
+        "<h3>Pioneer Status Results</h3>" + results;
+}
+
+
+function calculateITA() {
+    const cards = document.querySelectorAll(
+        "#ita-year-inputs .non-allowable-expenses"
+    );
+
+    if (cards.length === 0) {
+        alert("Please add at least one Year of Assessment.");
+        return;
+    }
+
+    let previousUnutilisedITA = 0;
+    let results = "";
+
+    const formatRM = amount =>
+        "RM " + amount.toLocaleString("en-MY", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    for (const card of cards) {
+        const getValue = selector =>
+            Number(card.querySelector(selector)?.value) || 0;
+
+        const ya = card.querySelector(".ita-ya").value;
+        const qualifyingExpenditure = getValue(".ita-qe");
+        const statutoryIncome = getValue(".ita-si");
+        const otherIncome = getValue(".ita-other-income");
+        const currentYearLoss = getValue(".ita-current-loss");
+        const donations = getValue(".ita-donations");
+
+        if (!ya) {
+            alert("Please enter the Year of Assessment for every year.");
+            return;
+        }
+
+        // Exercise assumptions: ITA rate 60%; utilisation limit 70%
+        const currentYearITA = qualifyingExpenditure * 0.60;
+
+        const totalITAAvailable =
+            currentYearITA + previousUnutilisedITA;
+
+        const utilisationLimit = statutoryIncome * 0.70;
+
+        const itaUtilised = Math.min(
+            totalITAAvailable,
+            utilisationLimit
+        );
+
+        const unutilisedITA =
+            totalITAAvailable - itaUtilised;
+
+        const incomeAfterITA =
+            Math.max(0, statutoryIncome - itaUtilised);
+
+        const incomeBeforeLoss =
+            incomeAfterITA + otherIncome;
+
+        const currentLossAbsorbed = Math.min(
+            currentYearLoss,
+            incomeBeforeLoss
+        );
+
+        const incomeAfterLoss = Math.max(
+            0,
+            incomeBeforeLoss - currentLossAbsorbed
+        );
+
+        const allowableDonations = Math.min(
+            donations,
+            incomeAfterLoss * 0.10
+        );
+
+        const chargeableIncome = Math.max(
+            0,
+            incomeAfterLoss - allowableDonations
+        );
+
+        const estimatedTax = chargeableIncome * 0.24;
+
+        previousUnutilisedITA = unutilisedITA;
+
+        results += `
+            <div class="scenario-card">
+                <h3>Year of Assessment ${ya}</h3>
+
+                <table class="tax-computation-table">
+                    <tr><td>Qualifying Expenditure</td><td>${formatRM(qualifyingExpenditure)}</td></tr>
+                    <tr><td>ITA at 60%</td><td>${formatRM(currentYearITA)}</td></tr>
+                    <tr><td>Unutilised ITA Brought Forward</td><td>${formatRM(totalITAAvailable - currentYearITA)}</td></tr>
+                    <tr><td>Total ITA Available</td><td>${formatRM(totalITAAvailable)}</td></tr>
+                    <tr><td>Statutory Income</td><td>${formatRM(statutoryIncome)}</td></tr>
+                    <tr><td>70% Utilisation Limit</td><td>${formatRM(utilisationLimit)}</td></tr>
+                    <tr><td>ITA Utilised</td><td>${formatRM(itaUtilised)}</td></tr>
+                    <tr><td>Unutilised ITA Carried Forward</td><td>${formatRM(unutilisedITA)}</td></tr>
+                    <tr><td>Income After ITA</td><td>${formatRM(incomeAfterITA)}</td></tr>
+                    <tr><td>Other Income</td><td>${formatRM(otherIncome)}</td></tr>
+                    <tr><td>Current Year Business Loss Absorbed</td><td>${formatRM(currentLossAbsorbed)}</td></tr>
+                    <tr><td>Allowable Donations</td><td>${formatRM(allowableDonations)}</td></tr>
+                    <tr><td>Chargeable Income</td><td>${formatRM(chargeableIncome)}</td></tr>
+                    <tr><td>Estimated Tax (24%)</td><td>${formatRM(estimatedTax)}</td></tr>
+                </table>
+            </div>
+        `;
+    }
+
+        document.getElementById("ita-results").innerHTML =
+        "<h3>Investment Tax Allowance Results</h3>" + results;
+}
+
+    
+async function submitTaxComputation() {
+    const status = document.getElementById("submission-status");
+    const resultArea = document.getElementById("calculation-result");
+
+    // Get student details saved on the HOME page
+    const studentName =
+        localStorage.getItem("pat3024_student_name") || "";
+
+    const matricNo =
+        localStorage.getItem("pat3024_student_id") || "";
+
+    if (!studentName || !matricNo) {
+        status.textContent =
+            "Please save your Student Name and Matric Number on the HOME page first.";
+        status.style.color = "red";
+        return;
+    }
+
+    // Ensure the latest tax calculation exists
+    if (
+        !latestTaxResults ||
+        !resultArea.innerText.includes("Detailed Tax Computation Results")
+    ) {
+        status.textContent =
+            "Please complete your tax computation and click CALCULATE TAX first.";
+        status.style.color = "red";
+        return;
+    }
+
+    // Retrieve input amounts
+    function getAmount(id) {
+        const field = document.getElementById(id);
+        return field ? Number(field.value) || 0 : 0;
+    }
+
+    const submissionData = {
+        studentName: studentName,
+        matricNo: matricNo,
+        caseStudy: "the company",
+
+        companyName:
+            document.getElementById("company-name").value,
+
+        financialYear:
+            document.getElementById("financial-year").value,
+
+        yearAssessment:
+            document.getElementById("year-assessment").value,
+
+        companyStatus:
+            document.getElementById("company-status").value,
+
+        profitBeforeTax: getAmount("profit-before-tax"),
+        nonAllowable: getAmount("add-back"),
+        allowableDeductions: getAmount("deductions"),
+        nonBusinessIncome: getAmount("non-business-income"),
+        nonTaxableIncome: getAmount("non-taxable-income"),
+        doubleDeductions: getAmount("double-deductions"),
+        specialDeduction: getAmount("special-deduction"),
+        balancingCharge: getAmount("balancing-charge"),
+
+        capitalAllowance: getAmount("capital-allowance"),
+        capitalAllowanceBF: getAmount("capital-allowance-bf"),
+        industrialBuildingAllowance:
+            getAmount("industrial-building-allowance"),
+
+        businessLossBF: getAmount("business-loss-bf"),
+        currentYearBusinessLoss:
+            getAmount("current-year-business-loss"),
+
+        otherIncome: getAmount("other-income"),
+        approvedDonations: getAmount("approved-donations"),
+
+        optimizedDeductions:
+            getAmount("optimized-deductions"),
+
+        optimizedCapitalAllowance:
+            getAmount("optimized-capital-allowance"),
+
+        taxRebateCredit: getAmount("tax-rebate-credit"),
+        investmentIncentives:
+            getAmount("investment-incentives"),
+
+        // Use the actual results from calculateTax()
+        unoptimizedChargeableIncome:
+            latestTaxResults.unoptimized.chargeableIncome,
+
+        unoptimizedTaxPayable:
+            latestTaxResults.unoptimized.finalTaxPayable,
+
+        optimizedChargeableIncome:
+            latestTaxResults.optimized.chargeableIncome,
+
+        optimizedTaxPayable:
+            latestTaxResults.optimized.finalTaxPayable,
+
+        taxSavings: latestTaxResults.taxSavings,
+
+        taxReductionPercentage:
+            latestTaxResults.taxReductionPercentage,
+
+        // Preserve existing submission fields
+        statutoryIncome:
+            latestTaxResults.optimized.statutoryBusinessIncome,
+
+        capitalAllowances:
+            latestTaxResults.optimized.totalCapitalAllowances,
+
+        chargeableIncome:
+            latestTaxResults.optimized.chargeableIncome,
+
+        taxPayable:
+            latestTaxResults.optimized.finalTaxPayable,
+
+        fullTaxComputation: resultArea.innerText
+    };
+
+    status.textContent = "Submitting your computation...";
+    status.style.color = "#1d4ed8";
+
+    try {
+        await fetch(
+            "https://script.google.com/macros/s/AKfycbyAmmygVgMYR02Mk-ePtzgJLTreC6p99pPgi1j49y7f4q1HLdNY-nlmpzRNztsc2xT1/exec",
+            {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "text/plain;charset=UTF-8"
+                },
+                body: JSON.stringify(submissionData)
+            }
+        );
+
+        status.textContent =
+            "Submission sent. Please verify that your record appears in the Google Sheet.";
+        status.style.color = "green";
+
+    } catch (error) {
+        status.textContent =
+            "Submission could not be sent. Please check your internet connection and try again.";
+        status.style.color = "red";
+
+        console.error("Tax computation submission error:", error);
+    }
+}
+
+const taxAdjustmentAnswers = {
+    1: {
+        answer: "b",
+        explanation: "The RM220,000 general provision is added back because it is an estimated provision. A properly supported actual stock write-down must be considered separately."
+    },
+    2: {
+        answer: "c",
+        explanation: "The RM87,800 represents actual damaged stock written off. The worksheet treats this as deductible, provided the loss is properly supported."
+    },
+    3: {
+        answer: "a",
+        explanation: "RM1,400,000 × 19% = RM266,000 allowable under the worksheet's assumption. RM300,000 − RM266,000 = RM34,000 excess."
+    },
+    4: {
+        answer: "b",
+        explanation: "The worksheet applies a general 50% entertainment restriction. Specific statutory exceptions must still be checked."
+    },
+    5: {
+        answer: "a",
+        explanation: "The worksheet adds back RM5,500 because the borrowing relates to an investment in shares rather than the manufacturing business."
+    },
+    6: {
+        answer: "b",
+        explanation: "The worksheet identifies RM22,000 tax audit enquiry fees as an add-back. The precise treatment should be checked against the purpose and applicable tax rules."
+    },
+    7: {
+        answer: "a",
+        explanation: "The worksheet proposes an add-back because the cancellation relates to a security-system installation contract. Its capital or revenue character should be examined."
+    },
+    8: {
+        answer: "b",
+        explanation: "The tools have a two-year useful life and are treated as capital expenditure. Add back the expense and consider capital allowance eligibility separately."
+    },
+    9: {
+        answer: "a",
+        explanation: "A general provision for doubtful debts is an estimate and is added back under the worksheet's treatment."
+    },
+    10: {
+        answer: "b",
+        explanation: "The worksheet adds back the unrealised foreign exchange loss of RM44,000. Its tax treatment should be assessed under the applicable foreign exchange rules."
+    },
+    11: {
+        answer: "b",
+        explanation: "The passenger motor vehicle lease rental is subject to the statutory restriction. The original cost of the car and applicable lease rules must be considered."
+    },
+    12: {
+        answer: "b",
+        explanation: "The RM70,000 political party donation is added back in the worksheet. The RM98,000 approved fund donation is considered separately under the donation provisions."
+    },
+    13: {
+        answer: "b",
+        explanation: "The worksheet proposes NIL adjustment for retrenchment expenses incurred to reduce business operating costs, subject to supporting evidence."
+    }
+};
+
+
+function resetCalculator() {
+
+    const confirmReset = confirm(
+        "Are you sure you want to reset the calculator? All entered information will be cleared."
+    );
+
+    if (!confirmReset) {
+        return;
+    }
+
+    // Clear company information
+    document.getElementById("company-name").value = "";
+    document.getElementById("financial-year").value = "";
+    document.getElementById("year-assessment").value = "";
+    document.getElementById("company-status").value = "";
+
+    // Clear basic tax computation inputs
+    const inputIds = [
+        "profit-before-tax",
+        "other-income",
+        "approved-donations",
+        "special-deduction",
+        "balancing-charge",
+        "capital-allowance",
+        "capital-allowance-bf",
+        "industrial-building-allowance",
+        "add-back",
+        "deductions",
+        "non-business-income",
+        "non-taxable-income",
+        "current-year-business-loss",
+        "business-loss-bf",
+        "tax-rebate-credit",
+        "investment-incentives",
+        "double-deductions",
+        "optimized-deductions",
+        "optimized-capital-allowance"
+    ];
+
+    inputIds.forEach(id => {
+        const field = document.getElementById(id);
+        if (field) field.value = "";
+    });
+
+    // Clear all nine dynamic item containers
+    const listIds = [
+        "non-business-list",
+        "non-allowable-list",
+        "allowable-deduction-list",
+        "non-taxable-list",
+        "special-deduction-list",
+        "double-deduction-list",
+        "balancing-charge-list",
+        "capital-allowance-list",
+        "capital-allowance-bf-list",
+        "industrial-building-allowance-list"
+    ];
+
+    listIds.forEach(id => {
+        const list = document.getElementById(id);
+        if (list) list.innerHTML = "";
+    });
+
+// Clear Section 4 dynamic containers
+[
+    "business-loss-bf-list"
+].forEach(id => {
+    const list = document.getElementById(id);
+    if (list) list.innerHTML = "";
+});
+
+// Clear Section 5 dynamic containers
+[
+    "other-income-list",
+    "current-year-business-loss-list",
+    "approved-donations-list"
+].forEach(id => {
+    const list = document.getElementById(id);
+    if (list) list.innerHTML = "";
+});
+
+// Clear Section 7 dynamic containers
+[
+    "tax-rebate-credit-list"
+].forEach(id => {
+    const list = document.getElementById(id);
+    if (list) list.innerHTML = "";
+});
+
+// Clear Section 8 dynamic containers
+[
+    "investment-incentives-list"
+].forEach(id => {
+    const list = document.getElementById(id);
+    if (list) list.innerHTML = "";
+});
+
+    // Clear Tax Planning dynamic containers
+[
+    "optimized-deductions-list",
+    "optimized-capital-allowance-list"
+].forEach(id => {
+    const list = document.getElementById(id);
+    if (list) list.innerHTML = "";
+});
+    
+    // Reset all total fields
+    document.querySelectorAll(".tax-total input").forEach(input => {
+        input.value = "0";
+    });
+
+    // Clear previous calculation results
+    const result = document.getElementById("calculation-result");
+
+    if (result) {
+        result.innerHTML = `
+            <h3>Calculation Results</h3>
+            <p>
+                Enter your company information and tax computation
+                details before calculating the company's tax liability.
+            </p>
+        `;
+    }
+
+    alert("Calculator successfully reset!");
+
+    document.getElementById("tax-input").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+function toggleModuleCompletion(moduleId) {
+
+    let completedModules = JSON.parse(
+        localStorage.getItem("pat3024_completed_modules") || "[]"
+    );
+
+    const button = document.getElementById("complete-module-2");
+    const status = document.getElementById("module2-status");
+
+    if (completedModules.includes(moduleId)) {
+
+        completedModules = completedModules.filter(
+            module => module !== moduleId
+        );
+
+        button.textContent = "MARK MODULE 2 AS COMPLETED";
+        status.textContent = "You have not completed this module yet.";
+
+    } else {
+
+        completedModules.push(moduleId);
+
+        button.textContent = "MARK AS NOT COMPLETED";
+        status.textContent = "Congratulations! You have completed Module 2.";
+
+    }
+
+    // Save completion locally
+    localStorage.setItem(
+        "pat3024_completed_modules",
+        JSON.stringify(completedModules)
+    );
+
+    // Get saved student details
+    const studentId =
+        localStorage.getItem("pat3024_student_id") || "";
+
+    const studentName =
+        localStorage.getItem("pat3024_student_name") || "";
+
+    if (!studentId || !studentName) {
+        alert("Please save your Student ID and Name on the HOME page first.");
+        return;
+    }
+
+    // Convert completed modules into readable status
+    const moduleNames = {
+        module1: "Module 1 Completed",
+        module2: "Module 2 Completed",
+        module3: "Module 3 Completed",
+        module4: "Module 4 Completed"
+    };
+
+    const completionStatus = completedModules.length > 0
+        ? completedModules
+            .map(module => moduleNames[module])
+            .filter(Boolean)
+            .join(", ")
+        : "Started";
+
+    // Google Sheets database
+    const databaseURL =
+        "https://script.google.com/macros/s/AKfycbzMTQdlG2HyBHNjGvmLmKcgSR7vckYUXINwfI7GfNqkddwnPwrePOvN9IP98qlk8ZzR4g/exec";
+
+    // Database response
+    window.pat3024Module2Callback = function(response) {
+        if (response.success) {
+            console.log("Module 2 progress saved to Google Sheets.");
+        } else {
+            console.error("Progress save failed:", response.message);
+        }
+    };
+
+    // Send progress
+    const params = new URLSearchParams({
+        action: "save",
+        studentId: studentId,
+        studentName: studentName,
+        completionStatus: completionStatus,
+        quizScore: "",
+        reflectionCompleted: "",
+        replaceStatus: "true",
+        callback: "pat3024Module2Callback"
+    });
+
+    const script = document.createElement("script");
+    script.src = databaseURL + "?" + params.toString();
+
+    script.onerror = function() {
+        console.error("Could not connect to the Learning Progress database.");
+    };
+
+    document.body.appendChild(script);
+}
+// MODULE 2 ACTIVITY NAVIGATION
+function addModule2BackButton(target) {
+    if (!target) return;
+    let backButton = target.querySelector(":scope > .module2-back-button");
+    if (!backButton) {
+        backButton = document.createElement("button");
+        backButton.type = "button";
+        backButton.className = "module2-back-button";
+        backButton.textContent = "← Back to Module 2 Activities";
+        backButton.addEventListener("click", showModule2Menu);
+        target.insertBefore(backButton, target.firstChild);
+    }
+}
+
+function showTaxSection(sectionId) {
+    const menu = document.getElementById("module2-menu");
+    const formatSection = document.getElementById("tax-computation-format");
+    const calculatorSection = document.getElementById("tax-calculator-section");
+    const taxInput = document.getElementById("tax-input");
+
+    if (menu) menu.style.display = "none";
+    if (formatSection) formatSection.style.display = "none";
+    if (calculatorSection) calculatorSection.style.display = "none";
+    if (taxInput) taxInput.style.display = "none";
+
+    if (sectionId === "tax-computation-format") {
+        if (formatSection) {
+            formatSection.style.display = "block";
+            addModule2BackButton(formatSection);
+            formatSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+    }
+
+    // All computation fields remain in one form to preserve calculation and submission logic.
+    if (calculatorSection) calculatorSection.style.display = "block";
+    if (taxInput) taxInput.style.display = "block";
+    addModule2BackButton(calculatorSection);
+    addModule2BackButton(taxInput);
+
+    const destination = document.getElementById(sectionId);
+    (destination || calculatorSection)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function showModule2Menu() {
+    ["tax-computation-format", "tax-calculator-section", "tax-input"].forEach(id => {
+        const section = document.getElementById(id);
+        if (section) section.style.display = "none";
+    });
+
+    const menu = document.getElementById("module2-menu");
+    if (menu) {
+        menu.style.display = "block";
+        menu.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+</script>
+<script src="chatbot.js"></script>
+</body>
+</html>
