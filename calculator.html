@@ -2375,6 +2375,7 @@ function showIncentiveCalculator(sectionId) {
     });
 }
 
+
 // ======================================
 // PIONEER STATUS - YEAR INPUTS
 // ======================================
@@ -2396,10 +2397,10 @@ function addPioneerYear() {
         <input type="number" class="pioneer-ya"
             placeholder="e.g. 2021">
 
-<label>Statutory Income from Basic Tax Computation (RM)</label>
-<input type="number" class="pioneer-si"
-    min="0" step="0.01" value="0" readonly>
-    
+        <label>Statutory Income from Basic Tax Computation (RM)</label>
+        <input type="number" class="pioneer-si"
+            min="0" step="0.01" value="0" readonly>
+
         <label>Capital Allowances Brought Forward (RM)</label>
         <input type="number" class="pioneer-ca-bf"
             min="0" step="0.01" value="0">
@@ -2430,15 +2431,17 @@ function addPioneerYear() {
         </button>
     `;
 
-container.appendChild(yearCard);
+    container.appendChild(yearCard);
 
-const statutoryIncomeField =
-    yearCard.querySelector(".ita-si");
+    const statutoryIncomeField =
+        yearCard.querySelector(".pioneer-si");
 
-if (latestTaxResults) {
-    statutoryIncomeField.value =
-        latestTaxResults.statutoryIncomeForIncentives.toFixed(2);
+    if (latestTaxResults?.unoptimized) {
+        statutoryIncomeField.value =
+            latestTaxResults.unoptimized.statutoryBusinessIncome.toFixed(2);
+    }
 }
+
 
 // ======================================
 // INVESTMENT TAX ALLOWANCE - YEAR INPUTS
@@ -2466,8 +2469,8 @@ function addITAYear() {
             min="0" step="0.01" value="0">
 
         <label>Statutory Income from Basic Tax Computation (RM)</label>
-<input type="number" class="ita-si"
-    min="0" step="0.01" value="0" readonly>
+        <input type="number" class="ita-si"
+            min="0" step="0.01" value="0" readonly>
 
         <label>Other Income (RM)</label>
         <input type="number" class="ita-other-income"
@@ -2488,9 +2491,16 @@ function addITAYear() {
     `;
 
     container.appendChild(yearCard);
-}
 
-    
+    const statutoryIncomeField =
+        yearCard.querySelector(".ita-si");
+
+    if (latestTaxResults?.unoptimized) {
+        statutoryIncomeField.value =
+            latestTaxResults.unoptimized.statutoryBusinessIncome.toFixed(2);
+    }
+}
+   
 function calculatePioneerStatus() {
     const cards = document.querySelectorAll(
         "#pioneer-year-inputs .non-allowable-expenses"
