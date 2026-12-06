@@ -2450,12 +2450,12 @@ function addPioneerYear() {
     container.appendChild(yearCard);
 
     const statutoryIncomeField =
-        yearCard.querySelector(".pioneer-si");
+    yearCard.querySelector(".pioneer-si");
 
-    if (latestTaxResults?.unoptimized) {
-        statutoryIncomeField.value =
-            latestTaxResults.unoptimized.statutoryBusinessIncome.toFixed(2);
-    }
+if (latestTaxResults) {
+    statutoryIncomeField.value =
+        (latestTaxResults.unoptimized.aggregateIncome || 0).toFixed(2);
+}
 }
 
 
