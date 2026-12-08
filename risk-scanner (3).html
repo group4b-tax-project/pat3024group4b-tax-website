@@ -1,0 +1,1645 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Module 3 - AaDab Integrity & Section 140 Risk Scanner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>PAT3024 Corporate Tax Interactive Learning Hub</h1>
+    <p>Module 3 - AaDab Integrity & Section 140 Risk Scanner</p>
+</header>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="case-hub.html">MODULE 1</a>
+    <a href="calculator.html">MODULE 2</a>
+    <a href="risk-scanner.html">MODULE 3</a>
+    <a href="legal-explorer.html">MODULE 4</a>
+</nav>
+
+<main>
+
+    <!-- MODULE INTRODUCTION -->
+
+
+
+<!-- MODULE 3 INTRODUCTION -->
+
+<section id="module-intro" class="risk-hero">
+
+    <div class="risk-hero-content">
+
+        <h2>
+            AaDab Integrity &
+            Section 140 Risk Scanner
+        </h2>
+
+        <p>
+            Explore responsible corporate tax planning through
+            an interactive assessment of tax compliance,
+            ethical responsibility and potential tax avoidance risks.
+        </p>
+
+        <div class="risk-hero-highlights">
+
+            <div class="risk-highlight">
+                <span>⚖️</span>
+                <strong>Legal Compliance</strong>
+            </div>
+
+            <div class="risk-highlight">
+                <span>🛡️</span>
+                <strong>Ethical Tax Planning</strong>
+            </div>
+
+            <div class="risk-highlight">
+                <span>📊</span>
+                <strong>Risk Assessment</strong>
+            </div>
+
+        </div>
+
+        <!-- MODULE 3 COMPLETION TRACKER -->
+
+        <div class="module3-hero-completion" style="text-align:center;">
+
+            <button
+                type="button"
+                id="complete-module-3"
+                onclick="toggleModule3Completion()"
+                style="background:#ffffff;color:#1d4ed8;
+                border:none;border-radius:8px;padding:12px 22px;
+                font-weight:bold;cursor:pointer;margin-top:15px;">
+
+                MARK MODULE 3 AS COMPLETED
+
+            </button>
+
+            <div id="module3-status">
+                You have not completed this module yet.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- UNIVERSAL COMPANY / CASE STUDY CONTEXT -->
+<section id="module3-context" style="background:#ffffff;border:1px solid #dbeafe;border-radius:18px;padding:24px;margin:24px auto;max-width:1050px;box-shadow:0 8px 24px rgba(15,45,85,.06);">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <span style="background:#eaf2ff;color:#1d4ed8;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;">UNIVERSAL ASSESSMENT SETUP</span>
+    <span style="color:#64748b;font-size:13px;">Use this module with any company or case study.</span>
+  </div>
+  <h2 style="color:#173b67;margin:14px 0 6px;">Set Your Assessment Context</h2>
+  <p style="color:#64748b;margin-top:0;">Choose how you want to complete the activities. Your details will personalise the assessment prompts and results.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;">
+    <label style="font-weight:600;color:#244568;">Assessment Mode
+      <select id="module3-mode" onchange="updateModule3Mode()" style="display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fbff;">
+        <option value="general">General Company Mode</option>
+        <option value="maju">Maju Mampan Sdn. Bhd. – Original Case Study 2</option>
+        <option value="case">Other Case Study Mode</option>
+      </select>
+    </label>
+    <label style="font-weight:600;color:#244568;">Company / Organisation Name
+      <input id="module3-company" type="text" placeholder="e.g. ABC Manufacturing Sdn. Bhd." style="display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:12px;border:1px solid #cbd5e1;border-radius:9px;">
+    </label>
+    <label style="font-weight:600;color:#244568;">Year of Assessment
+      <input id="module3-year" type="text" placeholder="e.g. 2025" style="display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:12px;border:1px solid #cbd5e1;border-radius:9px;">
+    </label>
+    <label style="font-weight:600;color:#244568;">Industry / Business Activity
+      <input id="module3-industry" type="text" placeholder="e.g. Manufacturing, trading, services" style="display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:12px;border:1px solid #cbd5e1;border-radius:9px;">
+    </label>
+  </div>
+  <label id="module3-facts-label" style="display:block;font-weight:600;color:#244568;margin-top:16px;">Company Background / Relevant Information
+    <textarea id="module3-facts" rows="4" placeholder="Briefly describe the company's tax practices, transactions, internal controls and relevant evidence." style="display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:12px;border:1px solid #cbd5e1;border-radius:9px;resize:vertical;"></textarea>
+  </label>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px;">
+    <button type="button" onclick="saveModule3Context()" style="background:#2563eb;color:white;border:0;border-radius:9px;padding:11px 18px;font-weight:700;cursor:pointer;">SAVE ASSESSMENT CONTEXT</button>
+    <span id="module3-context-status" role="status" style="color:#64748b;font-size:13px;">Context has not been saved yet.</span>
+  </div>
+  <p style="font-size:12px;color:#64748b;margin-bottom:0;">Educational exercise only. Do not enter confidential personal, financial or commercially sensitive information.</p>
+</section>
+
+<!-- MODULE 3 LEARNING MODE MENU -->
+
+<section id="module3-menu" class="module-learning-menu">
+
+    <div class="learning-menu-heading">
+        <span class="learning-menu-label">CHOOSE YOUR LEARNING ACTIVITY</span>
+        <h2>Explore Module 3</h2>
+        <p>Select an activity below to begin your learning journey.</p>
+    </div>
+
+    <div class="learning-activity-grid">
+
+        <div class="learning-activity-card">
+            <div class="learning-activity-icon">⚖️</div>
+            <span class="learning-activity-label">ACTIVITY 01</span>
+            <h3>Section 140 Learning</h3>
+            <p>Understand tax avoidance and the anti-avoidance provisions under Section 140(1) ITA 1967.</p>
+            <button type="button" onclick="showModule3Activity('section-140')">
+                Explore Section 140 →
+            </button>
+        </div>
+
+        <div class="learning-activity-card">
+            <div class="learning-activity-icon">📊</div>
+            <span class="learning-activity-label">ACTIVITY 02</span>
+            <h3>Tax Planning Risk Assessment</h3>
+            <p>Evaluate a company's tax planning arrangements through five interactive risk questions.</p>
+            <button type="button" onclick="showModule3Activity('risk-assessment')">
+                Start Assessment →
+            </button>
+        </div>
+
+        <div class="learning-activity-card">
+            <div class="learning-activity-icon">🛡️</div>
+            <span class="learning-activity-label">ACTIVITY 03</span>
+            <h3>AaDab Ethical Index</h3>
+            <p>Assess transparency, social equity, compliance discipline and public welfare contributions.</p>
+            <button type="button" onclick="showModule3Activity('ethical-index')">
+                Calculate Ethical Index →
+            </button>
+        </div>
+
+        <div class="learning-activity-card">
+            <div class="learning-activity-icon">💡</div>
+            <span class="learning-activity-label">ACTIVITY 04</span>
+            <h3>Important Learning Note</h3>
+            <p>Review the educational purpose and limitations of the Section 140 risk scanner.</p>
+            <button type="button" onclick="showModule3Activity('learning-note')">
+                View Learning Note →
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- SECTION 140 EXPLANATION -->
+
+<section id="section-140" class="section-140-card" style="display:none;">
+
+    <div class="section-140-heading">
+
+        <div class="section-140-icon">⚖️</div>
+
+        <div>
+            <span class="section-140-label">
+                MALAYSIAN TAX LEGISLATION
+            </span>
+
+            <h2>Understanding Section 140(1) ITA 1967</h2>
+        </div>
+
+    </div>
+
+    <p>
+        Section 140(1) empowers the Director General of Inland
+        Revenue to disregard or vary certain transactions or
+        arrangements involving tax avoidance or tax evasion.
+        This provision helps prevent companies from using
+        arrangements to obtain unintended tax advantages.
+    </p>
+
+    <p>
+        In any company or case study, transactions that may require careful review include related-party arrangements, staff costs, interest expenses, professional fees, donations, provisions, asset transfers and other items reported in the financial statements. Consider the actual facts and supporting evidence before reaching a conclusion.
+    </p>
+
+    <div class="section-140-reminder">
+
+        <strong>💡 Key Learning Point</strong>
+
+        <p>
+            A tax adjustment does not automatically mean that
+            tax avoidance has occurred. Each transaction must
+            be evaluated based on its actual nature, commercial
+            purpose, supporting documentation and applicable
+            tax provisions.
+        </p>
+
+        <p>
+            Companies should practise responsible tax planning
+            by maintaining transparency, complying with the
+            Income Tax Act 1967 and avoiding artificial
+            arrangements intended to obtain improper tax benefits.
+        </p>
+
+    </div>
+
+</section>
+
+
+    
+<!-- TAX PLANNING RISK ASSESSMENT -->
+
+<section id="risk-assessment" style="display:none;">
+
+    <h2>Interactive Tax Planning Risk Assessment</h2>
+
+    <p id="risk-assessment-intro">Evaluate the tax compliance and ethical risks of the organisation entered in the Assessment Context above. Apply the questions to the company's circumstances or to the facts supplied in your selected case study.</p>
+
+    <!-- QUESTION 1 -->
+
+    <div class="risk-question">
+
+        <label for="commercial-purpose">
+            1. Commercial Purpose: Do the company's significant expenses and transactions have genuine business purposes connected with its income-producing activities?
+        </label>
+
+        <select id="commercial-purpose">
+            <option value="">Select a rating</option>
+            <option value="1">1 - Very Poor</option>
+            <option value="2">2 - Poor</option>
+            <option value="3">3 - Satisfactory</option>
+            <option value="4">4 - Good</option>
+            <option value="5">5 - Excellent</option>
+        </select>
+
+        <label for="commercial-purpose-reason">
+            Reason for Rating
+        </label>
+
+        <textarea
+            id="commercial-purpose-reason"
+            placeholder="Explain your rating using relevant company records, facts or case-study evidence..."
+            rows="4"></textarea>
+
+    </div>
+
+    <!-- QUESTION 2 -->
+
+    <div class="risk-question">
+
+        <label for="documentation">
+            2. Supporting Documentation: Does the company maintain adequate records, invoices, agreements and evidence to support its tax treatment and accounting estimates?
+        </label>
+
+        <select id="documentation">
+            <option value="">Select a rating</option>
+            <option value="1">1 - Very Poor</option>
+            <option value="2">2 - Poor</option>
+            <option value="3">3 - Satisfactory</option>
+            <option value="4">4 - Good</option>
+            <option value="5">5 - Excellent</option>
+        </select>
+
+        <label for="documentation-reason">
+            Reason for Rating
+        </label>
+
+        <textarea
+            id="documentation-reason"
+            placeholder="Explain your rating using relevant company records, facts or case-study evidence..."
+            rows="4"></textarea>
+
+    </div>
+
+    <!-- QUESTION 3 -->
+
+    <div class="risk-question">
+
+        <label for="compliance">
+            3. Tax Compliance: Are employee-related costs, statutory contributions, provisions and deductions reviewed and treated in accordance with applicable tax requirements?
+        </label>
+
+        <select id="compliance">
+            <option value="">Select a rating</option>
+            <option value="1">1 - Very Poor</option>
+            <option value="2">2 - Poor</option>
+            <option value="3">3 - Satisfactory</option>
+            <option value="4">4 - Good</option>
+            <option value="5">5 - Excellent</option>
+        </select>
+
+        <label for="compliance-reason">
+            Reason for Rating
+        </label>
+
+        <textarea
+            id="compliance-reason"
+            placeholder="Explain your rating using relevant company records, facts or case-study evidence..."
+            rows="4"></textarea>
+
+    </div>
+
+    <!-- QUESTION 4 -->
+
+    <div class="risk-question">
+
+        <label for="transparency">
+            4. Income and Expense Classification: Are income, financing costs and expenses correctly classified, disclosed and analysed by their relevant sources and purposes?
+        </label>
+
+        <select id="transparency">
+            <option value="">Select a rating</option>
+            <option value="1">1 - Very Poor</option>
+            <option value="2">2 - Poor</option>
+            <option value="3">3 - Satisfactory</option>
+            <option value="4">4 - Good</option>
+            <option value="5">5 - Excellent</option>
+        </select>
+
+        <label for="transparency-reason">
+            Reason for Rating
+        </label>
+
+        <textarea
+            id="transparency-reason"
+            placeholder="Explain your rating using relevant company records, facts or case-study evidence..."
+            rows="4"></textarea>
+
+    </div>
+
+    <!-- QUESTION 5 -->
+
+    <div class="risk-question">
+
+        <label for="arm-length">
+            5. Governance and Transactions: Are donations, employee termination payments and related-party transactions accurately classified, authorised and supported by appropriate records?
+        </label>
+
+        <select id="arm-length">
+            <option value="">Select a rating</option>
+            <option value="1">1 - Very Poor</option>
+            <option value="2">2 - Poor</option>
+            <option value="3">3 - Satisfactory</option>
+            <option value="4">4 - Good</option>
+            <option value="5">5 - Excellent</option>
+        </select>
+
+        <label for="arm-length-reason">
+            Reason for Rating
+        </label>
+
+        <textarea
+            id="arm-length-reason"
+            placeholder="Explain your rating using relevant company records, facts or case-study evidence..."
+            rows="4"></textarea>
+
+    </div>
+
+    <button type="button" onclick="assessRisk()">
+        ASSESS TAX PLANNING RISK
+    </button>
+
+    <div id="risk-result">
+
+        <h3>Assessment Results</h3>
+
+        <p>Your assessment results will appear here.</p>
+
+    </div>
+
+</section>
+
+<!-- AaDab ETHICAL INDEX -->
+
+<section id="ethical-index" style="display:none;">
+
+    <h2>AaDab Ethical Index</h2>
+
+    <p id="ethical-index-intro">Evaluate the selected company's ethical responsibility using its actual circumstances or the evidence provided in your case study. Rate each dimension from 1 to 5 and explain your reason using evidence from the case.</p>
+
+    <p>
+        Rating guide: 1 = Very Poor, 2 = Poor,
+        3 = Satisfactory, 4 = Good, 5 = Excellent.
+    </p>
+
+    <!-- DIMENSION 1: TRANSPARENCY -->
+
+    <div class="risk-question">
+
+        <label for="ethical-transparency">
+            1. Transparency
+        </label>
+
+        <p>
+            Does the company honestly disclose and properly document relevant tax transactions, income, expenses, estimates and related-party dealings?
+        </p>
+
+        <select id="ethical-transparency">
+    <option value="">Select a rating</option>
+    <option value="1">1 - Very Poor</option>
+    <option value="2">2 - Poor</option>
+    <option value="3">3 - Satisfactory</option>
+    <option value="4">4 - Good</option>
+    <option value="5">5 - Excellent</option>
+</select>
+
+<textarea
+    id="ethical-transparency-why"
+    placeholder="Explain why you selected this rating using relevant company records or case-study evidence."
+    rows="3">
+</textarea>
+
+    </div>
+
+    <!-- DIMENSION 2: SOCIAL EQUITY -->
+
+    <div class="risk-question">
+
+        <label for="ethical-equity">
+            2. Social Equity 
+        </label>
+
+        <p>
+            Does the company demonstrate fairness towards employees through remuneration, statutory contributions, training, workplace practices and termination payments?
+        </p>
+
+        <select id="ethical-equity">
+    <option value="">Select a rating</option>
+    <option value="1">1 - Very Poor</option>
+    <option value="2">2 - Poor</option>
+    <option value="3">3 - Satisfactory</option>
+    <option value="4">4 - Good</option>
+    <option value="5">5 - Excellent</option>
+</select>
+
+<textarea
+    id="ethical-equity-why"
+    placeholder="Explain why you selected this rating using relevant company records or case-study evidence."
+    rows="3">
+</textarea>
+
+    </div>
+
+    <!-- DIMENSION 3: COMPLIANCE DISCIPLINE -->
+
+    <div class="risk-question">
+
+        <label for="ethical-compliance">
+            3. Compliance Discipline 
+        </label>
+
+        <p>
+            Does the company maintain disciplined tax records and correctly distinguish estimates, provisions, actual losses and allowable deductions?
+        </p>
+
+        <select id="ethical-compliance">
+    <option value="">Select a rating</option>
+    <option value="1">1 - Very Poor</option>
+    <option value="2">2 - Poor</option>
+    <option value="3">3 - Satisfactory</option>
+    <option value="4">4 - Good</option>
+    <option value="5">5 - Excellent</option>
+</select>
+
+<textarea
+    id="ethical-compliance-why"
+    placeholder="Explain why you selected this rating using relevant company records or case-study evidence."
+    rows="3">
+</textarea>
+
+    </div>
+
+    <!-- DIMENSION 4: PUBLIC WELFARE CONTRIBUTIONS -->
+
+    <div class="risk-question">
+
+        <label for="ethical-welfare">
+            4. Public Welfare Contributions
+        </label>
+
+        <p>
+            Does the company make responsible contributions to the community and correctly identify donations that qualify or do not qualify for tax deduction?
+        </p>
+
+        <select id="ethical-welfare">
+    <option value="">Select a rating</option>
+    <option value="1">1 - Very Poor</option>
+    <option value="2">2 - Poor</option>
+    <option value="3">3 - Satisfactory</option>
+    <option value="4">4 - Good</option>
+    <option value="5">5 - Excellent</option>
+</select>
+
+<textarea
+    id="ethical-welfare-why"
+    placeholder="Explain why you selected this rating using relevant company records or case-study evidence."
+    rows="3">
+</textarea>
+
+    </div>
+
+    <button type="button" onclick="calculateEthicalIndex()">
+        CALCULATE AaDab ETHICAL INDEX
+    </button>
+
+    <!-- ETHICAL INDEX RESULTS -->
+
+    <div id="ethical-result">
+
+        <h3>Ethical Index Score</h3>
+
+        <p>
+            Rate all four dimensions and explain your reasons
+            to generate your AaDab Ethical Index.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- IMPORTANT LEARNING NOTE -->
+
+<section id="learning-note" style="display:none;">
+
+    <h2>Important Learning Note</h2>
+
+    <p>
+        This Section 140 Risk Scanner and AaDab Ethical Index are designed for educational use with any Malaysian company or suitable corporate tax case study. Students may use General Company Mode or Case Study Mode. Maju Mampan Sdn. Bhd. remains one example, not the only company students may assess.
+    </p>
+
+    <p>
+        The assessment highlights the importance of genuine
+        commercial purposes, transparent tax reporting,
+        proper supporting documentation and compliance
+        with the Income Tax Act 1967.
+    </p>
+
+    <p>
+        A tax adjustment or disallowed expense does not
+        automatically indicate tax avoidance. The application
+        of Section 140(1) depends on the facts and circumstances
+        of the particular arrangement.
+    </p>
+
+    <p>
+        The scanner provides preliminary educational risk
+        indicators only. It does not constitute professional
+        tax advice, a legal opinion or a definitive determination
+        of tax avoidance.
+    </p>
+
+</section>
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>Prepared by: Group 4(B) Corporate Taxation 2.</p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+<!-- JAVASCRIPT FUNCTIONS -->
+
+<script>
+
+let riskChartInstance = null;
+    
+
+// UNIVERSAL ASSESSMENT CONTEXT
+function getModule3Context() {
+    return {
+        mode: document.getElementById("module3-mode")?.value || "general",
+        company: document.getElementById("module3-company")?.value.trim() || "",
+        year: document.getElementById("module3-year")?.value.trim() || "",
+        industry: document.getElementById("module3-industry")?.value.trim() || "",
+        facts: document.getElementById("module3-facts")?.value.trim() || ""
+    };
+}
+
+function updateModule3Mode() {
+    const mode = document.getElementById("module3-mode").value;
+    const label = document.getElementById("module3-facts-label");
+    const facts = document.getElementById("module3-facts");
+    const company = document.getElementById("module3-company");
+    const year = document.getElementById("module3-year");
+    const industry = document.getElementById("module3-industry");
+
+    if (mode === "maju") {
+        company.value = "Maju Mampan Sdn. Bhd.";
+        year.value = "2025";
+        if (!industry.value) industry.value = "Manufacturing";
+        label.firstChild.textContent = "Additional Case Study Notes (Optional)";
+        facts.placeholder = "Optional: add any lecturer-provided clarification or additional facts. The original Maju Mampan Case Study 2 questions are retained below.";
+    } else if (mode === "case") {
+        label.firstChild.textContent = "Case Study Facts and Evidence";
+        facts.placeholder = "Paste or summarise the case facts, notes, financial figures and relevant evidence. Preserve the original facts.";
+    } else {
+        label.firstChild.textContent = "Company Background / Relevant Information";
+        facts.placeholder = "Briefly describe the company's tax practices, transactions, internal controls and relevant evidence.";
+    }
+
+    const riskQuestions = mode === "maju" ? [
+        "1. Note 3: Does the overseas staff training conducted at the related company's office have a genuine business purpose?",
+        "2. Note 1: Does the company maintain sufficient supporting evidence to distinguish the RM220,000 stock obsolescence provision from the RM87,800 actual damaged stock write-off?",
+        "3. Note 3: Are the RM300,000 EPF contributions reviewed and treated in accordance with the applicable tax requirements?",
+        "4. Note 5: Is the RM5,500 interest expense relating to the borrowing for investment in KPJ Healthcare Berhad shares properly identified and disclosed in the tax computation?",
+        "5. Note 12 and Note 13: Are the political party donation and retrenchment payments accurately classified and supported by appropriate records?"
+    ] : [
+        "1. Commercial Purpose: Do the company's significant expenses and transactions have genuine business purposes connected with its income-producing activities?",
+        "2. Supporting Documentation: Does the company maintain adequate records, invoices, agreements and evidence to support its tax treatment and accounting estimates?",
+        "3. Tax Compliance: Are employee-related costs, statutory contributions, provisions and deductions reviewed and treated in accordance with applicable tax requirements?",
+        "4. Income and Expense Classification: Are income, financing costs and expenses correctly classified, disclosed and analysed by their relevant sources and purposes?",
+        "5. Governance and Transactions: Are donations, employee termination payments and related-party transactions accurately classified, authorised and supported by appropriate records?"
+    ];
+    ["commercial-purpose", "documentation", "compliance", "transparency", "arm-length"].forEach((id, i) => {
+        const el = document.querySelector('label[for="' + id + '"]');
+        if (el) el.textContent = riskQuestions[i];
+    });
+
+    const ethicalQuestions = mode === "maju" ? [
+        "Does the company honestly disclose and properly document tax-related transactions, including dividend income, interest expense and foreign exchange differences?",
+        "Does the company demonstrate fairness towards employees through staff remuneration, EPF contributions, training expenses and retrenchment payments?",
+        "Does the company properly distinguish stock provisions from actual stock write-offs and general bad debt provisions from specific bad debts?",
+        "Does the company responsibly distinguish the RM98,000 approved Covid-19 fund donation from the RM70,000 political party donation?"
+    ] : [
+        "Does the company honestly disclose and properly document relevant tax transactions, income, expenses, estimates and related-party dealings?",
+        "Does the company demonstrate fairness towards employees through remuneration, statutory contributions, training, workplace practices and termination payments?",
+        "Does the company maintain disciplined tax records and correctly distinguish estimates, provisions, actual losses and allowable deductions?",
+        "Does the company make responsible contributions to the community and correctly identify donations that qualify or do not qualify for tax deduction?"
+    ];
+    ["ethical-transparency", "ethical-equity", "ethical-compliance", "ethical-welfare"].forEach((id, i) => {
+        const el = document.getElementById(id);
+        const question = el?.closest(".risk-question")?.querySelector("p");
+        if (question) question.textContent = ethicalQuestions[i];
+    });
+
+    document.getElementById("risk-assessment-intro").textContent = mode === "maju"
+        ? "Evaluate Maju Mampan Sdn. Bhd.'s tax compliance and ethical risks based on the original Case Study 2, Year of Assessment 2025. The original case-specific questions and figures are retained."
+        : "Evaluate the tax compliance and ethical risks of the organisation entered in the Assessment Context above. Apply the universal questions to the company's circumstances or selected case study.";
+    document.getElementById("ethical-index-intro").textContent = mode === "maju"
+        ? "Evaluate Maju Mampan Sdn. Bhd.'s ethical responsibility based on the original Case Study 2. Rate each dimension from 1 to 5 and explain your reason using evidence from the case."
+        : "Evaluate the selected company's ethical responsibility using its actual circumstances or the evidence provided in your case study. Rate each dimension from 1 to 5 and explain your reason using evidence from the case.";
+
+    localStorage.setItem("pat3024_module3_mode", mode);
+}
+
+function saveModule3Context() {
+    const context = getModule3Context();
+    if (!context.company) {
+        alert("Please enter the company or organisation name.");
+        document.getElementById("module3-company").focus();
+        return;
+    }
+    if ((context.mode === "case" || context.mode === "general") && !context.facts) {
+        alert("Please enter the case study facts and evidence.");
+        document.getElementById("module3-facts").focus();
+        return;
+    }
+    localStorage.setItem("pat3024_module3_context", JSON.stringify(context));
+    document.getElementById("module3-context-status").textContent =
+        "Saved: " + context.company + " · " + (context.mode === "maju" ? "Maju Mampan Case Study 2" : context.mode === "case" ? "Other Case Study Mode" : "General Company Mode");
+}
+
+function loadModule3Context() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("pat3024_module3_context") || "null");
+        if (saved) {
+            document.getElementById("module3-mode").value = saved.mode || "general";
+            document.getElementById("module3-company").value = saved.company || "";
+            document.getElementById("module3-year").value = saved.year || "";
+            document.getElementById("module3-industry").value = saved.industry || "";
+            document.getElementById("module3-facts").value = saved.facts || "";
+            updateModule3Mode();
+            document.getElementById("module3-context-status").textContent = "Previously saved: " + (saved.company || "Assessment context");
+        }
+    } catch (error) {
+        console.warn("Could not load saved Module 3 context.", error);
+    }
+}
+
+function validateModule3Context() {
+    const context = getModule3Context();
+    if (!context.company) {
+        alert("Please complete and save the Assessment Context at the top of Module 3 first.");
+        document.getElementById("module3-context").scrollIntoView({behavior:"smooth"});
+        document.getElementById("module3-company").focus();
+        return false;
+    }
+    if ((context.mode === "case" || context.mode === "general") && !context.facts) {
+        alert("Please enter the case study facts and evidence before starting this assessment mode.");
+        document.getElementById("module3-context").scrollIntoView({behavior:"smooth"});
+        document.getElementById("module3-facts").focus();
+        return false;
+    }
+    return true;
+}
+
+// FUNCTION 1: TAX PLANNING RISK ASSESSMENT
+
+function assessRisk() {
+
+    if (!validateModule3Context()) return;
+
+    const questions = [
+        {
+            id: "commercial-purpose",
+            reasonId: "commercial-purpose-reason",
+            title: "Commercial Purpose"
+        },
+        {
+            id: "documentation",
+            reasonId: "documentation-reason",
+            title: "Supporting Documentation"
+        },
+        {
+            id: "compliance",
+            reasonId: "compliance-reason",
+            title: "EPF Compliance"
+        },
+        {
+            id: "transparency",
+            reasonId: "transparency-reason",
+            title: "Interest Expense"
+        },
+        {
+            id: "arm-length",
+            reasonId: "arm-length-reason",
+            title: "Donation and Retrenchment"
+        }
+    ];
+
+    const ratingLabels = [
+        "",
+        "Very Poor",
+        "Poor",
+        "Satisfactory",
+        "Good",
+        "Excellent"
+    ];
+
+    // GET RATINGS AND REASONS
+
+    const assessments = questions.map(question => ({
+        title: question.title,
+        rating: Number(
+            document.getElementById(question.id).value
+        ),
+        reason: document.getElementById(
+            question.reasonId
+        ).value.trim()
+    }));
+
+    // CHECK RATINGS
+
+    if (assessments.some(item => !item.rating)) {
+        alert("Please select a rating for all five questions.");
+        return;
+    }
+
+    // CHECK REASONS
+
+    if (assessments.some(item => item.reason === "")) {
+        alert("Please provide a reason for all five ratings.");
+        return;
+    }
+
+    // CALCULATE AVERAGE RATING
+
+    const totalRating = assessments.reduce(
+        (total, item) => total + item.rating,
+        0
+    );
+
+    const averageRating = totalRating / questions.length;
+
+    // HIGHER RATING = LOWER RISK
+
+    const riskScore = Math.round(
+        ((5 - averageRating) / 4) * 100
+    );
+
+    const positiveAnswers = assessments.filter(
+        item => item.rating >= 4
+    ).length;
+
+    // DETERMINE RISK LEVEL
+
+    let riskLevel;
+    let riskExplanation;
+    let riskColor;
+
+    if (riskScore <= 20) {
+
+        riskLevel = "Low Risk";
+        riskColor = "#16a34a";
+
+        riskExplanation =
+            "The assessment indicates generally strong tax compliance and ethical tax planning practices.";
+
+    } else if (riskScore <= 40) {
+
+        riskLevel = "Moderate Risk";
+        riskColor = "#f59e0b";
+
+        riskExplanation =
+            "Some areas require further review, improvement and supporting evidence.";
+
+    } else {
+
+        riskLevel = "High Risk";
+        riskColor = "#dc2626";
+
+        riskExplanation =
+            "Several risk indicators require careful review and corrective action.";
+
+    }
+
+    // SAFELY DISPLAY STUDENT EXPLANATIONS
+// SEND TAX RISK ASSESSMENT TO GOOGLE SHEETS
+
+const studentId =
+    localStorage.getItem("pat3024_student_id") || "";
+
+const studentName =
+    localStorage.getItem("pat3024_student_name") || "";
+
+if (!studentId || !studentName) {
+    alert("Please save your Student ID and Name on the HOME page first.");
+    return;
+}
+
+const module3Context = getModule3Context();
+const sheetPayload = {
+    Assessment_Mode: module3Context.mode,
+    Company_Name: module3Context.company,
+    Year_of_Assessment: module3Context.year,
+    Industry: module3Context.industry,
+    Case_Study_Facts: module3Context.facts,
+    Student_ID: studentId,
+    Student_Name: studentName,
+
+    Commercial_Purpose_Rating: assessments[0].rating,
+    Commercial_Purpose_Reason: assessments[0].reason,
+
+    Documentation_Rating: assessments[1].rating,
+    Documentation_Reason: assessments[1].reason,
+
+    Compliance_Rating: assessments[2].rating,
+    Compliance_Reason: assessments[2].reason,
+
+    Transparency_Rating: assessments[3].rating,
+    Transparency_Reason: assessments[3].reason,
+
+    Arm_Length_Rating: assessments[4].rating,
+    Arm_Length_Reason: assessments[4].reason,
+
+    Average_Rating: averageRating.toFixed(2),
+    Risk_Score: riskScore,
+    Risk_Level: riskLevel
+};
+
+fetch(
+    "https://script.google.com/macros/s/AKfycbyYAUBpGJ6CzX43YKg9xDhvSSGg_Z7CEWIYOOLpR_5YleplRrNr8owX6Z534wTc4Q/exec",
+    {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(sheetPayload)
+    }
+)
+.then(() => {
+    console.log("Assessment sent to Google Sheets.");
+})
+.catch(error => {
+    console.error("Assessment submission error:", error);
+});
+    function escapeHTML(text) {
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    const resultHTML = assessments.map(
+        (item, index) => `
+            <div class="risk-result-item">
+
+                <h4>${index + 1}. ${item.title}</h4>
+
+                <p>
+                    <strong>Rating:</strong>
+                    ${item.rating} - ${ratingLabels[item.rating]}
+                </p>
+
+                <p>
+                    <strong>Reason:</strong><br>
+                    ${escapeHTML(item.reason).replace(/\n/g, "<br>")}
+                </p>
+
+            </div>
+        `
+    ).join("");
+
+    // DISPLAY RESULTS
+
+    document.getElementById("risk-result").innerHTML = `
+
+        <h3>Tax Planning Risk Assessment</h3>
+        <p><strong>Assessment:</strong> ${escapeHTML(module3Context.company || "Company not specified")} · ${escapeHTML(module3Context.year || "Year not specified")}</p>
+        <p><strong>Mode:</strong> ${module3Context.mode === "case" ? "Case Study Mode" : "General Company Mode"}</p>
+        <h2>${riskScore}/100</h2>
+
+        <p>
+            <strong>Risk Level:</strong> ${riskLevel}
+        </p>
+
+        <p>${riskExplanation}</p>
+
+        <p>
+            <strong>Average Rating:</strong>
+            ${averageRating.toFixed(2)} / 5
+        </p>
+
+        <p>
+            <strong>Positive Assessment Indicators:</strong>
+            ${positiveAnswers} out of 5
+        </p>
+
+        <div class="risk-chart-card">
+
+            <h3>Risk Assessment Overview</h3>
+
+            <p>Visual representation of the calculated risk score.</p>
+
+            <div class="risk-chart-container">
+                <canvas id="riskDoughnutChart"></canvas>
+            </div>
+
+        </div>
+
+        <h3>Your Ratings and Reasons</h3>
+
+        ${resultHTML}
+
+    `;
+
+    // DESTROY PREVIOUS CHART
+
+    if (riskChartInstance) {
+        riskChartInstance.destroy();
+    }
+
+    // CREATE DOUGHNUT CHART
+
+    const ctx = document
+        .getElementById("riskDoughnutChart")
+        .getContext("2d");
+
+    riskChartInstance = new Chart(ctx, {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: [
+                "Risk Score",
+                "Remaining Score"
+            ],
+
+            datasets: [{
+
+                data: [
+                    riskScore,
+                    100 - riskScore
+                ],
+
+                backgroundColor: [
+                    riskColor,
+                    "#dbeafe"
+                ],
+
+                borderWidth: 0,
+                hoverOffset: 8
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "72%",
+
+            plugins: {
+
+                legend: {
+                    position: "bottom"
+                },
+
+                tooltip: {
+
+                    callbacks: {
+
+                        label: function(context) {
+                            return context.label + ": " +
+                                context.raw + "%";
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+let ethicalRadarChartInstance = null;
+let ethicalBarChartInstance = null;
+
+// FUNCTION 2: AaDab ETHICAL INDEX CALCULATION
+
+
+
+function calculateEthicalIndex() {
+
+    if (!validateModule3Context()) return;
+
+    const dimensions = [
+        {
+            id: "ethical-transparency",
+            reasonId: "ethical-transparency-why",
+            name: "Transparency"
+        },
+        {
+            id: "ethical-equity",
+            reasonId: "ethical-equity-why",
+            name: "Social Equity"
+        },
+        {
+            id: "ethical-compliance",
+            reasonId: "ethical-compliance-why",
+            name: "Compliance Discipline"
+        },
+        {
+            id: "ethical-welfare",
+            reasonId: "ethical-welfare-why",
+            name: "Public Welfare Contributions"
+        }
+    ];
+
+    const escapeHTML = text => String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+    let totalScore = 0;
+    let resultsHTML = "";
+    let scores = [];
+
+    const ratings = [];
+    const reasons = [];
+
+    // CHECK ALL RATINGS AND EXPLANATIONS
+
+    for (const dimension of dimensions) {
+
+        const rating = document.getElementById(dimension.id).value;
+        const reason = document.getElementById(dimension.reasonId).value.trim();
+
+        if (rating === "") {
+            alert("Please rate all four AaDab dimensions.");
+            return;
+        }
+
+        if (reason === "") {
+            alert("Please explain why you selected each rating.");
+            document.getElementById(dimension.reasonId).focus();
+            return;
+        }
+
+        ratings.push(Number(rating));
+        reasons.push(reason);
+    }
+
+    // CALCULATE MARKS
+    // Rating 1–5 is converted into marks out of 25.
+    // Rating 1 = 5 marks; Rating 5 = 25 marks.
+
+    dimensions.forEach((dimension, index) => {
+
+        const rating = ratings[index];
+        const score = rating * 5;
+        const reason = escapeHTML(reasons[index]);
+
+        totalScore += score;
+        scores.push(score);
+
+        resultsHTML += `
+            <div class="ethical-dimension">
+
+                <h4>${dimension.name}</h4>
+
+                <p>
+                    <strong>Student Rating:</strong>
+                    ${rating}/5
+                </p>
+
+                <p>
+                    <strong>Marks:</strong>
+                    ${score}/25
+                </p>
+
+                <div class="ethical-progress">
+                    <div class="ethical-progress-fill"
+                         style="width: ${score / 25 * 100}%;">
+                    </div>
+                </div>
+
+                <p>
+                    <strong>Reason for Rating:</strong>
+                </p>
+
+                <p>${reason}</p>
+
+            </div>
+        `;
+    });
+
+    // OVERALL ETHICAL PERFORMANCE
+
+    let ethicalRating;
+
+    if (totalScore >= 80) {
+        ethicalRating = "Strong Ethical Performance";
+    } else if (totalScore >= 50) {
+        ethicalRating = "Moderate Ethical Performance";
+    } else {
+        ethicalRating = "Needs Ethical Improvement";
+    }
+saveAadabRubric(ratings, reasons, totalScore, ethicalRating);
+    
+    document.getElementById("ethical-result").innerHTML = `
+
+        <h3>AaDab Ethical Index Results</h3>
+        <p><strong>Assessment:</strong> ${escapeHTML(getModule3Context().company || "Company not specified")} · ${escapeHTML(getModule3Context().year || "Year not specified")}</p>
+        <p><strong>Mode:</strong> ${getModule3Context().mode === "case" ? "Case Study Mode" : "General Company Mode"}</p>
+        <h2>${totalScore}/100</h2>
+
+        <p>
+            <strong>Overall Ethical Rating:</strong>
+            ${ethicalRating}
+        </p>
+
+        <p>
+            Your score is based on the ratings and explanations
+            you provided for the four AaDab dimensions.
+        </p>
+
+        <h3>Individual Assessment Scores</h3>
+
+        ${resultsHTML}
+
+        <div class="risk-chart-card">
+
+            <h3>Ethical Performance Radar Chart</h3>
+
+            <p>
+                Overview of your ratings across the four dimensions.
+            </p>
+
+            <div class="risk-chart-container">
+                <canvas id="ethicalRadarChart"></canvas>
+            </div>
+
+        </div>
+
+        <div class="risk-chart-card">
+
+            <h3>Ethical Dimension Comparison</h3>
+
+            <p>
+                Comparison of marks obtained for each dimension.
+            </p>
+
+            <div class="risk-chart-container">
+                <canvas id="ethicalBarChart"></canvas>
+            </div>
+
+        </div>
+
+    `;
+
+    // DESTROY PREVIOUS CHARTS
+
+    if (ethicalRadarChartInstance) {
+        ethicalRadarChartInstance.destroy();
+    }
+
+    if (ethicalBarChartInstance) {
+        ethicalBarChartInstance.destroy();
+    }
+
+    // RADAR CHART
+
+    const radarCtx = document
+        .getElementById("ethicalRadarChart")
+        .getContext("2d");
+
+    ethicalRadarChartInstance = new Chart(radarCtx, {
+
+        type: "radar",
+
+        data: {
+            labels: dimensions.map(dimension => dimension.name),
+
+            datasets: [{
+                label: "Ethical Performance",
+                data: scores,
+                backgroundColor: "rgba(37, 99, 235, 0.2)",
+                borderColor: "#2563eb",
+                pointBackgroundColor: "#2563eb",
+                pointBorderColor: "#ffffff",
+                pointHoverBackgroundColor: "#ffffff",
+                pointHoverBorderColor: "#2563eb",
+                borderWidth: 2
+            }]
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                r: {
+                    min: 0,
+                    max: 25,
+
+                    ticks: {
+                        stepSize: 5
+                    }
+                }
+            },
+
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+
+    // HORIZONTAL BAR CHART
+
+    const barCtx = document
+        .getElementById("ethicalBarChart")
+        .getContext("2d");
+
+    ethicalBarChartInstance = new Chart(barCtx, {
+
+        type: "bar",
+
+        data: {
+            labels: dimensions.map(dimension => dimension.name),
+
+            datasets: [{
+                label: "Marks Obtained",
+                data: scores,
+                backgroundColor: [
+                    "#2563eb",
+                    "#0d9488",
+                    "#7c3aed",
+                    "#f59e0b"
+                ],
+                borderRadius: 8,
+                borderWidth: 0
+            }]
+        },
+
+        options: {
+
+            indexAxis: "y",
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                x: {
+                    min: 0,
+                    max: 25,
+
+                    ticks: {
+                        stepSize: 5
+                    },
+
+                    title: {
+                        display: true,
+                        text: "Marks (out of 25)"
+                    }
+                }
+            },
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+}
+
+
+</script>
+
+<script>
+
+// MODULE 3 COMPLETION TRACKER
+
+function toggleModule3Completion() {
+
+    let completedModules = JSON.parse(
+        localStorage.getItem("pat3024_completed_modules") || "[]"
+    );
+
+    const moduleId = "module3";
+    const button = document.getElementById("complete-module-3");
+    const status = document.getElementById("module3-status");
+
+    if (completedModules.includes(moduleId)) {
+
+        completedModules = completedModules.filter(
+            module => module !== moduleId
+        );
+
+        status.textContent =
+            "You have not completed this module yet.";
+
+        button.textContent = "MARK MODULE 3 AS COMPLETED";
+
+    } else {
+
+        completedModules.push(moduleId);
+
+        status.textContent =
+            "Congratulations! You have completed Module 3.";
+
+        button.textContent = "MARK AS NOT COMPLETED";
+
+    }
+
+    // Save completion locally
+    localStorage.setItem(
+        "pat3024_completed_modules",
+        JSON.stringify(completedModules)
+    );
+
+    // Get saved student details
+    const studentId =
+        localStorage.getItem("pat3024_student_id") || "";
+
+    const studentName =
+        localStorage.getItem("pat3024_student_name") || "";
+
+    if (!studentId || !studentName) {
+        alert("Please save your Student ID and Name on the HOME page first.");
+        return;
+    }
+
+    // Prepare current completion status
+    const moduleNames = {
+        module1: "Module 1 Completed",
+        module2: "Module 2 Completed",
+        module3: "Module 3 Completed",
+        module4: "Module 4 Completed"
+    };
+
+    const completionStatus = completedModules.length > 0
+        ? completedModules
+            .map(module => moduleNames[module])
+            .filter(Boolean)
+            .join(", ")
+        : "Started";
+
+    // Google Sheets database
+    const databaseURL =
+        "https://script.google.com/macros/s/AKfycbzMTQdlG2HyBHNjGvmLmKcgSR7vckYUXINwfI7GfNqkddwnPwrePOvN9IP98qlk8ZzR4g/exec";
+
+    // Receive database response
+    window.pat3024Module3Callback = function(response) {
+        if (response.success) {
+            console.log("Module 3 progress saved to Google Sheets.");
+        } else {
+            console.error("Progress save failed:", response.message);
+        }
+    };
+
+    // Send progress to Google Sheets
+    const params = new URLSearchParams({
+        action: "save",
+        studentId: studentId,
+        studentName: studentName,
+        completionStatus: completionStatus,
+        quizScore: "",
+        reflectionCompleted: "",
+        replaceStatus: "true",
+        callback: "pat3024Module3Callback"
+    });
+
+    const script = document.createElement("script");
+    script.src = databaseURL + "?" + params.toString();
+
+    script.onerror = function() {
+        console.error("Could not connect to the Learning Progress database.");
+    };
+
+    document.body.appendChild(script);
+
+}
+    
+// DISPLAY SAVED COMPLETION STATUS WHEN PAGE LOADS
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    loadModule3Context();
+
+    const completedModules = JSON.parse(
+        localStorage.getItem("pat3024_completed_modules") || "[]"
+    );
+
+    const button = document.getElementById("complete-module-3");
+    const status = document.getElementById("module3-status");
+
+    if (completedModules.includes("module3")) {
+
+        button.textContent = "MARK AS NOT COMPLETED";
+
+        status.textContent =
+            "Congratulations! You have completed Module 3.";
+
+    }
+
+});
+
+</script>
+
+<script>
+    
+// MODULE 3 ACTIVITY NAVIGATION
+
+function showModule3Activity(activityId) {
+
+    const menu = document.getElementById("module3-menu");
+
+    const activities = [
+        "section-140",
+        "risk-assessment",
+        "ethical-index",
+        "learning-note"
+    ];
+
+    // Hide the activity menu
+    menu.style.display = "none";
+
+    // Hide all activities
+    activities.forEach(id => {
+        document.getElementById(id).style.display = "none";
+    });
+
+    // Display the selected activity
+    const selectedActivity = document.getElementById(activityId);
+
+    selectedActivity.style.display = "block";
+
+    // Create a back button if it does not exist
+    let backButton = selectedActivity.querySelector(".module3-back-button");
+
+    if (!backButton) {
+
+        backButton = document.createElement("button");
+
+        backButton.type = "button";
+        backButton.className = "module3-back-button";
+        backButton.textContent = "← Back to Module 3 Activities";
+
+        backButton.onclick = showModule3Menu;
+
+        selectedActivity.insertBefore(
+            backButton,
+            selectedActivity.firstChild
+        );
+    }
+
+    // Move the page to the selected activity
+    selectedActivity.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+// RETURN TO ACTIVITY MENU
+
+function showModule3Menu() {
+
+    const activities = [
+        "section-140",
+        "risk-assessment",
+        "ethical-index",
+        "learning-note"
+    ];
+
+    activities.forEach(id => {
+        document.getElementById(id).style.display = "none";
+    });
+
+    document.getElementById("module3-menu").style.display = "block";
+
+    document.getElementById("module3-menu").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+// SAVE AaDab ETHICAL INDEX TO GOOGLE SHEETS
+
+function saveAadabRubric(ratings, reasons, totalScore, ethicalRating) {
+
+    const studentId =
+        localStorage.getItem("pat3024_student_id") || "";
+
+    const studentName =
+        localStorage.getItem("pat3024_student_name") || "";
+
+    if (!studentId || !studentName) {
+        alert("Please save your Student ID and Name on the HOME page first.");
+        return;
+    }
+
+    const databaseURL =
+        "https://script.google.com/macros/s/AKfycbxq4FexqAat9DO8_OOlAQzD-p76txYldFFBbLiw7f0yn_WJzncERgLr8vNmOsynyfCS/exec";
+
+    window.pat3024AadabCallback = function(response) {
+
+        if (response.success) {
+            alert("AaDab Ethical Index submitted successfully!");
+        } else {
+            alert("Submission failed: " + response.message);
+        }
+
+    };
+
+    const params = new URLSearchParams({
+        action: "saveAadabRubric",
+
+        assessmentMode: getModule3Context().mode,
+        companyName: getModule3Context().company,
+        yearOfAssessment: getModule3Context().year,
+        industry: getModule3Context().industry,
+
+        studentId: studentId,
+        studentName: studentName,
+
+        transparencyRating: ratings[0],
+        transparencyExplanation: reasons[0],
+
+        socialEquityRating: ratings[1],
+        socialEquityExplanation: reasons[1],
+
+        complianceRating: ratings[2],
+        complianceExplanation: reasons[2],
+
+        publicWelfareRating: ratings[3],
+        publicWelfareExplanation: reasons[3],
+
+        callback: "pat3024AadabCallback"
+    });
+
+    const script = document.createElement("script");
+
+    script.src = databaseURL + "?" + params.toString();
+
+    script.onerror = function() {
+        alert("Could not connect to the Aadab Rubric database.");
+    };
+
+    document.body.appendChild(script);
+}
+</script>
+<script src="chatbot.js"></script>
+</body>
+</html>
+
