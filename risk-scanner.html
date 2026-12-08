@@ -96,10 +96,10 @@
 
 
 
-<!-- UNIVERSAL COMPANY / CASE STUDY CONTEXT -->
+<!-- ALL COMPANY / CASE STUDY CONTEXT -->
 <section id="module3-context" style="background:#ffffff;border:1px solid #dbeafe;border-radius:18px;padding:24px;margin:24px auto;max-width:1050px;box-shadow:0 8px 24px rgba(15,45,85,.06);">
   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-    <span style="background:#eaf2ff;color:#1d4ed8;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;">UNIVERSAL ASSESSMENT SETUP</span>
+    <span style="background:#eaf2ff;color:#1d4ed8;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;">ASSESSMENT SETUP</span>
     <span style="color:#64748b;font-size:13px;">Use this module with any company or case study.</span>
   </div>
   <h2 style="color:#173b67;margin:14px 0 6px;">Set Your Assessment Context</h2>
@@ -608,7 +608,7 @@
 let riskChartInstance = null;
     
 
-// UNIVERSAL ASSESSMENT CONTEXT
+//ASSESSMENT CONTEXT
 function getModule3Context() {
     return {
         mode: document.getElementById("module3-mode")?.value || "general",
@@ -678,7 +678,7 @@ function updateModule3Mode() {
 
     document.getElementById("risk-assessment-intro").textContent = mode === "maju"
         ? "Evaluate Maju Mampan Sdn. Bhd.'s tax compliance and ethical risks based on the original Case Study 2, Year of Assessment 2025. The original case-specific questions and figures are retained."
-        : "Evaluate the tax compliance and ethical risks of the organisation entered in the Assessment Context above. Apply the universal questions to the company's circumstances or selected case study.";
+        : "Evaluate the tax compliance and ethical risks of the organisation entered in the Assessment Context above. Apply the questions to the company's circumstances or selected case study.";
     document.getElementById("ethical-index-intro").textContent = mode === "maju"
         ? "Evaluate Maju Mampan Sdn. Bhd.'s ethical responsibility based on the original Case Study 2. Rate each dimension from 1 to 5 and explain your reason using evidence from the case."
         : "Evaluate the selected company's ethical responsibility using its actual circumstances or the evidence provided in your case study. Rate each dimension from 1 to 5 and explain your reason using evidence from the case.";
