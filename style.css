@@ -4456,3 +4456,32 @@ footer {
     opacity: 1 !important;
     font-weight: 500;
 }
+/* Progress section */
+.progress-section {
+    padding: 35px 48px 45px;
+    margin-bottom: 30px;
+}
+
+/* Modules heading */
+.modules-section {
+    padding: 25px 30px 35px;
+}
+
+.modules-section h2 {
+    margin-bottom: 18px;
+}
+
+.modules-section p {
+    margin-bottom: 28px;
+}
+
+/* Module cards */
+.modules-grid {
+    gap: 24px;
+}
+
+/* Bottom tax calculator section */
+.tax-calculator-section {
+    margin-top: 35px;
+    padding: 45px 30px;
+}
