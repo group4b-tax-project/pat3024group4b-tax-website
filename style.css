@@ -26,10 +26,12 @@ header h1 {
     font-size: 28px;
 }
 
-/* NAVIGATION MENU */
+/* NAVIGATION MENU - ALL MODULES */
+
 nav {
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     gap: 10px;
     padding: 15px;
@@ -37,42 +39,47 @@ nav {
 }
 
 nav a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
     background-color: #dce6f2;
     color: #16345c;
+
     text-decoration: none;
     text-align: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 16px;
     font-weight: bold;
+
     padding: 10px 25px;
     border-radius: 5px;
+
     flex: 1;
     max-width: 180px;
+    min-width: 100px;
+    box-sizing: border-box;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active {
     background-color: #2475c7;
     color: white;
 }
 
-/* MAIN CONTENT */
-main {
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 0 20px;
-}
+/* MOBILE NAVIGATION */
 
-section {
-    background-color: white;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 8px;
-    box-shadow: 0 3px 10px #d5dce8;
-}
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
 
-h2 {
-    color: #16345c;
-    margin-top: 0;
+    nav a {
+        max-width: none;
+    }
 }
-
 /* CASE STUDY AND MODULE LISTS */
 ul {
     padding-left: 25px;
