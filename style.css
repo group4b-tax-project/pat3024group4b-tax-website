@@ -4536,3 +4536,13 @@ main {
     font-weight: 500 !important;
     opacity: 1 !important;
 }
+/* MODULE 2 - MATCH HERO BOARD SIZE WITH OTHER MODULES */
+
+#module-intro.module2-hero {
+    width: 100%;
+    max-width: 1005px;
+    margin: 30px auto;
+    padding: 40px;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
