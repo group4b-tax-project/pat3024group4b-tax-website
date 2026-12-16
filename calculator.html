@@ -113,13 +113,17 @@
       font-size: 14px !important;
     }
 
-    body > header {
-      display: block !important;
-      background: #16345c !important;
-      color: #fff !important;
-      text-align: center !important;
-      padding: 25px 15px !important;
-    }
+body > header {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: 126px !important;
+    background: #16345c !important;
+    color: #fff !important;
+    text-align: center !important;
+    padding: 25px 15px !important;
+}
     body > header h1 {
       margin: 0 !important;
       color: #fff !important;
@@ -127,12 +131,13 @@
       line-height: 1.25 !important;
       font-weight: 700 !important;
     }
-    body > header p {
-      margin: 7px 0 0 !important;
-      color: #e2eaf4 !important;
-      font-size: 13px !important;
-      line-height: 1.5 !important;
-    }
+
+body > header p {
+    margin: 12px 0 0 !important;
+    color: #e2eaf4 !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
 
     main.wrap {
       width: min(1140px, calc(100% - 48px)) !important;
