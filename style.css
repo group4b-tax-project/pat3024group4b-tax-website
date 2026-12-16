@@ -4451,3 +4451,8 @@ footer {
         font-size: 12px;
     }
 }
+.completion-status {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    font-weight: 500;
+}
