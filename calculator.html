@@ -379,6 +379,56 @@
       #module-intro.module2-hero #complete-module-2 { width: 100%; max-width: 290px; }
     }
 
+
+/* =========================================
+   MODULE 2 — MATCH MODULE 3 PAGE LAYOUT
+========================================= */
+
+/* Remove the narrow centered page wrapper */
+main.wrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto 44px !important;
+    padding: 0 0 40px !important;
+}
+
+/* Full-width hero, matching Module 3 */
+#module-intro.module2-hero {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 24px !important;
+    border-radius: 0 0 16px 16px !important;
+    padding: 45px 30px !important;
+}
+
+/* Keep the content sections centered like Module 3 */
+main.wrap > section:not(#module-intro) {
+    width: min(1050px, calc(100% - 48px)) !important;
+    max-width: 1050px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Upload section */
+main.wrap > .upload-card {
+    padding: 26px 28px !important;
+    margin-top: 24px !important;
+    margin-bottom: 24px !important;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    #module-intro.module2-hero {
+        padding: 30px 18px !important;
+    }
+
+    main.wrap > section:not(#module-intro) {
+        width: calc(100% - 24px) !important;
+    }
+}
+
+    
   </style>
 </head>
 <body>
