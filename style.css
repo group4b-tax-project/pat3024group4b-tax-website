@@ -4532,3 +4532,12 @@ main {
 #module-status {
     color: #ffffff !important;
 }
+#module1-status,
+#module2-status,
+#module3-status,
+#module4-status {
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    opacity: 1 !important;
+}
