@@ -4526,3 +4526,9 @@ main {
         padding: 20px 16px;
     }
 }
+/* Module completion status */
+#completion-status,
+.completion-status,
+#module-status {
+    color: #ffffff !important;
+}
