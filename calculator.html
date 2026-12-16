@@ -121,6 +121,362 @@
       main.wrap{width:calc(100% - 24px);margin-top:18px}
     }
 
+/* =========================================
+   PAT3024 MODULE 2 — MATCH WEBSITE THEME
+   Same layout, typography and colours
+   as Home, Module 1, Module 3 and Module 4
+========================================= */
+
+/* GLOBAL FONT AND BACKGROUND */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f2f5fa !important;
+    color: #263449 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 12px !important;
+}
+
+/* HEADER — MATCH OTHER MODULES */
+body > header {
+    background: #16345c !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    padding: 22px 15px !important;
+}
+
+body > header h1 {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    color: #ffffff !important;
+}
+
+body > header p {
+    font-size: 10px !important;
+    margin: 7px 0 0 !important;
+    color: #e2eaf4 !important;
+}
+
+/* NAVIGATION BAR */
+body > nav {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    padding: 10px 12px !important;
+    background: #ffffff !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    box-shadow: 0 3px 10px rgba(22,52,92,.08) !important;
+}
+
+body > nav a {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex: 0 1 125px !important;
+    min-width: 95px !important;
+    max-width: 150px !important;
+    padding: 10px 12px !important;
+    border-radius: 6px !important;
+    background: #dce6f2 !important;
+    color: #16345c !important;
+    text-decoration: none !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+body > nav a:hover,
+body > nav a.active {
+    background: #2475c7 !important;
+    color: #ffffff !important;
+}
+
+/* MAIN PAGE WIDTH AND SPACING */
+main.wrap {
+    width: min(570px, calc(100% - 30px)) !important;
+    max-width: 570px !important;
+    margin: 22px auto 40px !important;
+    padding: 0 0 30px !important;
+}
+
+/* PAGE INTRODUCTION */
+.page-intro {
+    background: #ffffff !important;
+    border: 1px solid #e3e9f1 !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    margin-bottom: 16px !important;
+    box-shadow: 0 3px 12px rgba(22,52,92,.05) !important;
+}
+
+.page-intro .eyebrow {
+    font-size: 9px !important;
+    color: #2475c7 !important;
+    letter-spacing: 1px !important;
+}
+
+.page-intro h2 {
+    font-size: 19px !important;
+    color: #16345c !important;
+    margin: 0 0 7px !important;
+}
+
+.page-intro p {
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+    color: #68778d !important;
+}
+
+.intro-mark {
+    width: 55px !important;
+    height: 55px !important;
+    flex-basis: 55px !important;
+    border-radius: 12px !important;
+    background: #16345c !important;
+    font-size: 11px !important;
+    box-shadow: none !important;
+}
+
+/* UPLOAD CARD */
+.upload-card {
+    background: #ffffff !important;
+    border: 1px solid #e3e9f1 !important;
+    border-top: 3px solid #2475c7 !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    margin-bottom: 16px !important;
+    box-shadow: 0 3px 12px rgba(22,52,92,.05) !important;
+}
+
+.upload-card h2 {
+    font-size: 16px !important;
+    color: #16345c !important;
+}
+
+.upload-card p {
+    font-size: 11px !important;
+}
+
+.upload-controls {
+    padding: 12px !important;
+    gap: 9px !important;
+    background: #f8faff !important;
+    border: 1px solid #e3e9f1 !important;
+    border-radius: 9px !important;
+}
+
+#taxAssistantFrame {
+    width: 100% !important;
+    height: 155px !important;
+    border: 0 !important;
+}
+
+/* BUTTONS */
+button {
+    background: #2475c7 !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+    padding: 9px 13px !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+}
+
+button.secondary {
+    background: #dce6f2 !important;
+    color: #16345c !important;
+}
+
+/* RESULT CARDS */
+.card,
+.metric {
+    background: #ffffff !important;
+    border: 1px solid #e3e9f1 !important;
+    border-radius: 11px !important;
+    box-shadow: 0 3px 12px rgba(22,52,92,.04) !important;
+    padding: 16px !important;
+    margin-bottom: 13px !important;
+}
+
+.card h2 {
+    font-size: 15px !important;
+    color: #16345c !important;
+}
+
+.card h3 {
+    font-size: 12px !important;
+    color: #16345c !important;
+}
+
+p,
+.muted {
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+}
+
+/* METRICS */
+.metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+}
+
+.metric {
+    padding: 12px !important;
+}
+
+.metric small {
+    font-size: 9px !important;
+}
+
+.metric strong {
+    font-size: 16px !important;
+    color: #16345c !important;
+}
+
+/* CASE INFORMATION */
+.case-strip {
+    gap: 8px !important;
+}
+
+.case-chip {
+    min-width: 0 !important;
+    padding: 10px !important;
+    border-radius: 8px !important;
+}
+
+.case-chip small {
+    font-size: 9px !important;
+}
+
+.case-chip strong {
+    font-size: 11px !important;
+}
+
+/* RESULT TABS */
+.tabs {
+    gap: 5px !important;
+    padding: 6px !important;
+    background: #e3ebf5 !important;
+    border-radius: 8px !important;
+}
+
+.tab {
+    font-size: 9px !important;
+    padding: 9px 10px !important;
+    color: #16345c !important;
+}
+
+.tab.active {
+    background: #2475c7 !important;
+    color: #ffffff !important;
+}
+
+/* TABLES */
+.table-wrap {
+    border-radius: 8px !important;
+    overflow-x: auto !important;
+}
+
+table {
+    font-size: 10px !important;
+}
+
+th {
+    background: #16345c !important;
+    color: #ffffff !important;
+    font-size: 9px !important;
+    padding: 9px !important;
+}
+
+td {
+    font-size: 10px !important;
+    padding: 9px !important;
+}
+
+td.ref {
+    font-size: 9px !important;
+}
+
+/* EXAMINATION ANSWER */
+.exam-answer {
+    font-family: Arial, sans-serif !important;
+    font-size: 11px !important;
+    line-height: 1.7 !important;
+    padding: 16px !important;
+    border-radius: 9px !important;
+}
+
+.exam-answer h1 {
+    font-size: 18px !important;
+}
+
+.exam-answer h2 {
+    font-size: 14px !important;
+}
+
+.exam-answer h3 {
+    font-size: 12px !important;
+}
+
+/* FOOTER */
+.footer-note {
+    background: #16345c !important;
+    color: #ffffff !important;
+    font-size: 10px !important;
+    padding: 17px !important;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+
+    main.wrap {
+        width: calc(100% - 24px) !important;
+        margin-top: 15px !important;
+    }
+
+    body > header h1 {
+        font-size: 16px !important;
+    }
+
+    body > nav {
+        gap: 5px !important;
+    }
+
+    body > nav a {
+        flex: 1 1 28% !important;
+        min-width: 85px !important;
+        font-size: 9px !important;
+    }
+
+    .page-intro {
+        padding: 15px !important;
+    }
+
+    .upload-card,
+    .card {
+        padding: 13px !important;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .info-grid,
+    .field-grid,
+    .work-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
   </style>
 </head>
 <body>
