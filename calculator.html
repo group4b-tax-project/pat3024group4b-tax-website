@@ -428,6 +428,63 @@
       #module-intro.module2-hero h2 { font-size: 22px !important; }
       #module-intro.module2-hero #complete-module-2 { width: 100%; max-width: 290px; }
     }
+  /* MODULE 2 NAVIGATION — MATCH MODULE 3 EXACTLY */
+
+nav {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 8px 12px !important;
+    background: #ffffff !important;
+    box-shadow: 0 3px 14px #173a6312 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 20 !important;
+}
+
+nav a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-width: 98px !important;
+    max-width: none !important;
+
+    color: #173a63 !important;
+    text-decoration: none !important;
+
+    font-family: Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.35px !important;
+
+    padding: 8px 12px !important;
+    border-radius: 5px !important;
+    background: #e7eef7 !important;
+
+    flex: initial !important;
+}
+
+nav a:hover,
+nav a.active {
+    background: #dceaff !important;
+    color: #2563eb !important;
+}
+
+/* MOBILE NAVIGATION */
+@media (max-width: 600px) {
+    nav {
+        gap: 6px !important;
+        padding: 8px 12px !important;
+    }
+
+    nav a {
+        min-width: 98px !important;
+        padding: 8px 12px !important;
+    }
+}
   </style>
 </head>
 <body>
