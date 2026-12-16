@@ -476,6 +476,80 @@ td.ref {
     }
 }
 
+    
+/* FIX: RESTORE MODULE 2 SIZE */
+body {
+    font-size: 13px !important;
+}
+
+main.wrap {
+    width: min(1100px, calc(100% - 40px)) !important;
+    max-width: 1100px !important;
+    margin: 25px auto 45px !important;
+    padding: 0 10px 30px !important;
+}
+
+/* Restore readable content sizes */
+.page-intro h2 {
+    font-size: 24px !important;
+}
+
+.page-intro p {
+    font-size: 13px !important;
+}
+
+.upload-card h2 {
+    font-size: 19px !important;
+}
+
+.upload-card p,
+.card p {
+    font-size: 13px !important;
+}
+
+.card h2 {
+    font-size: 19px !important;
+}
+
+.card h3 {
+    font-size: 15px !important;
+}
+
+.metric strong {
+    font-size: 21px !important;
+}
+
+.metric small {
+    font-size: 11px !important;
+}
+
+/* Restore upload area */
+#taxAssistantFrame {
+    height: 190px !important;
+}
+
+/* Keep the report readable */
+.exam-answer {
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+    padding: 25px !important;
+}
+
+/* Desktop layout */
+@media (min-width: 1000px) {
+    main.wrap {
+        width: min(1100px, calc(100% - 60px)) !important;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    main.wrap {
+        width: calc(100% - 20px) !important;
+        padding: 0 5px 20px !important;
+    }
+}
+
 
   </style>
 </head>
