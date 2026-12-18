@@ -4546,3 +4546,84 @@ main {
     border-radius: 16px;
     box-sizing: border-box;
 }
+
+/* GOOGLE SHEETS DATABASE */
+
+.database-section {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.database-section h2 {
+    color: #16345c;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.database-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.database-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.database-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #16345c;
+    transition: 0.2s ease;
+}
+
+.database-card:hover {
+    border-color: #2563eb;
+    background: #f8fbff;
+}
+
+.database-icon {
+    font-size: 25px;
+}
+
+.database-info {
+    flex: 1;
+}
+
+.database-info h3 {
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.database-info p {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0;
+}
+
+.database-card span {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media(max-width:650px) {
+    .database-grid {
+        grid-template-columns: 1fr;
+    }
+}
